@@ -97,7 +97,10 @@ library(mapiso)   # Création d'isobandes
 #| eval: true
 
 # Import caché des données
+
+
 world <-  st_as_sf(readRDS("data/world/gadm/gadm36_adm0_r5_pk.rds")) 
+world <- st_transform(world, crs = 3857)
 beyrouth <- st_read(dsn ="data/beyrouth.gpkg", layer="quartier", quiet = TRUE)
 osm_tiles <- terra::rast("data/OSM.tif")
 ```
@@ -109,7 +112,7 @@ osm_tiles <- terra::rast("data/OSM.tif")
 Pour cette démonstration, l'intégralité des données nécessaires à la reproductibilité de la chaîne de traitement est mise à disposition. Les deux jeux de données de cartes mentales issues des enquêtes utilisées dans l'article sont téléchargeables en cliquant sur l'icône ci-dessous. Pour assurer leur partage et leur réutilisation, ils ont été anonymisés.
 
 <center>
-[![](figures/download.png){width=18%}](data.zip)
+[![](figures/download.png){width=10%}](data.zip)
 </center>
 
 
@@ -127,7 +130,7 @@ Le Corpus B est lui, constitué de cartes mentales numériques intégrées au se
 
 |   | 1\. Cartes mentales "locales" | 2\. Cartes mentales "globales" |
 |:---------------:|:-------------------------------:|:----------------------------------:|
-| **Contexte de production** | Thèse [@dabestani_refaire_2025], ANR-DFG IMAGEUN | Thèse [@makhlouta_repenser_2025] |
+| **Contexte de production** | Thèse [@dabestani_refaire_2025]   ANR-DFG IMAGEUN | Thèse [@makhlouta_repenser_2025] |
 | **Type d'enquête** | **Entretien**, collecte **supervisée** | Enquête **non-supervisée** |
 | **Questionnement par carte mentale ?** | **Délimitations** et représentations positives et négatives de **quartier** | Délimitation de sa **région** d'appartenance |
 | **Outil de collecte** | Saisie sur **papier** - Cartographie sur un fond de carte avec uniquement la délimitation de quartiers | Saisie **numérique** - Cartographie sur fond de carte interactif (OpenStreetMap) |
@@ -223,19 +226,40 @@ Ainsi, les cartes mentales, représentant des surfaces ou des contours de territ
 
 :::
 
+Plusieurs variables descripives ont également été saisies dans le cadre de la collecte des cartes mentales : 
 
-Ces données spatiales sont mises à disposition dans un fichier *geopackage* qui peut être importé avec la fonction `st_read()` du package `sf`.
+| Variables | Valeurs ou modalités |
+|:-------------|:---------------------|
+| Numéro carte mentale | Identifiant numérique |
+| Numéro entretien | Identifiant numérique |
+| Pseudonyme | Caractère |
+| Genre/sexualité minoritaire | Caractère |
+| Perception du genre | Homme ; Femme; Non-binaire |
+| Âge | Numérique |
+| Nationalité | Libanaise ; Syrienne ; Apatride |
+| Classe sociale | Classe moyenne ; Classe ouvrière ; Classe supérieure |
+| Confession | Musulmane chiite ; Chrétienne ; Musulmane sunnite |
+| Quartier de résidence | Furn el Chebbak ; Mazraa ; Sin el Fil ; etc. |
+| Situation au domicile | Colocation ; Avec partenaire ;Foyer familial tolérant ; etc. |
+| Date de réalisation | Date |
+| **Indicateur (ressenti)** | **Positif** ; Négatif ; Ambivalent |
+
+: Variables de cadrage collectées avec les cartes mentales {#tbl-variable}
+
+Pour cet article, nous utiliserons uniquement les géométries collectées désignant des zones percues "positivement " par les enquêtées. Aucun variable de cadrage n'est fournie mise a part l'identifiant unique des zones déssinées et celui des répondant.es, et le ressentie associé au dessin.
+
+Ces données sont mises à disposition dans un fichier *geopackage* qui peut être importé avec la fonction `st_read()` du package `sf`.
 
 ```{r data_Makhlouta}
 #| echo: true
 #| eval: true
 
-mentals_maps_beyrouth <- st_read(dsn ="data/Couche Polygones.gpkg", quiet = TRUE)
+mentals_maps_beyrouth <- st_read(dsn ="data/makhlouta_survey.gpkg", layer = "mental_maps", quiet = TRUE)
 
 ```
 \
 
-La table attributaire des délimitations dessinées comporte plusieurs variables :
+La table attributaire des zones dessinées :
 
 ```{r data_Makhlouta_table}
 #| echo: false
@@ -266,26 +290,13 @@ datatable(
 :::
 
 
-::: {.callout-note title="A propos des projections"}
-Pour mener à bien la démonstration, les fonds de cartes doivent avoir la même projection (ou système de coordonnées de référence) que les données. La projection peut être connue avec la fonction `st_crs` de `sf` et être appliquée aux fonds de cartes *a posteriori* si besoin  :
-
-```{r}
-#| echo: true
-
-st_crs(beyrouth)$srid
-st_crs(mentals_maps_beyrouth)$srid
-
-beyrouth <- st_transform(beyrouth, crs = st_crs(mentals_maps_beyrouth))
-```
-
-:::
 
 Après digitalisation des délimitations réalisées individuellement sur chaque carte mentale, il est ainsi possible de visualiser l'ensemble des délimitations collectées :
 
 :::: {.content-visible when-format="html"}
 ::: {.panel-tabset}
 
-##### Exemple de délimitation digitalisée
+##### Exemple de zone tracée
 
 ```{r data_Makhlouta_ex}
 #| echo: false
@@ -294,11 +305,13 @@ Après digitalisation des délimitations réalisées individuellement sur chaque
 beyrouth <- st_read(dsn ="data/beyrouth.gpkg", layer="quartier", quiet = TRUE)
 
 map_mental_brth_1 <- function(){
-  mf_init(mentals_maps_beyrouth[1,], )
+    mf_map(x = mentals_maps_beyrouth[1,],     
+           col = NA,
+           border = NA)
+  
   mf_map(x = beyrouth,
      col = "#cccccc",
-     border = "white",
-       add = TRUE)
+     border = "white", add = TRUE )
 
   mf_map(x = mentals_maps_beyrouth[1,],
        col = "#85c1d350",
@@ -307,13 +320,14 @@ map_mental_brth_1 <- function(){
        add = TRUE)
 
 # Titre avec l'id du répondant et l'id de la géométrie
-title(paste0(mentals_maps_beyrouth[1,]$Pseudonyme, " - Ressenti du quartier : ", mentals_maps_beyrouth[1,]$Indicateur),  adj = 0, cex = .5)
+title(paste0(
+  "Enquété n°",mentals_maps_beyrouth[1,]$Numéro.entretien,  " - Zone déssinée n°",mentals_maps_beyrouth[1,]$Numéro.carte.mentale, " - Ressenti positif"), adj = 0, cex.main = .9)
 }
 
 map_mental_brth_1()
 ```
 
-##### Ensemble des délimitations collectées
+##### Ensemble des zones qualifiée de "positive"
 
 ```{r data_Makhlouta_corpus}
 #| echo: false
@@ -322,7 +336,9 @@ map_mental_brth_1()
 
 
 map_mental_brth_all <- function(){
-  mf_init(mentals_maps_beyrouth)
+  mf_map(mentals_maps_beyrouth,     
+           col = NA,
+           border = NA)
 mf_map(x = beyrouth,
      col = "#cccccc",
      border = "white",
@@ -334,8 +350,9 @@ mf_map(x = mentals_maps_beyrouth,
        lwd = 1,
        add = TRUE)
 
+
 # Titre avec l'id du répondant et l'id de la géométrie
-title('Délimitations collectées dans le corpus "Beyrouth"',  adj = 0, cex = .5)
+title('Tous les tracés des zones avec un ressenti positif',  adj = 0, cex.main = .9)
 }
 
 map_mental_brth_all()
@@ -430,7 +447,7 @@ datatable(
 
 :::
 \
-Pour cet article, nous ne mobiliserons qu'une partie des cartes mentales de la base de données IMAGEUN, à savoir les macro-régions dessinées nommées 'Caraïbes' par les étudiant·es. Nous commençons donc par sélectionner les géométries concernées :
+Dans un premier temps, nous ne mobiliserons qu'une partie des cartes mentales de la base de données IMAGEUN, à savoir les macro-régions dessinées nommées 'Caraïbes' par les étudiant·es. Nous commençons donc par sélectionner les géométries concernées :
 
 ```{r data_imageun_3}
 #| echo: true
@@ -450,7 +467,7 @@ mentals_maps_macro <- subset(mentals_maps_macro_reg,
 
 
 ```{r data_imageun_4}
-#| eval: false
+#| eval: true
 #| echo: false
 #| cache: true
 #| fig-align: center
@@ -470,13 +487,9 @@ mf_map(mentals_maps_macro [9,],
      add = TRUE)
 
 # Titre avec l'id du répondant et l'id de la géométrie
-title(paste0("Répondant N° ",mentals_maps_macro [9,]$X0001_met_respID_aut, " - Carte N° ", mentals_maps_macro [9,]$ID_geom),  adj = 0)
+title(paste0("Répondant N° ",mentals_maps_macro [9,]$X0001_met_respID_aut, " - Carte N° ", mentals_maps_macro [9,]$ID_geom, " - Mot associé : '",mentals_maps_macro[9,]$E1903_map_rgname,"'"),  adj = 0, cex.main=.9)
 
 
-
-# Mot associé à la géométrie
-mtext(text = paste0("Mot associé à la région déssinée : '",mentals_maps_macro[9,]$E1903_map_rgname,"'"),
-      side = 3, adj = 1, line = -1)
 }
 
 map_data_imageun_4()
@@ -490,7 +503,7 @@ map_data_imageun_4()
 #| fig-align: center
 
 map_data_imageun_5 <- function(){
-  mf_init(mentals_maps_macro)
+  mf_map(mentals_maps_macro, col = NA, border = NA)
 mf_map(world,
      col = "#cccccc",
      border = "white",
@@ -500,7 +513,12 @@ mf_map(mentals_maps_macro,
      col = NA,
      border = "#85c1d3",
      lwd = 1,
-     add = TRUE)}
+     add = TRUE)
+
+
+title("Tous les tracés des régions nommées 'Caraïbes'",  adj = 0, cex.main = .9)
+
+}
 
 map_data_imageun_5()
 ```
@@ -621,7 +639,6 @@ mf_map(world,
        lwd =0.3,             # Largeur de bordure 
        border = "grey85")    # Couleur de bordure
 
-
 ```
 
 ```{r basemap_world}
@@ -629,15 +646,15 @@ mf_map(world,
 #| eval: true
 #| fig-align: center
 
+# Projection de la couche en "Pseudo-Mercator"
+world2 <- st_transform(world, crs = 4326)
 
-
-mf_map(world,
+mf_map(world2,
        col = "grey50",
        lwd =0.3,
        border = "grey85")
 
-# Projection de la couche en "Pseudo-Mercator"
-world <- st_transform(world, crs = "EPSG:3857")
+
 
 ```
 
@@ -935,7 +952,7 @@ Normalisation de la distribution : calcul de la part de polygones intersectés s
 #| fig-align: center
 
 # Nombre d'intersections / nombre total d'enquétés * 100
-grid_beyrouth$ratio <- grid_beyrouth$count / length(unique(mentals_maps_beyrouth_line$Pseudonyme)) * 100
+grid_beyrouth$ratio <- grid_beyrouth$count / length(unique(mentals_maps_beyrouth_line$Numéro.entretien)) * 100
 
 # Remplacement des valeurs "0" par "NA".
 grid_beyrouth$ratio[grid_beyrouth$ratio == 0] <- NA
