@@ -145,3 +145,30 @@ mf_map(x = iso_surface,
        leg_pos = c(-5225244,3146972), 
        leg_title = "",
        leg_val_rnd = 0, add=TRUE)
+
+
+
+library(sf)       # Manipulation de données géographiques
+library(maptiles) # Téléchargement de fond de carte - Tuile OSM
+library(mapsf)    # Représentation cartographique
+
+
+# Import du découpage en quartier de Beyrouth
+beyrouth <- st_read(dsn ="data/beyrouth.gpkg", layer="quartier", quiet = TRUE)
+
+# Récupération d'un fond de carte OSM
+osm_tiles <- get_tiles(x = st_buffer(beyrouth, 500), provider = "OpenTopoMap", zoom = 14, crop = TRUE)
+
+terra::writeRaster(
+  osm_tiles,
+  "data/OSM.tif",
+  filetype = "GTiff",
+  datatype = "INT1U",
+  overwrite = TRUE
+)
+
+osm_tiles <- terra::rast("data/OSM.tif")
+# Affichage
+mf_raster(osm_tiles)
+
+

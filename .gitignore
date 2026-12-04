@@ -7,3 +7,7 @@
 
 **/*.quarto_ipynb
 .positai
+index.hmtl
+index_cache
+index_files
+

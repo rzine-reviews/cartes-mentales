@@ -49,63 +49,74 @@ Tout au long de cet article, nous articulerons les méthodes mobilisées dans le
 
 À travers ces deux exemples, l’objectif est pour nous d’expliciter, de permettre la reproduction et l’adaptation de cette démarche aux personnes travaillant à partir de cartes mentales dans le cadre de leurs projets. Nous présentons ainsi pas à pas les démarches des deux enquêtes afin de faciliter la réappropriation de cette méthode cartographique.
 
-# Choix cartographiques préalables et outils mobilisés
+# Packages, données & méthode
 
-## Les cartes de chaleur comme outil de cartographie synthétique
-
-Dans le cadre des deux recherches mobilisées ici, nous avons choisi une cartographie synthétique à partir d'un modèle connu sous le nom de "cartes de chaleur" (carte thermique, carte de fréquentation, ou *heatmap*). Il s'agit d'une représentation graphique de données statistiques qui permet de décrire l'intensité d'une variable par un dégradé de couleur, dans un espace à deux dimensions (matrice).
-
-![Exemple de *Calendar heatmap*. Source : [https://insights.datylon.com](https://insights.datylon.com/workspace/designs/new?publication=iYGtqNoAlm--uPbLtQJGHQ)](figures/heatmap.png){#fig-1 fig-align="center" width=70% target="_blank"}
-
-Cette méthode de représentation en deux dimensions (@fig-1) peut être appliquée à une image (matrice de pixels) géoréférencée dans l'espace (image matricielle ou *raster*[^raster]). Elle est souvent utilisée pour représenter des données géographiques issues de la télédétection[^teledec], comme les températures (@fig-2), les précipitations ou l'altitude. 
-
-[^raster]: Le modèle de données *raster* (en français : image matricielle) se compose d'une matrice de pixels arrangés en lignes et colonnes pour ainsi former une grille et représenter, avec une relative précision, un ensemble d'informations. Les rasters peuvent avoir plusieurs origines, photographies aériennes numériques ou encore images satellites et numériques. (source : Esri France, 2025)
-
-[^teledec]: La télédétection regroupe toutes les opérations systématiques et automatisées de traitement et d'interprétation des photographies aériennes et des images satellites. Contrairement à la photo-interprétation qui est réalisée par des humains, elle met en œuvre des procédés technologiques, autrefois analogiques et aujourd'hui numériques, pour transformer l'image en données géolocalisées, notamment en couches exploitables dans les systèmes d'information géographique. (source : Géoconfluences, 2025)
-
-[![Surface air temperature anomaly for January 2026 relative to the January average for the period 1991-2020. Data source: ERA5. Credit: C3S/ECMWF. Source : https://climate.copernicus.eu](figures/carte_temp.jpg){#fig-2 fig-align="center" width=70%}](https://climate.copernicus.eu/surface-air-temperature-january-2026){target="_blank"}
-
-Dans ce cas, les deux dimensions de la matrice (longitude et latitude) permettent de localiser un phénomène dont l'intensité est décrite par l'usage d'une variable visuelle de couleur et/ou de valeur en dégradé ou camaïeu [@Bertin1967]. Cette méthode permet alors d'identifier facilement les zones de forte ou faible intensité et d’interpréter l'organisation spatiale du phénomène étudié.
-
-Nous avons ainsi utilisé cette méthode de représentation cartographique afin d'analyser les deux ensembles de cartes mentales de manière agrégée, en vue d'une interprétation synthétique et quantifiée de tracés aux formats papier (enquête de Jean Makhlouta) et numérique (enquête de l'ANR-DFG Imageun et de Camille Dabestani) collectés. Nous avons décomposé la construction de cartes de chaleur à partir de ces deux corpus de cartes mentales (@fig-img_methode) :
-
-1. Création d'une grille régulière, comme maillage de référence (cf. @sec-creation_dune_grille ).
-2. Cumul (comptage) des polygones dessinés dans la grille régulière (cf. @sec-aggregation_des_cartes). 
-3. Simplification de la représentation graphique matricielle en isolignes (cf. @sec-carte_synthetique).
-
-![Processus d'agrégation des cartes mentales en carte de chaleur.</br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode.png){#fig-img_methode fig-align='center' width=80%}
-
-## Packages R utilisés 
+## Packages nécessaires
 
 L'ensemble de la chaîne de traitements est conçue pour le langage R. Les packages suivants sont indispensables pour la réaliser :
 
 -   `sf` pour la manipulation de données géographiques vectorielles [@sf]
+-   `maptiles` Pour télécharger et afficher des tuiles cartographiques[@maptiles]
 -   `geodata` pour télécharger des fonds de carte [@geodata2025]
 -   `mapsf` pour la construction de cartes thématiques [@mapsf]
 -   `mapiso` pour la création d'isobandes [@mapiso]
 
-```{r packages}
-#| echo: true
-#| eval: true
 
-library(sf)      # Manipulation données géographiques
-library(geodata) # Téléchargement d'un fond de carte "monde"
-library(mapsf)   # Cartographie
-library(mapiso)  # Création d'isobandes
+
+```{r install_package}
+#| echo: false
+
+# Contrôl des packages nécessaires
+for (p in c("sf", "maptiles", "geodata", "mapsf", "mapiso")) {
+  if (!requireNamespace(p, quietly = TRUE)) install.packages(p)
+}
 
 ```
 
-# Présentation des deux corpus de cartes mentales
+
+
+```{r load_library}
+#| echo: true
+#| eval: true
+
+library(sf)       # Manipulation de données géographiques
+library(maptiles) # Téléchargement tuiles (OpenStreetMap, ...)
+library(geodata)  # Téléchargement couche géographique vectoriel
+library(mapsf)    # Représentation cartographique
+library(mapiso)   # Création d'isobandes
+
+```
+
+
+
+
+## Données mobilisées
+
+```{r hidden_import}
+#| echo: false
+#| eval: true
+
+# Import caché des données
+world <-  st_as_sf(readRDS("data/world/gadm/gadm36_adm0_r5_pk.rds")) 
+beyrouth <- st_read(dsn ="data/beyrouth.gpkg", layer="quartier", quiet = TRUE)
+osm_tiles <- terra::rast("data/OSM.tif")
+```
+
+
+
+### Corpus de cartes mentales
 
 Pour cette démonstration, l'intégralité des données nécessaires à la reproductibilité de la chaîne de traitement est mise à disposition. Les deux jeux de données de cartes mentales issues des enquêtes utilisées dans l'article sont téléchargeables en cliquant sur l'icône ci-dessous. Pour assurer leur partage et leur réutilisation, ils ont été anonymisés.
 
-[![](figures/download.jpg){width=28%}](data.zip)
+<center>
+[![](figures/download.png){width=18%}](data.zip)
+</center>
+
 
 Avant de détailler les étapes de cartographie synthétique, nous présentons ici brièvement les deux corpus de cartes mentales, les fonds de cartes et les démarches d'enquête mobilisées.
 
 Nous nommerons le corpus des cartes mentales sur les représentations des quartiers de Beyrouth "Corpus A", et le corpus sur les représentations des régions du monde "Corpus B". Pour chaque encadré, deux onglets permettent de visualiser les cartes et les visuels des deux corpus.
 
-## Les corpus de cartes mentales
 
 Si les deux enquêtes mobilisent toutes deux des cartes mentales au sein de dispositifs pluri-méthodologiques et pour appréhender des pratiques et des représentations de l'espace ascendantes, elles n'en restent pas moins très différentes autant dans les supports, que dans le processus de collecte.
 
@@ -114,102 +125,67 @@ Le Corpus A portant sur Beyrouth est composé de cartes mentales collectées lor
 Le Corpus B est lui, constitué de cartes mentales numériques intégrées au sein d'un questionnaire en ligne. Auto-administré et sans supervision, le questionnaire se déroule via une application en ligne (Maptionnaire). L'exercice de carte mentale, au milieu du questionnaire, propose aux étudiant.es enquêté.es de représenter les régions du monde dans lesquelles ils et elles résident sur un fond de carte interactif, où ils et elles peuvent naviguer. Dans le cadre de la thèse de Camille Dabestani (cas de la Guadeloupe et de la Martinique), l'entretien avec les répondant.es a lieu a posteriori du questionnaire.
 
 
-|   | 1\. Corpus de cartes mentales "locales" | 2\. Corpus de cartes mentales "globales" |
+|   | 1\. Cartes mentales "locales" | 2\. Cartes mentales "globales" |
 |:---------------:|:-------------------------------:|:----------------------------------:|
+| **Contexte de production** | Thèse [@dabestani_refaire_2025], ANR-DFG IMAGEUN | Thèse [@makhlouta_repenser_2025] |
 | **Type d'enquête** | **Entretien**, collecte **supervisée** | Enquête **non-supervisée** |
 | **Questionnement par carte mentale ?** | **Délimitations** et représentations positives et négatives de **quartier** | Délimitation de sa **région** d'appartenance |
 | **Outil de collecte** | Saisie sur **papier** - Cartographie sur un fond de carte avec uniquement la délimitation de quartiers | Saisie **numérique** - Cartographie sur fond de carte interactif (OpenStreetMap) |
 | **Echelle de saisie** | Intra-urbaine | Macrorégional |
 | **Nombre d'enquêtés** | 80 | 2030 |
-| **Nombre de surfaces dessinées (polygones collectés)** | 402 | 2744 |
+| **Surfaces dessinées** | 402 | 2744 |
 
+: Deux corpus de cartes mentales issus de travaux de recherche {#tbl-donnees}
 
 Ces deux processus de collecte ont des objectifs différents et s'inscrivent dans des contextes hétérogènes qui produisent des volumes de données et une hétérogénéité de représentations importantes en leur sein, et notamment dans le Corpus B, auto-administré et dans cinq contextes nationaux. En prenant appui sur la pluralité représentées par ces deux corpus de cartes mentales, il s'agit pour nous de montrer que la méthode de représentation cartographique synthétique par carte de chaleur peut être mobilisée dans des cadres et pour des données variées.
 
-::: {.callout-note title="Du dessin à l'information géographique"}
-Pour réaliser la chaîne de traitements présentée, il est indispensable que les "dessins" collectés soient géoréférencés[^georef] et digitalisés. Cela revient à positionner correctement les cartes mentales dans l'espace en leur assignant des coordonnées géographiques précises, puis à les numériser pour les transformer en données géographiques vectorielles (lignes ou polygones), manipulables et exploitables.
-
-[^georef]: Le géoréférencement est un processus permettant d'attribuer à une image numérique à dimension spatiale (image satellite, plan, etc.) des coordonnées géographiques, en lui appliquant une transformation.
-
-![Exemple de digitalisation des cartes mentales collectées sur papier. Source : Makhlouta J., 2025](figures/cover.jpg){#fig-ex_digitalisation width=70% fig-align='center'}
-
-Ainsi, les cartes mentales, représentant des surfaces ou des contours de territoires, sont converties en information géographique manipulable et cartographiable. Ce travail de géoréférencement et de digitalisation (@fig-ex_digitalisation) a par exemple été réalisé pour le premier corpus de cartes mentales utilisé dans cet article (cf. @sec-corpus_A_intra_urbaine).
-
-:::
 
 
-## Fonds de cartes utilisés
-
-Pour la mise en page des cartes de chaleur, nous utiliserons deux fonds de carte différents : le premier représentant les quartiers de Beyrouth (A), le second les pays du monde (B).
-
-::: panel-tabset
-##### A. Quartiers de Beyrouth
-
-```{r basemap_1}
-#| echo: true
-#| eval: true
-#| fig-align: center
-
-# Import des données
-beyrouth <- st_read(dsn ="data/beyrouth.gpkg", layer="quartier", quiet = TRUE)
-
-# Affichage
-mf_map(beyrouth)
-```
-
-Source : Farah, 2011 ; Beirut Urban Lab, 2021 ; Makhlouta, 2025 et Marveaux, 2026
-
-##### B. Pays du Monde
-
-```{r basemap_2}
-#| echo: true
-#| eval: true
-#| fig-align: center
-
-
-# Téléchargement du fond de carte
-world <- st_as_sf(world(resolution=5, level=0, path="data/world"))
-
-# Affichage
-mf_map(world)
-
-# Reprojection en Pseudo-Mercator
-world <- st_transform(world, crs = "EPSG:3857")
-```
-
-Source : [https://gadm.org](https://gadm.org){target="_blank"}, via le package `geodata` (@geodata2025)
-
-:::
-
-
-## Description des méthodes d'enquête et des corpus de cartes mentales 
+### Méthodes d'enquête et données collectées 
 
 Afin d'appréhender plus facilement les traitements opérés sur les cartes mentales, nous proposons de regarder succinctement la composition des deux jeux de données et leurs processus de collecte.
 
-### Des cartes mentales pour appréhender les représentations intra-urbaines de Beyrouth (Corpus A) {#sec-corpus_A_intra_urbaine}
+#### Des cartes mentales pour appréhender les représentations intra-urbaines de Beyrouth (Corpus A) {#sec-corpus_A_intra_urbaine}
 
 Pour la première enquête menée à l'échelle de Beyrouth, le corpus de cartes mentales se compose de 84 cartes recueillies sur place entre 2022 et 2023. Celles-ci sont réalisées sur un fond de carte de Beyrouth indiquant les noms des quartiers retenus pour l'enquête ainsi que leurs limites administratives. Ce fond de carte inclut l'ensemble des quartiers de la municipalité de Beyrouth, autrement dit *intra-muros*, ainsi que des quartiers situés dans les banlieues est et sud de la ville.
 
 Les participant·es sont invité·es à réaliser une carte mentale au début d'un entretien semi-directif qui constituait le socle de la recherche. L'entretien s'ouvre sur la consigne suivante : « Entourez les quartiers où l'expression de votre genre ou de votre sexualité est possible. Entourez, avec une autre couleur, ceux où c'est interdit ». Des crayons de couleur sont mis à disposition pour l'exercice et le choix des couleurs est entièrement laissé aux participant·es. Les tracés ainsi dessinés donnent à voir une délimitation de la ville fondée sur leurs ressentis et leurs expériences spatiales.
 
-Voici quelques exemples de cartes mentales collectées :
+Voici quelques exemples de cartes mentales collectées scannées :
+
+ICI COMMENTAIRE SUR FOND DE CARTE UTILISE
 
 :::: {.content-visible when-format="html"}
 ::: panel-tabset
 ###### Carte n°1 {.unnumbered}
 ![](figures/carte-01.jpg)
 
+Commentaire :\
+Source :
+
 ###### Carte n°14 {.unnumbered}
 ![](figures/carte-14.jpg)
+
+Commentaire :\
+Source :
 
 ###### Carte n°24 {.unnumbered}
 ![](figures/carte-24.jpg)
 
+Commentaire :\
+Source :
+
 ###### Carte n°34 {.unnumbered}
 ![](figures/carte-34.jpg)
 
+Commentaire :\
+Source :
+
 ###### Carte n°56 {.unnumbered}
 ![](figures/carte-56.jpg)
+
+Commentaire :\
+Source :
 
 :::
 ::::
@@ -228,10 +204,25 @@ Voici quelques exemples de cartes mentales collectées :
 
 ![Carte n°56](figures/carte-56.jpg)
 
+COMMENTAIRE GLOBAL ET SOURCE
+
 :::
 ::::
 
 Les cartes sont scannées puis géoréférencées sous QGIS (@fig-ex_digitalisation) et les tracés des participant·es vectorisés sous forme de polygones auxquels sont associés plusieurs attributs, dont, la qualification positive ou négative des espaces entourés. Le tableau et les cartes ci-dessous présentent la synthèse de ces informations sous QGIS.
+
+
+::: {.callout-note title="Du dessin à l'information géographique"}
+Pour réaliser la chaîne de traitements présentée, il est indispensable que les "dessins" collectés soient géoréférencés[^georef] et digitalisés. Cela revient à positionner correctement les cartes mentales dans l'espace en leur assignant des coordonnées géographiques précises, puis à les numériser pour les transformer en données géographiques vectorielles (lignes ou polygones), manipulables et exploitables.
+
+[^georef]: Le géoréférencement est un processus permettant d'attribuer à une image numérique à dimension spatiale (image satellite, plan, etc.) des coordonnées géographiques, en lui appliquant une transformation.
+
+![Exemple de digitalisation des cartes mentales collectées sur papier. Source : Makhlouta J., 2025](figures/cover.jpg){#fig-ex_digitalisation width=70% fig-align='center'}
+
+Ainsi, les cartes mentales, représentant des surfaces ou des contours de territoires, sont converties en information géographique manipulable et cartographiable. Ce travail de géoréférencement et de digitalisation (@fig-ex_digitalisation) a par exemple été réalisé pour le premier corpus de cartes mentales utilisé dans cet article (cf. @sec-corpus_A_intra_urbaine).
+
+:::
+
 
 Ces données spatiales sont mises à disposition dans un fichier *geopackage* qui peut être importé avec la fonction `st_read()` du package `sf`.
 
@@ -254,8 +245,8 @@ La table attributaire des délimitations dessinées comporte plusieurs variables
 # POUR SORTIE HTML
 library(DT)
 datatable(
-    mentals_maps_beyrouth, 
-    rownames = FALSE,  
+    mentals_maps_beyrouth,
+    rownames = FALSE,
     extensions = 'Buttons', options = list(
     dom = 'Bfrtip', pageLength = 5))
 ```
@@ -304,13 +295,13 @@ beyrouth <- st_read(dsn ="data/beyrouth.gpkg", layer="quartier", quiet = TRUE)
 
 map_mental_brth_1 <- function(){
   mf_init(mentals_maps_beyrouth[1,], )
-  mf_map(x = beyrouth, 
-     col = "#cccccc", 
-     border = "white", 
+  mf_map(x = beyrouth,
+     col = "#cccccc",
+     border = "white",
        add = TRUE)
-  
+
   mf_map(x = mentals_maps_beyrouth[1,],
-       col = "#85c1d350", 
+       col = "#85c1d350",
        border = "#85c1d3",
        lwd = 2,
        add = TRUE)
@@ -329,15 +320,16 @@ map_mental_brth_1()
 #| cache: true
 #| fig-align: center
 
+
 map_mental_brth_all <- function(){
   mf_init(mentals_maps_beyrouth)
-mf_map(x = beyrouth, 
-     col = "#cccccc", 
-     border = "white", 
+mf_map(x = beyrouth,
+     col = "#cccccc",
+     border = "white",
        add = TRUE)
 
 mf_map(x = mentals_maps_beyrouth,
-       col = NA, 
+       col = NA,
        border = "#85c1d3",
        lwd = 1,
        add = TRUE)
@@ -368,7 +360,7 @@ map_mental_brth_all()
 :::
 ::::
 
-### Des cartes mentales pour appréhender les imaginaires portés sur les régions du monde (Corpus B){#sec-corpus_B_regionales} 
+#### Des cartes mentales pour appréhender les imaginaires portés sur les régions du monde (Corpus B){#sec-corpus_B_regionales}
 
 La seconde enquête par carte mentale que nous mobilisons dans cet article est celle créée dans le cadre du volet « *Student Survey* » de l'ANR-DFG Imageun [@IMAGEUN_DEMC2025]. En prenant appui sur de précédentes recherches comme le projet EuroBroadMap [@beauguitte_projet_2012], Espon [@didelon_vision_2010] ou encore la thèse de doctorat d'Etienne Toureille [-@toureille_turquie_2017], l'objectif de ce projet est d'analyser ce qu'on appelle les imaginaires macrorégionaux des étudiant·es, soit les pratiques, les représentations et les discours portés sur des ensembles géographiques entre l'échelle de l'État et l'échelle mondiale. Ces imaginaires sont appréhendés comme des objets construits de manière descendante par les institutions, les décideurs politiques ou encore par les médias, mais aussi vécus, questionnés et réappropriés de manière ascendante par les individus et les collectifs, ici les étudiant·es.
 
@@ -402,7 +394,7 @@ Pour importer la couche géographique contenant les cartes mentales, nous utilis
 #| echo: true
 #| eval: true
 
-mentals_maps_macro_reg <- st_read(dsn = "data/geometries.gpkg", 
+mentals_maps_macro_reg <- st_read(dsn = "data/geometries.gpkg",
                                   layer = "mental_maps", quiet = TRUE)
 
 ```
@@ -418,8 +410,8 @@ La table attributaire des délimitations dessinées comporte plusieurs variables
 # POUR SORTIE HTML
 library(DT)
 datatable(
-    mentals_maps_macro_reg[, c(2,3,8,12)], 
-    rownames = FALSE,  
+    mentals_maps_macro_reg[, c(2,3,8,12)],
+    rownames = FALSE,
     extensions = 'Buttons', options = list(
     dom = 'Bfrtip', pageLength = 5))
 ```
@@ -445,7 +437,7 @@ Pour cet article, nous ne mobiliserons qu'une partie des cartes mentales de la b
 #| warning: false
 #| cache: false
 
-mentals_maps_macro <- subset(mentals_maps_macro_reg, 
+mentals_maps_macro <- subset(mentals_maps_macro_reg,
                              E1903_map_rgname_concept_fr %in% c("Caraïbes"))
 
 
@@ -455,19 +447,10 @@ mentals_maps_macro <- subset(mentals_maps_macro_reg,
 ::: panel-tabset
 ##### Exemple de région délimitée
 
-```{r basemap_0}
-#| echo: false
-#| eval: true
-#| fig-align: center
 
-# Téléchargement du fond de carte
-world <- st_as_sf(world(resolution=5, level=0, path="data/world"))
-
-# Reprojection en WGS 84 / Pseudo-Mercator
-world <- st_transform(world, crs = "EPSG:3857")
-```
 
 ```{r data_imageun_4}
+#| eval: false
 #| echo: false
 #| cache: true
 #| fig-align: center
@@ -475,13 +458,13 @@ world <- st_transform(world, crs = "EPSG:3857")
 map_data_imageun_4 <- function(){
 mf_init(mentals_maps_macro [9,])
 
-mf_map(world, 
-     col = "#cccccc", 
-     border = "white", 
+mf_map(world,
+     col = "#cccccc",
+     border = "white",
        add = TRUE)
 
 mf_map(mentals_maps_macro [9,],
-     col = "#85c1d350", 
+     col = "#85c1d350",
      border = "#85c1d3",
      lwd = 2,
      add = TRUE)
@@ -492,7 +475,7 @@ title(paste0("Répondant N° ",mentals_maps_macro [9,]$X0001_met_respID_aut, " -
 
 
 # Mot associé à la géométrie
-mtext(text = paste0("Mot associé à la région déssinée : '",mentals_maps_macro[9,]$E1903_map_rgname,"'"), 
+mtext(text = paste0("Mot associé à la région déssinée : '",mentals_maps_macro[9,]$E1903_map_rgname,"'"),
       side = 3, adj = 1, line = -1)
 }
 
@@ -508,13 +491,13 @@ map_data_imageun_4()
 
 map_data_imageun_5 <- function(){
   mf_init(mentals_maps_macro)
-mf_map(world, 
-     col = "#cccccc", 
-     border = "white", 
+mf_map(world,
+     col = "#cccccc",
+     border = "white",
        add = TRUE)
 
 mf_map(mentals_maps_macro,
-     col = NA, 
+     col = NA,
      border = "#85c1d3",
      lwd = 1,
      add = TRUE)}
@@ -529,12 +512,14 @@ map_data_imageun_5()
 :::: {.content-visible when-format="pdf"}
 ::: {layout-ncol=2}
 ```{r}
+#| eval: false
 #| echo: false
 map_data_imageun_4()
 
 ```
 
 ```{r}
+#| eval: false
 #| echo: false
 map_data_imageun_5()
 ```
@@ -546,22 +531,165 @@ Cela représente `r nrow(mentals_maps_macro)` cartes mentales (surface ou polygo
 
 L'intégralité de la base de données finale, après traitement sur les géométries et pseudonymisation, est mise à disposition sous licence OdbL sur l'entrepôt Nakala : [https://nakala.fr/10.34847/nkl.1da840s6](https://nakala.fr/10.34847/nkl.1da840s6){target="_blank"} [@marveaux_imageun_2024]. Elle est accompagnée d'un site de présentation et de prise en main « pas à pas » de la base [@marveaux_etudier_2024] et d'un datapaper [@IMAGEUN_DEMC2025].
 
-# Création d'une grille {#sec-creation_dune_grille}
 
-Les différentes zones dessinées par les répondant·es deux enquêtes peuvent être agrégées (ou "cumulées") en utilisant une grille régulière (ou carroyage).
+### Fonds de carte
+
+Pour la mise en page des cartes de chaleur, nous utiliserons deux fonds de carte différents : le premier représentant les quartiers de Beyrouth (A), le second les pays du monde (B).
+
+::: panel-tabset
+##### A. Quartiers de Beyrouth
+
+```{r basemap_1}
+#| echo: true
+#| eval: false
+#| fig-align: center
+
+# Import couche géographique des quartiers de Beyrouth
+beyrouth <- st_read(dsn ="data/beyrouth.gpkg",   # Nom du fichier geopackage
+                    layer="quartier",            # Nom de la couche 
+                    quiet = TRUE)                # Suppression messages
+
+
+# Récupération d'une tuile OSM centrée sur Beyrouth
+osm_tiles <- get_tiles(x = st_buffer(beyrouth, 500),    # Emprise 
+                       provider = "OpenTopoMap",        # Fournisseur 
+                       zoom = 14,                       # niveau de zoom
+                       crop = TRUE)                     # Découpage tuiles
+
+# Affichage des données
+mf_raster(osm_tiles)        # Affichage du fond OSM
+mf_map(beyrouth,            # Affichage des quartiers
+       col = "white",       # Couleur de fond 
+       alpha = 0.4,         # Opacité de la couche
+       border = "black",    # Couleur de bordure
+       lwd = 1,             # Largeur de bordure 
+       add = TRUE)          # Ajout à la carte 
+```
+
+```{r import_hiden}
+#| echo: false
+#| out-width: 100%
+
+
+
+# Affichage
+mf_raster(osm_tiles)
+mf_map(beyrouth,
+       col = "white",
+       alpha = 0.4,
+       border = "black",
+       lwd = 1,
+       add = TRUE)
+
+mf_legend(
+  type = "symb",
+  pos = c(3948187,4017550),
+  val = "Quartiers de Beyrouth",
+  pal = "grey85",
+  pch = 22,
+  border = "black",
+  lwd = 1,
+  size = 1,
+  cex = 2,
+  title = NA
+)
+
+```
+
+
+Source : Farah, 2011 ; Beirut Urban Lab, 2021 ; Makhlouta, 2025 et Marveaux, 2026 - OpenTopoMap, OpenStreetMap 2026 
+
+
+**INCLURE COMMENTAIRE SUR LA CONSTRUCTION DES QUARTIERS - DU FOND DE CARTE**
+
+##### B. Pays du Monde
+
+```{r basemap_wolrd_hidden}
+#| echo: true
+#| eval: false
+
+# Téléchargement couche géographique pays du monde
+world <- st_as_sf(
+               world(resolution=5,    # Niveau de détail (bas)           
+               level=0,               # Niveau découpage (pays) 
+               path="data/world")     # Sauvegarde des données
+          )              
+
+# Affichage
+mf_map(world,
+       col = "grey50",       # Couleur de fond 
+       lwd =0.3,             # Largeur de bordure 
+       border = "grey85")    # Couleur de bordure
+
+
+```
+
+```{r basemap_world}
+#| echo: false
+#| eval: true
+#| fig-align: center
+
+
+
+mf_map(world,
+       col = "grey50",
+       lwd =0.3,
+       border = "grey85")
+
+# Projection de la couche en "Pseudo-Mercator"
+world <- st_transform(world, crs = "EPSG:3857")
+
+```
+
+Source : [https://gadm.org](https://gadm.org){target="_blank"}, via le package `geodata` (@geodata2025)
+
+:::
+
+
+
+
+## La carte de chaleur
+
+Dans le cadre des deux recherches mobilisées ici, nous avons choisi une cartographie synthétique à partir d'un modèle connu sous le nom de "cartes de chaleur" (carte thermique, carte de fréquentation, ou *heatmap*). Il s'agit d'une représentation graphique de données statistiques qui permet de décrire l'intensité d'une variable par un dégradé de couleur, dans un espace à deux dimensions (matrice).
+
+![Exemple de *Calendar heatmap*. Source : [https://insights.datylon.com](https://insights.datylon.com/workspace/designs/new?publication=iYGtqNoAlm--uPbLtQJGHQ)](figures/heatmap.png){#fig-1 fig-align="center" width=70% target="_blank"}
+
+Cette méthode de représentation en deux dimensions (@fig-1) peut être appliquée à une image (matrice de pixels) géoréférencée dans l'espace (image matricielle ou *raster*[^raster]). Elle est souvent utilisée pour représenter des données géographiques issues de la télédétection[^teledec], comme les températures (@fig-2), les précipitations ou l'altitude.
+
+[^raster]: Le modèle de données *raster* (en français : image matricielle) se compose d'une matrice de pixels arrangés en lignes et colonnes pour ainsi former une grille et représenter, avec une relative précision, un ensemble d'informations. Les rasters peuvent avoir plusieurs origines, photographies aériennes numériques ou encore images satellites et numériques. (source : Esri France, 2025)
+
+[^teledec]: La télédétection regroupe toutes les opérations systématiques et automatisées de traitement et d'interprétation des photographies aériennes et des images satellites. Contrairement à la photo-interprétation qui est réalisée par des humains, elle met en œuvre des procédés technologiques, autrefois analogiques et aujourd'hui numériques, pour transformer l'image en données géolocalisées, notamment en couches exploitables dans les systèmes d'information géographique. (source : Géoconfluences, 2025)
+
+[![Surface air temperature anomaly for January 2026 relative to the January average for the period 1991-2020. Data source: ERA5. Credit: C3S/ECMWF. Source : https://climate.copernicus.eu](figures/carte_temp.jpg){#fig-2 fig-align="center" width=70%}](https://climate.copernicus.eu/surface-air-temperature-january-2026){target="_blank"}
+
+Dans ce cas, les deux dimensions de la matrice (longitude et latitude) permettent de localiser un phénomène dont l'intensité est décrite par l'usage d'une variable visuelle de couleur et/ou de valeur en dégradé ou camaïeu [@Bertin1967]. Cette méthode permet alors d'identifier facilement les zones de forte ou faible intensité et d’interpréter l'organisation spatiale du phénomène étudié.
+
+Nous avons ainsi utilisé cette méthode de représentation cartographique afin d'analyser les deux ensembles de cartes mentales de manière agrégée, en vue d'une interprétation synthétique et quantifiée de tracés aux formats papier (enquête de Jean Makhlouta) et numérique (enquête de l'ANR-DFG Imageun et de Camille Dabestani) collectés. Nous avons décomposé la construction de cartes de chaleur à partir de ces deux corpus de cartes mentales (@fig-img_methode) :
+
+1. Création d'une grille régulière, comme maillage de référence (cf. @sec-creation_dune_grille ).
+2. Cumul (comptage) des polygones dessinés dans la grille régulière (cf. @sec-aggregation_des_cartes).
+3. Simplification de la représentation graphique matricielle en isolignes (cf. @sec-carte_synthetique).
+
+![Processus d'agrégation des cartes mentales en carte de chaleur.</br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode.png){#fig-img_methode fig-align='center' width=80%}
+
+# Cumul des surfaces tracées
+
+## Création d'une grille {#sec-creation_dune_grille}
+
+Les différentes zones dessinées par les répondant·es des deux enquêtes peuvent être agrégées (ou "cumulées") en utilisant une grille régulière (ou carroyage).
 
 Nous proposons ici deux types de représentations : par cumul des délimitations des zones dessinées (polylignes, A), et par cumul des surfaces dessinées (polygones, B). Même si les deux types de représentations peuvent s'appliquer aux deux corpus, pour la suite de la démonstration et afin de faciliter la compréhension des démarches, nous appliquerons la représentation du cumul des délimitation au corpus sur les quartiers de Beyrouth (A), et la représentation du cumul de surfaces dessinées au corpus "Caraïbe" d'Imageun (B).
 
-Dans les deux cas, la méthode d'agrégation reste similaire. Les surfaces (polygones) ou les périmètres (polylignes) sont intersectés avec un carroyage. De cette opération résulte une grille régulière où la valeur de chaque carreau/points est égale au nombre d'intersections détectées (pondérées ou non). Cela permet de résumer la densité des cartes mentales pour chaque unité d'un maillage régulier. 
+Dans les deux cas, la méthode d'agrégation reste similaire. Les surfaces (polygones) ou les périmètres (polylignes) sont intersectés avec un carroyage. De cette opération résulte une grille régulière où la valeur de chaque carreau/points est égale au nombre d'intersections détectées (pondérées ou non). Cela permet de résumer la densité des cartes mentales pour chaque unité d'un maillage régulier.
 
 Pour réaliser cette opération, deux types de grille régulière sont utilisés en fonction de la représentation recherchée (@fig-img_methode_ter) de la représentation recherchée (Figure 5) : par une **grille régulière de carreaux** à intersecter avec des polylignes (délimitation, A), et par une **grille régulière de points** à intersecter avec des polygones (surface, B).
 
 ![Utilisation d'un carroyage ou d'une grille régulière de points en fonction de la géométrie à intersecter. </br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_ter.png){#fig-img_methode_ter fig-align="center" width=70%}
 
 :::{.callout-warning}
-## Choix de la résolution de la grille 
+## Choix de la résolution de la grille
 
-La résolution (ou finesse) de la grille construite conditionne directement la précision et la fidélité de la carte de chaleur produite. Une maille large lisse l'information et masque les hétérogénéités locales ; une maille fine préserve davantage les détails mais peut introduire du bruit. 
+La résolution (ou finesse) de la grille construite conditionne directement la précision et la fidélité de la carte de chaleur produite. Une maille large lisse l'information et masque les hétérogénéités locales ; une maille fine préserve davantage les détails mais peut introduire du bruit.
 
 La résolution a également un impact sur les temps de calcul et l'utilisation de la mémoire vive de votre ordinateur. Le choix de la finesse de la grille implique donc un compromis entre lisibilité, conservation de l'information et puissance de votre machine.
 
@@ -586,7 +714,7 @@ emprise <- st_bbox(mentals_maps_beyrouth)
 # Création grille vectorielle - objet sfc
 grid_beyrouth <- st_make_grid(x = emprise,              # Étendue de la grille
                               cellsize = 100,           # Résolution en mètres
-                              square = TRUE,            # Forme 
+                              square = TRUE,            # Forme
                               what = "polygons")        # Grille de surface
 
 # Ajout d'un attribut (identifiant) à l'objet sfc (= objet sf)
@@ -598,13 +726,14 @@ grid_beyrouth <- st_sf(ID = 1:length(grid_beyrouth ), geom = grid_beyrouth )
 Pour l'affichage de la grille régulière créée :
 
 ```{r grille_map}
+#| eval: false
 #| fig-align: center
 
 # Cartographie
 mf_init(st_bbox(mentals_maps_beyrouth))
 mf_map(x = beyrouth,
-     col = "#cccccc", 
-     border = "white", 
+     col = "#cccccc",
+     border = "white",
        add = TRUE)
 mf_map(x = grid_beyrouth, col = NA, lwd= 0.4, add = TRUE)
 
@@ -623,7 +752,7 @@ emprise <- st_bbox(mentals_maps_macro)
 # Création grille vectorielle de points (objet sfc)
 grid_caraibes <- st_make_grid(x = emprise,   # Étendue de la grille
                      cellsize = 100000,      # Résolution en mètres
-                     square = TRUE,          # Forme 
+                     square = TRUE,          # Forme
                      what = "centers")       # Grille de points
 
 # Ajout d'un attribut (identifiant) à l'objet sfc (= objet sf)
@@ -636,11 +765,11 @@ Affichage de la grille régulière de points :
 
 ```{r grille_pts_map}
 #| fig-align: center
-
+#| eval: false
 # Cartographie
 mf_init(st_bbox(mentals_maps_macro))
 mf_map(world,
-     col = "#85c1d350", 
+     col = "#85c1d350",
      border = "#85c1d3",
      lwd = 1,
      add = TRUE)
@@ -650,11 +779,11 @@ mf_map(grid_caraibes, cex = 0.3, add = TRUE)
 
 :::
 
-# Agrégation des cartes mentales {#sec-aggregation_des_cartes}
+## Cumul des tracés  {#sec-aggregation_des_cartes}
 
-## Intersection spatiale
+### Intersection spatiale
 
-Pour cumuler les cartes mentales sur une grille régulière, nous utilisons la fonction `st_intersects()` qui permet de détecter une intersection spatiale entre deux géométries de différentes couches géographiques (@fig-img_methode_bis), ici entre les grilles régulières de carreaux ou de points, et les cartes mentales. 
+Pour cumuler les cartes mentales sur une grille régulière, nous utilisons la fonction `st_intersects()` qui permet de détecter une intersection spatiale entre deux géométries de différentes couches géographiques (@fig-img_methode_bis), ici entre les grilles régulières de carreaux ou de points, et les cartes mentales.
 
 
 ![Intersection des carreaux et des points avec les régions des limites ou surfaces dessinées.</br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_bis.png){#fig-img_methode_bis fig-align="center" width=75%}
@@ -675,9 +804,9 @@ Ensuite, nous détectons les intersections des contours dessinés (polylignes) a
 ```{r}
 #| eval: true
 # Calcul des intersections grille - polylignes
-result_inter_polyligne <- st_intersects(x = grid_beyrouth, 
-                                        y = mentals_maps_beyrouth_line, 
-                                        sparse = TRUE) 
+result_inter_polyligne <- st_intersects(x = grid_beyrouth,
+                                        y = mentals_maps_beyrouth_line,
+                                        sparse = TRUE)
 ```
 
 Le résultat des intersections est stocké dans un objet `list`, dont chaque vecteur correspondant à un carreau, contient l'index de ses polylignes intersectées.
@@ -691,7 +820,7 @@ Nous utilisons la fonction `lenghts()` sur l'objet `list` généré afin de comp
 
 ```{r}
 # Ajout du nombre d'intersections détectés dans la variable "count"
-grid_beyrouth$count <- lengths(result_inter_polyligne) 
+grid_beyrouth$count <- lengths(result_inter_polyligne)
 ```
 
 Nous obtenons ainsi une représentation graphique simple du nombre d'intersections détectées par carreaux :
@@ -710,9 +839,9 @@ Pour le corpus "Caraïbe" d'Imageun, nous détectons les intersections des polyg
 #| echo: true
 #| eval: true
 # Calcul des intersections grille - polygones
-result_intersection <- st_intersects(x = grid_caraibes, 
-                                     y = mentals_maps_macro, 
-                                     sparse = TRUE) 
+result_intersection <- st_intersects(x = grid_caraibes,
+                                     y = mentals_maps_macro,
+                                     sparse = TRUE)
 
 ```
 
@@ -728,7 +857,7 @@ Nous utilisons ensuite la fonction `lenghts()` sur l'objet `list` généré, pou
 ```{r}
 
 # Ajout du nombre d'intersections détecté dans la variable "count"
-grid_caraibes$count <- lengths(result_intersection) 
+grid_caraibes$count <- lengths(result_intersection)
 ```
 
 Nous obtenons ainsi la représentation graphique simple du nombre d'intersections détécté pour chaque point de la grille :
@@ -741,7 +870,7 @@ plot(grid_caraibes["count"], pch=20, cex=0.5)
 
 :::
 
-## Cumul pondéré
+### Cumul pondéré
 
 Dans le cas d'une pondération de chaque carte mentale, nous utilisons la fonction `st_join()` du package `sf`. Cette fonction permet de réaliser une jointure spatiale[^join] entre deux couches géographiques et de récupérer un poids assigné aux géométries, pour chaque jointure spatiale.
 
@@ -754,8 +883,8 @@ Dans le cas d'une pondération de chaque carte mentale, nous utilisons la foncti
 #| message: false
 
 # Jointure spatiale entre grille de points et polygone
-sum_weight <- st_join(x = grid_caraibes, 
-                      y = mentals_maps_macro) 
+sum_weight <- st_join(x = grid_caraibes,
+                      y = mentals_maps_macro)
 ```
 
 
@@ -786,13 +915,13 @@ grid_caraibes_2 <- merge(grid_caraibes, sum_weight, by = "ID", all.x= TRUE)
 plot(grid_caraibes_2["weight_scale"], pch=20, cex=0.5)
 ```
 
-## Normalisation (%)
+### Normalisation (%)
 
-Afin de faciliter l'interprétation des cartes et leur comparaison, nous pouvons normaliser[^normalisation] la variable `count` en pourcentage. 
+Afin de faciliter l'interprétation des cartes et leur comparaison, nous pouvons normaliser[^normalisation] la variable `count` en pourcentage.
 
 [^normalisation]: Normaliser, ici, consiste à transformer un comptage brut (nombre de polygones par carreaux) en une valeur relative en le rapportant à un total de référence (nombre de répondant·es du corpus observé)
 
-### Normalisation de la densité des tracés, en pourcentage (%) :
+#### Normalisation de la densité des tracés, en pourcentage (%) :
 
 ::: panel-tabset
 
@@ -831,9 +960,9 @@ grid_caraibes$ratio <- grid_caraibes$count / length(unique(mentals_maps_macro$X0
 grid_caraibes$ratio[grid_caraibes$ratio == 0] <- NA
 
 # Affichage graphique du résultat
-plot(grid_caraibes["ratio"], 
-     pch=20, 
-     cex=0.5, 
+plot(grid_caraibes["ratio"],
+     pch=20,
+     cex=0.5,
      main = "Part des zones intersectées (%)")
 ```
 
@@ -843,14 +972,16 @@ plot(grid_caraibes["ratio"],
 #| eval: false
 #| message: false
 
-st_write(grid_caraibes, dsn = "data/grids.gpkg", layer = "isobande", delete_layer = TRUE) 
-st_write(grid_beyrouth_pts, dsn = "data/grids.gpkg", layer = "isoligne", delete_layer  = TRUE) 
+st_write(grid_caraibes, dsn = "data/grids.gpkg", layer = "isobande", delete_layer = TRUE)
+st_write(grid_beyrouth_pts, dsn = "data/grids.gpkg", layer = "isoligne", delete_layer  = TRUE)
 
 ```
 
 :::
 
-# Représentation graphique par carte de chaleur {#sec-carte_synthetique}
+# Cartographie
+
+## Représentation graphique par carte de chaleur {#sec-carte_synthetique}
 
 Nous disposons de toute l'information nécessaire à la construction d'une carte de chaleur représentant la densité des zones ou des tracés dessinés. Cette information étant stockée sous la forme d'un maillage régulier (carreaux ou points), sa représentation graphique est continue et d'aspect "carroyé", comme le montre les figures précédentes.
 
@@ -859,35 +990,35 @@ Nous disposons de toute l'information nécessaire à la construction d'une carte
 ### A. Rendu graphique sur un carroyage
 
 ```{r}
-#| eval: true
+#| eval: false
 #| echo: false
 #| fig-align: center
 
 mf_init(grid_beyrouth)
 
 # Ajout fond de carte
-mf_map(x = beyrouth, 
+mf_map(x = beyrouth,
        border = "lightblue",
        col = "gray90",
        lwd = 0.5,
        add = TRUE)
 
 # cartographie des intersections
-mf_map(x = grid_beyrouth, 
-       var = "ratio", 
-       type = "choro", 
-       breaks = mf_get_breaks(grid_beyrouth$ratio, breaks = "equal"), 
-       border = NA, 
+mf_map(x = grid_beyrouth,
+       var = "ratio",
+       type = "choro",
+       breaks = mf_get_breaks(grid_beyrouth$ratio, breaks = "equal"),
+       border = NA,
        pal = "Rocket",
        leg_no_data = "0",
        leg_val_rnd = 0,
-       alpha = 0.6, 
-       leg_pos = "left", 
+       alpha = 0.6,
+       leg_pos = "left",
        leg_title = "Tracés (%) des\nlimites dessinées",
        add = TRUE)
 
 # superposition des frontières
-mf_map(x = beyrouth, 
+mf_map(x = beyrouth,
        border = "lightblue",
        col = NA,
        lwd = 0.2,
@@ -904,7 +1035,7 @@ mf_layout(title = "Découpage de Beyrouth réalisé par les répondant·es",
 ### B. Rendu graphique sur une grille de points
 
 ```{r}
-#| eval: true
+#| eval: false
 #| echo: false
 #| fig-align: center
 
@@ -912,29 +1043,29 @@ mf_layout(title = "Découpage de Beyrouth réalisé par les répondant·es",
 mf_init(grid_caraibes)
 
 # Ajout fond de carte
-mf_map(world, 
+mf_map(world,
        border = "lightblue",
        col = "gray90",
        lwd = 0.5,
        add = TRUE)
 
 # cartographie des intersections
-mf_map(x = grid_caraibes, 
-       var = "ratio", 
-       type = "choro", 
-       breaks = c(1,10,20,20,40,50,60,70,80,90,95), 
-       border = NA, 
+mf_map(x = grid_caraibes,
+       var = "ratio",
+       type = "choro",
+       breaks = c(1,10,20,20,40,50,60,70,80,90,95),
+       border = NA,
        pal = "Rocket",
        leg_no_data = "0",
        leg_val_rnd = 0,
-       alpha = 0.6, 
+       alpha = 0.6,
        cex = 0.6,
-       leg_pos = "left", 
+       leg_pos = "left",
        leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées 'Caraïbes'",
        add = TRUE)
 
 # superposition des frontières
-mf_map(world, 
+mf_map(world,
        border = "lightblue",
        col = NA,
        lwd = 0.2,
@@ -962,9 +1093,9 @@ Bien que ces cartes soit interprétables en l'état, il est possible d'améliore
 
 [^isolignes]: En cartographie, des isolignes sont des lignes d'égale valeur, généralement obtenues par triangulation à partir de points de mesure, représentant la répartition d'une information statistique continue dans l'espace. Exemples : les courbes de niveau (altitude) ou lignes isobares (pression atmosphérique).
 
-## Interpolation spatiale
+### Interpolation spatiale
 
-Dans l'objectif d'accentuer l'efficacité visuelle des cartes synthétiques, nous réalisons une interpolation spatiale[^interpol] des valeurs des centroïdes[^centroides] de notre grille régulière. 
+Dans l'objectif d'accentuer l'efficacité visuelle des cartes synthétiques, nous réalisons une interpolation spatiale[^interpol] des valeurs des centroïdes[^centroides] de notre grille régulière.
 
 
 [^interpol]: L'interpolation spatiale est une technique qui permet d'estimer et insérer des valeurs inconnues entre des données connues. L'interpolation permet de réaliser des estimations en utilisant des méthodes mathématiques pour agrémenter des données entre des points de données existantes.
@@ -982,7 +1113,7 @@ Cela permet, à partir de nos données, d'estimer des points inconnus dont la va
 
 
 Dans le cas où la grille utilisée est un carroyage (ce qui l'est pour le corpus "Beyrouth"), la première étape consiste à la transformer en grille régulière de points. Cela revient à extraire les centroïdes[^centro] des carreaux de la grille régulière, ici en appliquant la fonction `st_centroid()` du package `sf` sur le carroyage vectoriel :
- 
+
 ```{r}
 #| fig-align: center
 grid_beyrouth_pts <- st_centroid(grid_beyrouth)
@@ -992,7 +1123,7 @@ grid_beyrouth_pts <- st_centroid(grid_beyrouth)
 #| echo: false
 #| fig-align: center
 #| layout: [[50,50],[50,50]]
-
+#| eval: false
 mf_map(grid_beyrouth)
 title("Carroyage = grid_beyrouth")
 mf_map(grid_beyrouth_pts, cex = 0.2)
@@ -1000,9 +1131,9 @@ title("Grille de point = grid_beyrouth_pts")
 
 ```
 
-## Discrétisation
+### Discrétisation
 
-À partir du semi de point associé à une variable (ici `ratio`), nous pouvons construire des isolignes et regrouper l'espace par classe de valeur et simplifier la lecture de la carte. 
+À partir du semi de point associé à une variable (ici `ratio`), nous pouvons construire des isolignes et regrouper l'espace par classe de valeur et simplifier la lecture de la carte.
 
 La construction d'isolignes repose sur le choix d'une méthode de discrétisation. Dans cet exemple, nous optons pour une discrétisation par amplitudes égales[^discr] en 9 classes (8 bornes).
 
@@ -1015,21 +1146,21 @@ Pour calculer automatiquement les bornes de classes d'une discrétisation à amp
 #| fig-align: center
 
 # Discrétisation par amplitudes égales en 9 classes (8 bornes) (intersections des limites de quartier)
-breaks_delim <- mf_get_breaks(x = grid_beyrouth_pts$ratio, 
-                              breaks = "equal", 
+breaks_delim <- mf_get_breaks(x = grid_beyrouth_pts$ratio,
+                              breaks = "equal",
                               nbreaks = 8)
 
 # Discrétisation par amplitudes égales en 9 classes (8 bornes) (intersections des surfaces de région)
-breaks_area <- mf_get_breaks(x = grid_caraibes$ratio, 
-                             breaks = "equal", 
+breaks_area <- mf_get_breaks(x = grid_caraibes$ratio,
+                             breaks = "equal",
                              nbreaks = 8)
 
 # Bornes de classes calculées
-print(breaks_delim) 
+print(breaks_delim)
 
 ```
 
-## Création d'isolignes
+### Création d'isolignes
 
 Le package `mapiso` permet de créer des isolignes en fonction d'une discrétisation prédéfinie. Nous les construisons ici avec la fonction `mapiso()` à partir du vecteur récupéré et de la grille régulière de points valués (variable `ratio`).
 
@@ -1042,7 +1173,7 @@ Le package `mapiso` permet de créer des isolignes en fonction d'une discrétisa
 #| fig-align: center
 
 iso_limites <- mapiso(x = grid_beyrouth_pts,
-               var = "ratio", 
+               var = "ratio",
                breaks = breaks_delim)
 
 ```
@@ -1050,7 +1181,7 @@ iso_limites <- mapiso(x = grid_beyrouth_pts,
 Voici l'affichage des isolignes (objet `sf` de polygones) générées :
 
 ```{r}
-#| eval: true
+#| eval: false
 #| fig-align: center
 
 mf_map(iso_limites)
@@ -1062,7 +1193,7 @@ mf_map(iso_limites)
 #| eval: true
 
 iso_surface <- mapiso(x = grid_caraibes,
-               var = "ratio", 
+               var = "ratio",
                breaks = breaks_area)
 ```
 
@@ -1080,14 +1211,14 @@ mf_map(iso_surface)
 
 Il est possible à présent cartographier les isolignes calculées en utilisant un dégradé de couleur, qui traduit la densité de recouvrement de l'espace par le corpus de cartes mentales étudié.
 
-## Résultats cartographiques
+### Résultats cartographiques
 
 :::: panel-tabset
 
 ### A. Délimitation de quartiers à Beyrouth
 
 ```{r}
-#| eval: true
+#| eval: false
 #| echo: false
 #| fig-align: center
 
@@ -1095,7 +1226,7 @@ Il est possible à présent cartographier les isolignes calculées en utilisant 
 mf_init(iso_limites)
 
 # Ajout fond de carte 'beyrouth'
-mf_map(x = beyrouth, 
+mf_map(x = beyrouth,
        border = "lightblue",
        col = "gray80",
        lwd = 0.5,
@@ -1103,19 +1234,19 @@ mf_map(x = beyrouth,
 
 # Carte de chaleur
 mf_map(x = iso_limites,
-       var = "isomin", 
-       type = "choro", 
-       breaks = breaks_delim, 
-       border = NA, 
+       var = "isomin",
+       type = "choro",
+       breaks = breaks_delim,
+       border = NA,
        pal = "Rocket",
-       alpha = 0.6, 
-       leg_pos = "left", 
+       alpha = 0.6,
+       leg_pos = "left",
        leg_title = "Tracés (%) des\nlimites dessinées",
        leg_val_rnd = 1,
        add = TRUE)
 
 # Superposition fond de carte 'beyrouth'
-mf_map(x = beyrouth, 
+mf_map(x = beyrouth,
        border = "white",
        col = NA,
        lwd = 0.2,
@@ -1138,27 +1269,27 @@ mf_layout(title = "Découpage de Beyrouth réalisé par les répondant·es",
 mf_init(iso_surface)
 
 # Ajout fond de carte 'beyrouth'
-mf_map(x = beyrouth, 
+mf_map(x = beyrouth,
        border = "lightblue",
        col = "gray80",
        lwd = 0.5,
        add = TRUE)
 
 # Carte de chaleur
-mf_map(x = iso_surface, 
-       var = "isomin", 
-       type = "choro", 
-       breaks = breaks_delim, 
-       border = NA, 
+mf_map(x = iso_surface,
+       var = "isomin",
+       type = "choro",
+       breaks = breaks_delim,
+       border = NA,
        pal = "Rocket",
-       alpha = 0.6, 
-       leg_pos = "left", 
+       alpha = 0.6,
+       leg_pos = "left",
        leg_title = "Tracés (%) des\nlimites dessinées",
        leg_val_rnd = 1,
        add = TRUE)
 
 # Superposition fond de carte 'beyrouth'
-mf_map(x = beyrouth, 
+mf_map(x = beyrouth,
        border = "white",
        col = NA,
        lwd = 0.2,
@@ -1180,7 +1311,7 @@ mf_layout(title = "Découpage de Beyrouth réalisé par les répondant·es",
 ### B. Délimitation de la macro-région 'Caraïbes'
 
 ```{r}
-#| eval: true
+#| eval: false
 #| echo: false
 #| fig-align: center
 
@@ -1188,26 +1319,26 @@ mf_layout(title = "Découpage de Beyrouth réalisé par les répondant·es",
 mf_init(iso_surface)
 
 # Ajout fond de carte
-mf_map(x = world, 
+mf_map(x = world,
        border = "white",
        col = "gray80",
        lwd = 0.5,
        add = TRUE)
 
 # cartographie des intersections
-mf_map(x = iso_surface, 
-       var = "isomin", 
-       type = "choro", 
-       breaks = breaks_area, 
-       border = NA, 
+mf_map(x = iso_surface,
+       var = "isomin",
+       type = "choro",
+       breaks = breaks_area,
+       border = NA,
        pal = "Rocket",
-       alpha = 0.6, 
-       leg_pos = "left", 
+       alpha = 0.6,
+       leg_pos = "left",
        leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées 'Caraïbes'",
        add = TRUE)
 
 # superposition des frontières
-mf_map(x = world, 
+mf_map(x = world,
        border = "white",
        col = NA,
        lwd = 0.2,
@@ -1232,26 +1363,26 @@ mf_layout(title = "Emprises cumulées des cartes mentales de la régions 'Caraï
 mf_init(iso_surface)
 
 # Ajout fond de carte
-mf_map(x = world, 
+mf_map(x = world,
        border = "white",
        col = "gray80",
        lwd = 0.5,
        add = TRUE)
 
 # cartographie des intersections
-mf_map(x = iso_surface, 
-       var = "isomin", 
-       type = "choro", 
-       breaks = breaks_area, 
-       border = NA, 
+mf_map(x = iso_surface,
+       var = "isomin",
+       type = "choro",
+       breaks = breaks_area,
+       border = NA,
        pal = "Rocket",
-       alpha = 0.6, 
-       leg_pos = "left", 
+       alpha = 0.6,
+       leg_pos = "left",
        leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées 'Caraïbes'",
        add = TRUE)
 
 # superposition des frontières
-mf_map(x = world, 
+mf_map(x = world,
        border = "white",
        col = NA,
        lwd = 0.2,
@@ -1275,7 +1406,17 @@ Cette même démarche permet d'appréhender et de comparer des groupes au sein d
 
 ::::
 
-# Comparaison des corpus
+# Pour aller plus loin
+
+## Cartographie des limites
+
+### Corpus utilisés
+
+### Cumul des tracés
+
+### Cartographie
+
+## Comparaison des corpus
 
 Le cumul des tracés dans une même grille régulière géoréférencée permet la représentation graphique synthétique d'un ensemble de cartes mentales. Il s'agit donc d'une méthode d'aide à l'interprétation des données collectées, à une échelle agrégée.
 
@@ -1283,7 +1424,7 @@ La transposition de plusieurs sous-corpus de cartes dans une même grille de ré
 
 Ainsi, dans l'exemple suivant nous construisons une carte dite "différentielle" qui cartographie les écarts de recouvrement de l'espace entre deux groupes d'enquêtés : les étudiant·es des universités de France hexagonale et les étudiant·es des université allemandes. Il s'agit ici de comparer les différences d'emprises de l'Union Européenne dessinées par les deux groupes d'étudiant·es.
 
-## Importation des données 
+### Importation des données
 
 Nous commençons par importer les données supplémentaires nécessaires, à savoir les réponses au questionnaire associées à la question de carte mentales (cf. @sec-corpus_B_regionales). Cela permet de sélectionner les répondant·es en fonction de leur pays d'étude.
 
@@ -1314,7 +1455,7 @@ data_french <- subset(data_UE, A0405_cad_univer_lab_country %in% c("France Metro
 data_german <- subset(data_UE, A0405_cad_univer_lab_country %in% c("Germany"))
 ```
 
-## Une grille unique...
+### Une grille unique...
 
 Nous construisons ensuite une seule grille de points (espacés de 100km) sur l'espace européen, avec laquelle nous intersectons respectivement les deux corpus de cartes mentales sélectionnés.
 
@@ -1323,16 +1464,16 @@ Nous construisons ensuite une seule grille de points (espacés de 100km) sur l'e
 emprise <- st_bbox(data_UE)
 
 # Création grille vectorielle de points (objet sfc)
-grid_UE <- st_make_grid(x = emprise, 
+grid_UE <- st_make_grid(x = emprise,
                      cellsize = 100000,      # Résolution en mètres
-                     square = TRUE,          # Forme 
+                     square = TRUE,          # Forme
                      what = "centers")       # Grille de points
 
-# Ajout d'un attribut (identifiant des points) 
+# Ajout d'un attribut (identifiant des points)
 grid_UE <- st_sf(ID = 1:length(grid_UE), geom = grid_UE)
 ```
 
-## ... pour deux cartes
+### ... pour deux cartes
 
 Nous intersectons respectivement chaque sous-corpus avec la même grille et normalisons ensuite les données en rapportant le nombre d'intersections détectées au nombre total d'enquêté·es.
 
@@ -1344,12 +1485,12 @@ Nous intersectons respectivement chaque sous-corpus avec la même grille et norm
 #| fig-align: center
 
 # Intersections grille - polygones
-result_fr <- st_intersects(x = grid_UE, 
-                           y = data_french, 
-                           sparse = TRUE) 
+result_fr <- st_intersects(x = grid_UE,
+                           y = data_french,
+                           sparse = TRUE)
 
 # Récupération du nombre d'intersections
-grid_UE$count_fr <- lengths(result_fr) 
+grid_UE$count_fr <- lengths(result_fr)
 
 # Normalisation
 grid_UE$pct_fr <- grid_UE$count_fr / length(unique(data_french$X0001_met_respID_aut)) * 100
@@ -1362,32 +1503,32 @@ Nous obtenons la carte synthétique de l'emprise imaginée de l'UE par les étud
 #| fig-align: center
 #| code-fold: true
 #| code-summary: Cacher/Montrer le code
-
+#| eval: false
 # initialisation de la fenêtre sur l'emprise choisie
 mf_init(grid_UE)
 
 # Ajout fond de carte
-mf_map(x = world, 
+mf_map(x = world,
        border = "lightblue",
        col = "gray90",
        lwd = 0.5,
        add = TRUE)
 
 # cartographie des intersections
-mf_map(x = grid_UE, 
-       var = "pct_fr", 
-       type = "choro", 
-       breaks = c(0,10,20,30,40,50,60,70,80,90,100), 
-       border = NA, 
+mf_map(x = grid_UE,
+       var = "pct_fr",
+       type = "choro",
+       breaks = c(0,10,20,30,40,50,60,70,80,90,100),
+       border = NA,
        pal = "Rocket",
-       alpha = 0.6, 
-       leg_pos = "left", 
+       alpha = 0.6,
+       leg_pos = "left",
        leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées 'UE'",
        leg_val_rnd = 1,
        add = TRUE)
 
 # superposition des frontières
-mf_map(x = world, 
+mf_map(x = world,
        border = "lightblue",
        col = NA,
        lwd = 0.2,
@@ -1406,12 +1547,12 @@ mf_layout(title = "Emprises cumulées des cartes de la régions 'UE' - Etudiant�
 
 
 # Calcul des intersections grille - polygones
-result_de <- st_intersects(x = grid_UE, 
-                           y = data_german, 
-                           sparse = TRUE) 
+result_de <- st_intersects(x = grid_UE,
+                           y = data_german,
+                           sparse = TRUE)
 
 # Récupération du nombre d'intersections
-grid_UE$count_de <- lengths(result_de) 
+grid_UE$count_de <- lengths(result_de)
 
 # Normalisation
 grid_UE$pct_de <- grid_UE$count_de / length(unique(data_german$X0001_met_respID_aut)) * 100
@@ -1425,32 +1566,32 @@ Nous obtenons cette carte synthétique de l'emprise imaginée de l'UE par les é
 #| fig-align: center
 #| code-fold: true
 #| code-summary: Cacher/Montrer le code
-
+#| eval: false
 # initialisation de la fenêtre sur l'emprise choisie
 mf_init(grid_UE)
 
 # Ajout fond de carte
-mf_map(x = world, 
+mf_map(x = world,
        border = "lightblue",
        col = "gray90",
        lwd = 0.5,
        add = TRUE)
 
 # cartographie des intersections
-mf_map(x = grid_UE, 
-       var = "pct_de", 
-       type = "choro", 
-       breaks = c(0,10,20,30,40,50,60,70,80,90,100), 
-       border = NA, 
+mf_map(x = grid_UE,
+       var = "pct_de",
+       type = "choro",
+       breaks = c(0,10,20,30,40,50,60,70,80,90,100),
+       border = NA,
        pal = "Rocket",
-       alpha = 0.6, 
-       leg_pos = "left", 
+       alpha = 0.6,
+       leg_pos = "left",
        leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées 'UE'",
        leg_val_rnd = 1,
        add = TRUE)
 
 # superposition des frontières
-mf_map(x = world, 
+mf_map(x = world,
        border = "lightblue",
        col = NA,
        lwd = 0.2,
@@ -1471,7 +1612,7 @@ Dans l'exemple présenté ici, l'analyse des deux corpus de cartes mentales (fra
 
 :::
 
-## Cartographie différentielle
+### Cartographie différentielle
 
 Pour aller plus loin, la comparaison de ces deux cartes synthétiques peut être formalisée par la construction d'une carte différentielle qui met en exergue les écarts de représentation d'un même objet spatial entre deux groupes d'individus.
 
@@ -1490,7 +1631,7 @@ Pour la construction d'isolignes, nous devons déterminer des bornes de classes 
 
 ```{r}
 # Construction d'un vecteur de bornes de classes
-discr <- c(min(grid_UE$diff_fr_de), -20,-10,-5,-2,0,0,2,5,10,20,30, 
+discr <- c(min(grid_UE$diff_fr_de), -20,-10,-5,-2,0,0,2,5,10,20,30,
            max(grid_UE$diff_fr_de))
 ```
 
@@ -1505,7 +1646,7 @@ cols <- mf_get_pal(n = c(5, 6), pal = c("greens", "Reds 2"), neutral = NA)
 
 ```{r}
 iso_surface <- mapiso(x = grid_UE,
-               var = "diff_fr_de", 
+               var = "diff_fr_de",
                breaks = discr)
 
 ```
@@ -1515,41 +1656,41 @@ Enfin nous cartographions le résultat.
 ```{r testfig}
 #| fig-align: center
 #| code-fold: true
-
+#| eval: false
 # Paramétrage de l'emprise
 mf_init(iso_surface)
 
 # Ajout fond de carte
-mf_map(x = world, 
+mf_map(x = world,
        border = "lightblue",
        col = "gray90",
        lwd = 0.5,
        add = TRUE)
 
 # cartographie des intersections
-mf_map(x = iso_surface, 
-       var = "isomin", 
-       type = "choro", 
-       breaks = discr, 
-       border = NA, 
+mf_map(x = iso_surface,
+       var = "isomin",
+       type = "choro",
+       breaks = discr,
+       border = NA,
        pal = cols,
-       alpha = 0.6, 
-       leg_pos = "left", 
+       alpha = 0.6,
+       leg_pos = "left",
        leg_title = "Différence en\npoints (%)",
        leg_val_rnd = 1,
        add = TRUE)
 
 # superposition des frontières
-mf_map(x = world, 
+mf_map(x = world,
        border = "white",
        col = NA,
        lwd = 0.3,
        add = TRUE)
 
 # Ajout d'un bloc de légende
-mf_legend(type = "typo", 
-          val = c("Les étudiant·es de l'hexagone", 
-                  "Les étudiant·es en Allemagne"), 
+mf_legend(type = "typo",
+          val = c("Les étudiant·es de l'hexagone",
+                  "Les étudiant·es en Allemagne"),
           pal = c("#7F000D99","#267C3599"),
           pos = "topleft", title = "D'avantage recouvert par :")
 
@@ -1568,6 +1709,10 @@ Par différence de points de pourcentage, on voit apparaître en vert les espace
 Nous percevons également que plusieurs territoires, non-membres de l'UE, comme le Royaume-uni, l'Ukraine, la Serbie, l'Albanie, etc. semblent plus souvent inclus dans l'UE par les étudiant·es du corpus français que par les étudiant·es du corpus allemand.
 
 :::
+
+
+
+
 
 # Conclusion {.unnumbered}
 
