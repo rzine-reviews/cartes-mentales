@@ -172,3 +172,28 @@ osm_tiles <- terra::rast("data/OSM.tif")
 mf_raster(osm_tiles)
 
 
+-----------------------
+  
+  st_layers("data/Couche Polygones.gpkg")
+
+  mentals_maps_beyrouth  <- st_read(dsn ="data/Couche Polygones.gpkg", quiet = TRUE)
+
+mentals_maps_beyrouth <- mentals_maps_beyrouth[mentals_maps_beyrouth$Indicateur %in% "Positif", c(1,2,13) ]
+mentals_maps_beyrouth <- st_transform(mentals_maps_beyrouth, crs = 3857)
+st_write(mentals_maps_beyrouth, dsn = "data/makhlouta_survey.gpkg", layer = "mental_maps", append = FALSE)
+
+# Création du dictionnaire des variables
+
+dictionnaire <- data.frame(
+  variables = names(mentals_maps_beyrouth),
+  valeur = sapply(mentals_maps_beyrouth, function(x) {
+    modalites <- unique(x[!is.na(x)])
+    paste(modalites, collapse = ";")
+  }),
+  stringsAsFactors = FALSE
+)
+
+# Afficher le dictionnaire
+View(dictionnaire)
+
+write.csv(dictionnaire, "data/dictionnaire")
