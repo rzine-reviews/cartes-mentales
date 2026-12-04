@@ -62,7 +62,8 @@ contributes:
       reference-location: document    
       hover-citations: true
       hover-footnotes: true
-      fig-format: svg
+      fig-format: png
+      fig-dpi: 300
       fig-width: 7
       fig-height: 5
       code-summary: "Cacher/Montrer le code"
@@ -74,6 +75,10 @@ contributes:
         fig-prefix: Figure
         tbl-prefix: Table
         html-math-method: katex
+        
+        html:
+    fig-format: png
+    fig-dpi: 300
     
     
 

@@ -25,3 +25,19 @@ figcaption {
   font-style: italic;
   font-size: 0.85em;
 }
+
+
+
+.quarto-banner-title-block p{
+text-align: justify;
+
+}
+
+.abstract p {
+text-align: justify;
+}
+
+.quarto-title-meta-author {
+  display: block;
+}
+

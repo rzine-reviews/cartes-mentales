@@ -3,8 +3,8 @@ project:
   render: 
     - index.qmd
 
-title: Synthétiser un corpus de cartes mentales
-subtitle: "Cartographie agrégée de représentations spatiales"
+title: Superposer des représentations spatiales
+subtitle: "Représenter des cartes mentales cumulées"
 date: today
 # date-modified: last-modified
 author:
@@ -19,7 +19,7 @@ author:
         url: "https://geographie-cites.cnrs.fr/"
   - name: "Elina Marveaux"
     affiliations:
-      - name: "Université Gustave Eiffel, Laboratoire AME-SPLOTT"
+      - name: "CNRS | UMR LADYSS - UMR IRIS"
         url: "https://splott.univ-gustave-eiffel.fr"
     orcid: 0009-0000-8667-3019
   - name: "Hugues Pecout"
