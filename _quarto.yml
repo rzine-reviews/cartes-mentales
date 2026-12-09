@@ -3,8 +3,8 @@ project:
   render: 
     - index.qmd
 
-title: Superposer des représentations spatiales
-subtitle: "Représenter des cartes mentales cumulées"
+title: Aggréger des représentations spatiales
+subtitle: "Représentation cumulative des carte mentales"
 date: today
 # date-modified: last-modified
 author:
