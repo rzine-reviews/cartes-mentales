@@ -683,7 +683,7 @@ Dans ce cas, les deux dimensions de la matrice (longitude et latitude) permetten
 
 Nous avons ainsi utilisé cette méthode de représentation cartographique afin d'analyser les deux ensembles de cartes mentales de manière agrégée, en vue d'une interprétation synthétique et quantifiée de tracés aux formats papier (enquête de Jean Makhlouta) et numérique (enquête de l'ANR-DFG Imageun et de Camille Dabestani) collectés. Nous avons décomposé la construction de cartes de chaleur à partir de ces deux corpus de cartes mentales (@fig-img_methode) :
 
-1. Création d'une grille régulière, comme maillage de référence (cf. @sec-creation_dune_grille ).
+1. Création d'une grille régulière de points, comme maillage de référence (cf. @sec-creation_dune_grille ).
 2. Cumul (comptage) des polygones dessinés dans la grille régulière (cf. @sec-aggregation_des_cartes).
 3. Simplification de la représentation graphique matricielle en isolignes (cf. @sec-carte_synthetique).
 
@@ -717,46 +717,6 @@ Construction d'une **grille régulière de points** :
 
 ::: panel-tabset
 
-##### A. Construction d'un **carroyage**
-
-Pour cartographier les délimitations du corpus "Beyrouth", nous construisons un carroyage de 100x100m. À cette échelle locale, cette résolution permet de couvrir la totalité de l'emprise spatiale tout en garantissant une finesse d'analyse et un temps de calcul concevable.
-
-La fonction `st_make_grid()` du package sf permet de construire cette grille régulière vectorielle.
-
-```{r grille}
-#| fig-align: center
-
-
-# Récupération de l'emprise géographique de cartes mentales colléctées
-emprise <- st_bbox(mentals_maps_beyrouth)
-
-# Création grille vectorielle - objet sfc
-grid_beyrouth <- st_make_grid(x = emprise,              # Étendue de la grille
-                              cellsize = 100,           # Résolution en mètres
-                              square = TRUE,            # Forme
-                              what = "polygons")        # Grille de surface
-
-# Ajout d'un attribut (identifiant) à l'objet sfc (= objet sf)
-grid_beyrouth <- st_sf(ID = 1:length(grid_beyrouth ), geom = grid_beyrouth )
-
-
-```
-
-Pour l'affichage de la grille régulière créée :
-
-```{r grille_map}
-#| eval: false
-#| fig-align: center
-
-# Cartographie
-mf_init(st_bbox(mentals_maps_beyrouth))
-mf_map(x = beyrouth,
-     col = "#cccccc",
-     border = "white",
-       add = TRUE)
-mf_map(x = grid_beyrouth, col = NA, lwd= 0.4, add = TRUE)
-
-```
 
 ##### A. Beyrouth
 
@@ -852,49 +812,7 @@ Intersection **grille de points - polygones** :
 
 ::: panel-tabset
 
-### A. Intersection **carroyage - polylignes**
-
-Dans le cas de Beyrouth, puisque nous souhaitons intersecter uniquement les délimitations, nous transformons dans un premier temps les polygones dessinés en polylignes. Cela permet de ne prendre en compte que les contours des zones délimitées et non leur surface. Nous utilisons ainsi la fonction `st_cast()` pour convertir la géométrie de la couche géographique en `MULTILINESTRING`.
-
-```{r}
-#| eval: true
-mentals_maps_beyrouth_line <- st_cast(mentals_maps_beyrouth, to = "MULTILINESTRING")
-```
-
-Ensuite, nous détectons les intersections des contours dessinés (polylignes) avec le carroyage avec la fonction `st_intersects()`.
-
-```{r}
-#| eval: true
-# Calcul des intersections grille - polylignes
-result_inter_polyligne <- st_intersects(x = grid_beyrouth,
-                                        y = mentals_maps_beyrouth_line,
-                                        sparse = TRUE)
-```
-
-Le résultat des intersections est stocké dans un objet `list`, dont chaque vecteur correspondant à un carreau, contient l'index de ses polylignes intersectées.
-
-```{r}
-# Quelles(s) carte(s) mentale(s) intersecte(nt) le 30e carreau de la grille ?
-result_inter_polyligne[[30]]
-```
-
-Nous utilisons la fonction `lenghts()` sur l'objet `list` généré afin de compter le nombre d'intersections de chaque carreau de la grille avec l'ensemble des délimitations des quartiers dessinés. Le nombre d'intersections détectées est directement stocké dans la variable `count` de la grille.
-
-```{r}
-# Ajout du nombre d'intersections détectés dans la variable "count"
-grid_beyrouth$count <- lengths(result_inter_polyligne)
-```
-
-Nous obtenons ainsi une représentation graphique simple du nombre d'intersections détectées par carreaux :
-
-```{r}
-#| fig-align: center
-
-plot(grid_beyrouth["count"])
-```
-
-
-### B. Beyrouth
+### A. Beyrouth
 
 Pour le corpus "Caraïbe" d'Imageun, nous détectons les intersections des polygones dessinés avec la grille de points régulière en utilisant la fonction `st_intersects()`.
 
@@ -942,7 +860,7 @@ mf_map(
 
 
 
-### C.IMAGEUN
+### B.IMAGEUN
 
 Pour le corpus "Caraïbe" d'Imageun, nous détectons les intersections des polygones dessinés avec la grille de points régulière en utilisant la fonction `st_intersects()`.
 
@@ -1130,109 +1048,6 @@ st_write(grid_beyrouth, dsn = "data/grids.gpkg", layer = "isobande_beyrouth", de
 
 Nous disposons de toute l'information nécessaire à la construction d'une carte de chaleur représentant la densité des zones ou des tracés dessinés. Cette information étant stockée sous la forme d'un maillage régulier (carreaux ou points), sa représentation graphique est continue et d'aspect "carroyé", comme le montre les figures précédentes.
 
-::: panel-tabset
-
-### A. Rendu graphique sur un carroyage
-
-```{r}
-#| eval: false
-#| echo: false
-#| fig-align: center
-
-mf_init(grid_beyrouth)
-
-# Ajout fond de carte
-mf_map(x = beyrouth,
-       border = "lightblue",
-       col = "gray90",
-       lwd = 0.5,
-       add = TRUE)
-
-# cartographie des intersections
-mf_map(x = grid_beyrouth,
-       var = "ratio",
-       type = "choro",
-       breaks = mf_get_breaks(grid_beyrouth$ratio, breaks = "equal"),
-       border = NA,
-       pal = "Rocket",
-       leg_no_data = "0",
-       leg_val_rnd = 0,
-       alpha = 0.6,
-       leg_pos = "left",
-       leg_title = "Tracés (%) des\nlimites dessinées",
-       add = TRUE)
-
-# superposition des frontières
-mf_map(x = beyrouth,
-       border = "lightblue",
-       col = NA,
-       lwd = 0.2,
-       add = TRUE)
-
-
-# Éléments de mise en page
-mf_layout(title = "Découpage de Beyrouth réalisé par les répondant·es",
-          credits = "Auteurs : Hugues Pecout, 2025\nSource : Jean Makhlouta,2025")
-
-
-```
-
-### B. Rendu graphique sur une grille de points
-
-```{r}
-#| eval: false
-#| echo: false
-#| fig-align: center
-
-# initialisation de la fenêtre sur l'emprise choisie (bbox)
-mf_init(grid_caraibes)
-
-# Ajout fond de carte
-mf_map(world,
-       border = "lightblue",
-       col = "gray90",
-       lwd = 0.5,
-       add = TRUE)
-
-# cartographie des intersections
-mf_map(x = grid_caraibes,
-       var = "ratio",
-       type = "choro",
-       breaks = c(1,10,20,20,40,50,60,70,80,90,95),
-       border = NA,
-       pal = "Rocket",
-       leg_no_data = "0",
-       leg_val_rnd = 0,
-       alpha = 0.6,
-       cex = 0.6,
-       leg_pos = "left",
-       leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées 'Caraïbes'",
-       add = TRUE)
-
-# superposition des frontières
-mf_map(world,
-       border = "lightblue",
-       col = NA,
-       lwd = 0.2,
-       add = TRUE)
-
-# Plot the additionnal text
-text(x = 7100000,
-     y = 9986523,
-     cex = .8,
-     labels = paste0(length(unique(mentals_maps_macro$X0001_met_respID_aut)), " répondant·es",
-                     "\n", nrow(mentals_maps_macro), " tracés"))
-
-
-# Habillage final
-mf_layout(title = "Emprises cumulées des cartes mentales de la régions 'Caraïbes'",
-          credits = "Auteur·es : Elina Marveaux, Camille Dabestani, & Hugues Pecout\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database")
-
-mf_arrow(pos = "topright")
-
-```
-:::
-
 
 Bien que ces cartes soit interprétables en l'état, il est possible d'améliorer leur lisibilité et leur efficacité graphique en construisant des isolignes[^isolignes] à partir de la grille régulière de points.
 
@@ -1257,24 +1072,7 @@ Cela permet, à partir de nos données, d'estimer des points inconnus dont la va
 ![Construction d'isolignes pour les valeurs 10, 20, 30, 40 et 50, à partir des centroïdes du carroyage.</br>Auteur : Pecout H., 2025](figures/Isoline_shema.png){#fig-isoligne_schema fig-align="center"}
 
 
-Dans le cas où la grille utilisée est un carroyage (ce qui l'est pour le corpus "Beyrouth"), la première étape consiste à la transformer en grille régulière de points. Cela revient à extraire les centroïdes[^centro] des carreaux de la grille régulière, ici en appliquant la fonction `st_centroid()` du package `sf` sur le carroyage vectoriel :
 
-```{r}
-#| fig-align: center
-grid_beyrouth_pts <- st_centroid(grid_beyrouth)
-```
-
-```{r}
-#| echo: false
-#| fig-align: center
-#| layout: [[50,50],[50,50]]
-#| eval: false
-mf_map(grid_beyrouth)
-title("Carroyage = grid_beyrouth")
-mf_map(grid_beyrouth_pts, cex = 0.2)
-title("Grille de point = grid_beyrouth_pts")
-
-```
 
 ### Discrétisation
 
@@ -1297,50 +1095,52 @@ Pour calculer automatiquement les bornes de classes d'une discrétisation à amp
 
 
 
-mf_distr(grid_beyrouth_pts$ratio, nbins = 25)
+mf_distr(grid_beyrouth$ratio, nbins = 40)
 
-breaks_delim  <- c(1, 4, 11, 22, 33, 45, 59, 76, 94.1)
+breaks_delim_beyrouth  <- c(1.19, 
+                            4.5, 
+                            10.9, 
+                            21.1, 
+                            35.2, 
+                            50.6,
+                            64.7,
+                            77.6,
+                            max(grid_beyrouth$ratio, na.rm = TRUE))
 
+mf_distr(grid_beyrouth$ratio, breaks = breaks_delim_beyrouth, nbins = 40)
 
-# Discrétisation par amplitudes égales en 9 classes (8 bornes) (intersections des limites de quartier)
-breaks_delim <- mf_get_breaks(x = grid_beyrouth_pts$ratio,
-                              breaks = "ckmeans",
-                              nbreaks = 8)
-
-# Discrétisation par amplitudes égales en 9 classes (8 bornes) (intersections des surfaces de région)
-breaks_area <- mf_get_breaks(x = grid_caraibes$ratio,
-                             breaks = "equal",
-                             nbreaks = 8)
-
-# Bornes de classes calculées
-print(breaks_delim)
 
 ```
 
 ### A. IMAGEUN
 
-
-:::
-
-
 ```{r}
 #| eval: true
 #| fig-align: center
 
-# Discrétisation par amplitudes égales en 9 classes (8 bornes) (intersections des limites de quartier)
-breaks_delim <- mf_get_breaks(x = grid_beyrouth_pts$ratio,
-                              breaks = "equal",
-                              nbreaks = 8)
 
-# Discrétisation par amplitudes égales en 9 classes (8 bornes) (intersections des surfaces de région)
-breaks_area <- mf_get_breaks(x = grid_caraibes$ratio,
-                             breaks = "equal",
-                             nbreaks = 8)
+mf_distr(grid_caraibes$ratio, nbins = 50)
 
-# Bornes de classes calculées
-print(breaks_delim)
+breaks_delim_caraibes  <- c(1.28, 
+                            3.2, 
+                            8.3, 
+                            14.7, 
+                            22.4, 
+                            32.7, 
+                            44.2, 
+                            55.8,
+                            66, 
+                            78.9, 
+                            93.6)
+
+mf_distr(grid_caraibes$ratio, nbins = 50, breaks = breaks_delim_caraibes)
+
+
 
 ```
+:::
+
+
 
 ### Création d'isolignes
 
@@ -1356,7 +1156,7 @@ Le package `mapiso` permet de créer des isolignes en fonction d'une discrétisa
 
 iso_limites <- mapiso(x = grid_beyrouth,
                var = "ratio",
-               breaks = breaks_delim)
+               breaks = breaks_delim_beyrouth)
 
 ```
 
@@ -1376,7 +1176,7 @@ mf_map(iso_limites)
 
 iso_surface <- mapiso(x = grid_caraibes,
                var = "ratio",
-               breaks = breaks_area)
+               breaks = breaks_delim_caraibes)
 ```
 
 Voici l'affichage des isolignes (objet `sf` de polygones) générées :
@@ -1418,7 +1218,7 @@ mf_map(x = beyrouth,
 mf_map(x = iso_limites,
        var = "isomin",
        type = "choro",
-       breaks = breaks_delim,
+       breaks = breaks_delim_beyrouth,
        border = NA,
        pal = "Rocket",
        alpha = 0.6,
@@ -1460,7 +1260,7 @@ mf_map(x = beyrouth,
 mf_map(x = iso_limites,
        var = "isomin",
        type = "choro",
-       breaks = breaks_delim,
+       breaks = breaks_delim_beyrouth,
        border = NA,
        pal = "Rocket",
        alpha = 0.6,
@@ -1510,7 +1310,7 @@ mf_map(x = world,
 mf_map(x = iso_surface,
        var = "isomin",
        type = "choro",
-       breaks = breaks_area,
+       breaks = breaks_delim_caraibes,
        border = NA,
        pal = "Rocket",
        alpha = 0.6,
@@ -1554,7 +1354,7 @@ mf_map(x = world,
 mf_map(x = iso_surface,
        var = "isomin",
        type = "choro",
-       breaks = breaks_area,
+       breaks = breaks_delim_caraibes,
        border = NA,
        pal = "Rocket",
        alpha = 0.6,
@@ -1592,8 +1392,7 @@ Cette même démarche permet d'appréhender et de comparer des groupes au sein d
 ## Cartographie des limites
 
 
-
-### Corpus utilisés
+Corpus utilisés ?
 
 ```{r}
 
@@ -1601,7 +1400,30 @@ mentals_maps_UE <- subset(mentals_maps_macro_reg,
                           E1903_map_rgname_concept_fr %in% c("UE"))
 
 
+```
 
+Les cartes mentales :
+
+```{r}
+  mf_map(mentals_maps_UE, col = NA, border = NA)
+mf_map(world,
+     col = "#cccccc",
+     border = "white",
+       add = TRUE)
+
+mf_map(mentals_maps_UE,
+     col = NA,
+     border = "#85c1d3",
+     lwd = 1,
+     add = TRUE)
+
+title("Tous les tracés des régions nommées 'UE'",  adj = 0, cex.main = .9)
+
+
+```
+
+### Construction carroyage
+```{r}
 # Création grille vectorielle - objet sfc
 grid_UE <- st_make_grid(x = mentals_maps_UE,              # Étendue de la grille
                               cellsize = 100000,     # Résolution en mètres
@@ -1633,6 +1455,14 @@ grid_UE$ratio <- grid_UE$count / length(unique(mentals_maps_UE$X0001_met_respID_
 # Remplacement des valeurs "0" par "NA".
 grid_UE$ratio[grid_UE$ratio == 0] <- NA
 
+```
+
+conversion en grille de point :
+
+Dans le cas où la grille utilisée est un carroyage, la première étape consiste à la transformer en grille régulière de points. Cela revient à extraire les centroïdes[^centro] des carreaux de la grille régulière, ici en appliquant la fonction `st_centroid()` du package `sf` sur le carroyage vectoriel :
+
+```{r}
+
 grid_UE_pts <- st_centroid(grid_UE)
 
 grid_UE_pts <- st_set_geometry(
@@ -1645,33 +1475,69 @@ grid_UE_pts <- st_set_geometry(
   )
 )
 
-
-
-```
-
-### Cartographie
-
-```{r}
-
-
 # Nombre de centroïdes distincts en X et Y
 coords <- st_coordinates(grid_UE_pts)
 length(unique(coords[,1]))
 length(unique(coords[,2]))
 
-# plot(grid_UE_pts["count"])
-# plot(grid_UE["count"])
 
-breaks_delim <- mf_get_breaks(x = grid_UE_pts$ratio,
-                              breaks = "equal",
-                              nbreaks = 8)
 
+
+```
+
+Grille de points :
+
+
+
+```{r}
+mf_map(
+  x = grid_UE_pts,
+  var = "ratio",
+  type = "choro",
+  cex = 1,
+  breaks = c(1,10,20,30,40,50,60,70,max(grid_beyrouth$count)),
+  pal = "Reds",
+  leg_pos = "topright"
+)
+
+
+```
+
+
+
+### interpolation spatial
+
+Dicrétisation et construction isoligne : 
+
+```{r}
+
+
+breaks_delim_UE <- mf_get_breaks(x = grid_UE_pts$ratio,
+                              breaks = "fisher",
+                              nbreaks = 7)
+breaks_delim_UE <- c(1.35, 
+                  3.3,  
+                  7.4,
+                  11.5,
+                  16.9,
+                  21, 
+                  30.5,
+                  48.7)
+
+
+
+mf_distr(grid_UE_pts$ratio, breaks = breaks_delim_UE, nbins = 40)
 
 iso_limites <- mapiso(x = grid_UE_pts,
                var = "ratio",
-               breaks = breaks_delim)
+               breaks = breaks_delim_UE)
                
-               # Paramètrage de l'emprise de la carte
+mf_map(iso_limites)
+```
+
+### Cartographie
+
+```{r}
 
 mf_init(iso_limites)
 
@@ -1686,7 +1552,7 @@ mf_map(x = world,
 mf_map(x = iso_limites,
        var = "isomin",
        type = "choro",
-       breaks = breaks_delim,
+       breaks = breaks_delim_UE,
        border = NA,
        pal = "Rocket",
        alpha = 0.6,
@@ -1772,7 +1638,7 @@ Nous intersectons respectivement chaque sous-corpus avec la même grille et norm
 
 :::: panel-tabset
 
-### Pour les étudiant·es des universités de France hexagonale
+### Etudiant·es universités France hexagonale
 
 ```{r}
 #| fig-align: center
@@ -1790,7 +1656,33 @@ grid_UE$pct_fr <- grid_UE$count_fr / length(unique(data_french$X0001_met_respID_
 
 ```
 
-Nous obtenons la carte synthétique de l'emprise imaginée de l'UE par les étudiant·es de l'hexagone :
+
+### Etudiant·es universités allemand·es
+
+```{r}
+#| fig-align: center
+
+
+# Calcul des intersections grille - polygones
+result_de <- st_intersects(x = grid_UE,
+                           y = data_german,
+                           sparse = TRUE)
+
+# Récupération du nombre d'intersections
+grid_UE$count_de <- lengths(result_de)
+
+# Normalisation
+grid_UE$pct_de <- grid_UE$count_de / length(unique(data_german$X0001_met_respID_aut)) * 100
+
+```
+
+::::
+
+Nous obtenons deux cartes synthétiques de l'emprise imaginée de l'UE par les étudiant·es des universités françaises et allemand·es :
+
+:::: {.columns}
+
+::: {.column width="49%"}
 
 ```{r}
 #| fig-align: center
@@ -1832,28 +1724,13 @@ mf_layout(title = "Emprises cumulées des cartes de la régions 'UE' - Etudiant�
           credits = "Auteur·es : Elina Marveaux, Camille Dabestani, & Hugues Pecout\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database")
 
 ```
+:::
 
-### Pour les étudiant·es des universités allemand·es
+::: {.column width="2%"}
+<!-- empty column to create gap -->
+:::
 
-```{r}
-#| fig-align: center
-
-
-# Calcul des intersections grille - polygones
-result_de <- st_intersects(x = grid_UE,
-                           y = data_german,
-                           sparse = TRUE)
-
-# Récupération du nombre d'intersections
-grid_UE$count_de <- lengths(result_de)
-
-# Normalisation
-grid_UE$pct_de <- grid_UE$count_de / length(unique(data_german$X0001_met_respID_aut)) * 100
-
-```
-
-
-Nous obtenons cette carte synthétique de l'emprise imaginée de l'UE par les étudiant·es des universités allemand·es :
+::: {.column width="49%"}
 
 ```{r}
 #| fig-align: center
@@ -1896,7 +1773,13 @@ mf_layout(title = "Emprises cumulées des cartes de la régions 'UE' - Etudiant�
 
 ```
 
+
+:::
+
 ::::
+
+
+
 
 :::{.callout-tip}
 ## Commentaire de cartes
