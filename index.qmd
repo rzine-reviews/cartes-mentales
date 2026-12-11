@@ -98,11 +98,11 @@ library(mapiso)   # Création d'isobandes
 
 # Import caché des données
 
-
-world <-  st_as_sf(readRDS("data/world/gadm/gadm36_adm0_r5_pk.rds")) 
-world <- st_transform(world, crs = 3857)
-beyrouth <- st_read(dsn ="data/beyrouth.gpkg", layer="quartier", quiet = TRUE)
+world <- st_read(dsn ="data/mind_maps.gpkg", layer="world", quiet = TRUE)
+beirut <- st_read(dsn ="data/mind_maps.gpkg", layer="Beirut", quiet = TRUE)
 osm_tiles <- terra::rast("data/OSM.tif")
+
+
 ```
 
 
@@ -130,7 +130,7 @@ Le Corpus B est lui, constitué de cartes mentales numériques intégrées au se
 
 |   | 1\. Cartes mentales "locales" | 2\. Cartes mentales "globales" |
 |:---------------:|:-------------------------------:|:----------------------------------:|
-| **Contexte de production** | Thèse [@dabestani_refaire_2025]   ANR-DFG IMAGEUN | Thèse [@makhlouta_repenser_2025] |
+| **Contexte de production** | Thèse [@makhlouta_repenser_2025] | ANR-DFG IMAGEUN, Thèse [@dabestani_refaire_2025] |
 | **Type d'enquête** | **Entretien**, collecte **supervisée** | Enquête **non-supervisée** |
 | **Questionnement par carte mentale ?** | **Délimitations** et représentations positives et négatives de **quartier** | Délimitation de sa **région** d'appartenance |
 | **Outil de collecte** | Saisie sur **papier** - Cartographie sur un fond de carte avec uniquement la délimitation de quartiers | Saisie **numérique** - Cartographie sur fond de carte interactif (OpenStreetMap) |
@@ -154,41 +154,66 @@ Pour la première enquête menée à l'échelle de Beyrouth, le corpus de cartes
 
 Les participant·es sont invité·es à réaliser une carte mentale au début d'un entretien semi-directif qui constituait le socle de la recherche. L'entretien s'ouvre sur la consigne suivante : « Entourez les quartiers où l'expression de votre genre ou de votre sexualité est possible. Entourez, avec une autre couleur, ceux où c'est interdit ». Des crayons de couleur sont mis à disposition pour l'exercice et le choix des couleurs est entièrement laissé aux participant·es. Les tracés ainsi dessinés donnent à voir une délimitation de la ville fondée sur leurs ressentis et leurs expériences spatiales.
 
+[Ajouter un mot sur le fond de carte utilisé dans le paragraphe précédent]{.red} 
+
+
 Voici quelques exemples de cartes mentales collectées scannées :
 
-ICI COMMENTAIRE SUR FOND DE CARTE UTILISE
+
 
 :::: {.content-visible when-format="html"}
 ::: panel-tabset
 ###### Carte n°1 {.unnumbered}
 ![](figures/carte-01.jpg)
 
-Commentaire :\
-Source :
+
+::::: {.red} 
+
+Commentaire :rouge = ?; vert = ?
+Source : @makhlouta_repenser_2025
+
+::::: 
+
 
 ###### Carte n°14 {.unnumbered}
 ![](figures/carte-14.jpg)
 
-Commentaire :\
-Source :
+::::: {.red} 
+
+Commentaire : bleu = ?; violet = ?
+Source : @makhlouta_repenser_2025
+
+:::::
 
 ###### Carte n°24 {.unnumbered}
 ![](figures/carte-24.jpg)
 
-Commentaire :\
-Source :
+:::::{.red} 
+
+Commentaire : orange = ?; vert = ?
+Source : @makhlouta_repenser_2025
+
+::::
 
 ###### Carte n°34 {.unnumbered}
 ![](figures/carte-34.jpg)
 
-Commentaire :\
-Source :
+::::: {.red} 
+
+Commentaire : rouge = ?; vert = ?
+Source : @makhlouta_repenser_2025
+
+:::::
 
 ###### Carte n°56 {.unnumbered}
 ![](figures/carte-56.jpg)
 
-Commentaire :\
-Source :
+::::: {.red} 
+
+Commentaire : rouge = ?; vert = ?
+Source : @makhlouta_repenser_2025
+
+:::::
 
 :::
 ::::
@@ -215,7 +240,8 @@ COMMENTAIRE GLOBAL ET SOURCE
 Les cartes sont scannées puis géoréférencées sous QGIS (@fig-ex_digitalisation) et les tracés des participant·es vectorisés sous forme de polygones auxquels sont associés plusieurs attributs, dont, la qualification positive ou négative des espaces entourés. Le tableau et les cartes ci-dessous présentent la synthèse de ces informations sous QGIS.
 
 
-::: {.callout-note title="Du dessin à l'information géographique"}
+##### Du dessin à l'information géographique
+
 Pour réaliser la chaîne de traitements présentée, il est indispensable que les "dessins" collectés soient géoréférencés[^georef] et digitalisés. Cela revient à positionner correctement les cartes mentales dans l'espace en leur assignant des coordonnées géographiques précises, puis à les numériser pour les transformer en données géographiques vectorielles (lignes ou polygones), manipulables et exploitables.
 
 [^georef]: Le géoréférencement est un processus permettant d'attribuer à une image numérique à dimension spatiale (image satellite, plan, etc.) des coordonnées géographiques, en lui appliquant une transformation.
@@ -224,7 +250,7 @@ Pour réaliser la chaîne de traitements présentée, il est indispensable que l
 
 Ainsi, les cartes mentales, représentant des surfaces ou des contours de territoires, sont converties en information géographique manipulable et cartographiable. Ce travail de géoréférencement et de digitalisation (@fig-ex_digitalisation) a par exemple été réalisé pour le premier corpus de cartes mentales utilisé dans cet article (cf. @sec-corpus_A_intra_urbaine).
 
-:::
+##### Les données collectées
 
 Plusieurs variables descripives ont également été saisies dans le cadre de la collecte des cartes mentales : 
 
@@ -254,7 +280,8 @@ Ces données sont mises à disposition dans un fichier *geopackage* qui peut êt
 #| echo: true
 #| eval: true
 
-mentals_maps_beyrouth <- st_read(dsn ="data/makhlouta_survey.gpkg", layer = "mental_maps", quiet = TRUE)
+maps_beirut <- st_read(dsn ="data/mind_maps.gpkg", layer = "Makhlouta_survey", quiet = TRUE)
+
 
 ```
 \
@@ -269,7 +296,7 @@ La table attributaire des zones dessinées :
 # POUR SORTIE HTML
 library(DT)
 datatable(
-    mentals_maps_beyrouth,
+    maps_beirut,
     rownames = FALSE,
     extensions = 'Buttons', options = list(
     dom = 'Bfrtip', pageLength = 5))
@@ -302,18 +329,18 @@ Après digitalisation des délimitations réalisées individuellement sur chaque
 #| echo: false
 #| fig-align: center
 
-beyrouth <- st_read(dsn ="data/beyrouth.gpkg", layer="quartier", quiet = TRUE)
+maps_beirut <- st_read(dsn ="data/mind_maps.gpkg", layer="Makhlouta_survey", quiet = TRUE)
 
 map_mental_brth_1 <- function(){
-    mf_map(x = mentals_maps_beyrouth[1,],     
+    mf_map(x = maps_beirut[1,],     
            col = NA,
            border = NA)
   
-  mf_map(x = beyrouth,
+  mf_map(x = beirut,
      col = "#cccccc",
      border = "white", add = TRUE )
 
-  mf_map(x = mentals_maps_beyrouth[1,],
+  mf_map(x = maps_beirut[1,],
        col = "#85c1d350",
        border = "#85c1d3",
        lwd = 2,
@@ -321,7 +348,7 @@ map_mental_brth_1 <- function(){
 
 # Titre avec l'id du répondant et l'id de la géométrie
 title(paste0(
-  "Enquété n°",mentals_maps_beyrouth[1,]$Numéro.entretien,  " - Zone déssinée n°",mentals_maps_beyrouth[1,]$Numéro.carte.mentale, " - Ressenti positif"), adj = 0, cex.main = .9)
+  "Enquété n°",maps_beirut[1,]$Numéro.entretien,  " - Zone déssinée n°",maps_beirut[1,]$Numéro.carte.mentale, " - Ressenti positif"), adj = 0, cex.main = .9)
 }
 
 map_mental_brth_1()
@@ -336,15 +363,15 @@ map_mental_brth_1()
 
 
 map_mental_brth_all <- function(){
-  mf_map(mentals_maps_beyrouth,     
+  mf_map(maps_beirut,     
            col = NA,
            border = NA)
-mf_map(x = beyrouth,
+mf_map(x = beirut,
      col = "#cccccc",
      border = "white",
        add = TRUE)
 
-mf_map(x = mentals_maps_beyrouth,
+mf_map(x = maps_beirut,
        col = NA,
        border = "#85c1d3",
        lwd = 1,
@@ -401,6 +428,8 @@ La collecte a été effectuée avec l'outil d'enquête Maptionnaire. Cette appli
 
 La question de carte mentale a un statut central dans cette enquête. Elle permet d'inviter les étudiant·es à tracer les régions du monde dans lesquelles ils et elles se trouvent au moment de l'enquête (un à cinq espaces). Après chaque tracé, une fenêtre pop-up permet de nommer l'espace représenté.
 
+##### Les données collectées
+
 Les données sont collectées sous la forme de deux fichiers : le premier (*survey.csv*) contient les réponses aux questions dites « standards » codées de différentes manières (brut, booléens, etc.), et le second, au format *geopackage*, intègre les géométries des cartes mentales tracés (*geometries.gpkg*).
 
 Ces géométries ont fait l’objet de plusieurs étapes de traitement : nettoyage, construction et réparation. Ces opérations, ainsi que les procédures de pseudonymisation, sont décrites en détail dans un article [@IMAGEUN_DEMC2025] accompagné d’un site de présentation et de prise en main [@marveaux_etudier_2024] de la base de données mise à disposition [@marveaux_imageun_2024]. L’ensemble de ces traitements a permis d’obtenir 2 744 géométries, produites par 2 030 répondant·es, couvrant l’ensemble des pays de l’enquête.
@@ -411,8 +440,8 @@ Pour importer la couche géographique contenant les cartes mentales, nous utilis
 #| echo: true
 #| eval: true
 
-mentals_maps_macro_reg <- st_read(dsn = "data/geometries.gpkg",
-                                  layer = "mental_maps", quiet = TRUE)
+mentals_maps_macro_reg <- st_read(dsn = "data/mind_maps.gpkg",
+                                  layer = "IMAGEUN_survey", quiet = TRUE)
 
 ```
 
@@ -563,20 +592,20 @@ Pour la mise en page des cartes de chaleur, nous utiliserons deux fonds de carte
 #| fig-align: center
 
 # Import couche géographique des quartiers de Beyrouth
-beyrouth <- st_read(dsn ="data/beyrouth.gpkg",   # Nom du fichier geopackage
-                    layer="quartier",            # Nom de la couche 
-                    quiet = TRUE)                # Suppression messages
+beirut <- st_read(dsn ="data/mind_maps.gpkg",   # Nom du fichier geopackage
+                    layer="Beirut",               # Nom de la couche 
+                    quiet = TRUE)                 # Suppression messages
 
 
 # Récupération d'une tuile OSM centrée sur Beyrouth
-osm_tiles <- get_tiles(x = st_buffer(beyrouth, 500),    # Emprise 
+osm_tiles <- get_tiles(x = st_buffer(beirut, 500),    # Emprise 
                        provider = "OpenTopoMap",        # Fournisseur 
                        zoom = 14,                       # niveau de zoom
                        crop = TRUE)                     # Découpage tuiles
 
 # Affichage des données
-mf_raster(osm_tiles)        # Affichage du fond OSM
-mf_map(beyrouth,            # Affichage des quartiers
+mf_raster(osm_tiles, alpha = 0.6)        # Affichage du fond OSM
+mf_map(beirut,            # Affichage des quartiers
        col = "white",       # Couleur de fond 
        alpha = 0.4,         # Opacité de la couche
        border = "black",    # Couleur de bordure
@@ -589,15 +618,14 @@ mf_map(beyrouth,            # Affichage des quartiers
 #| out-width: 100%
 
 
-
 # Affichage
-mf_raster(osm_tiles)
-mf_map(beyrouth,
-       col = "white",
-       alpha = 0.4,
-       border = "black",
-       lwd = 1,
-       add = TRUE)
+mf_raster(osm_tiles, alpha = 0.6)
+mf_map(beirut,            # Affichage des quartiers
+       col = "white",       # Couleur de fond 
+       alpha = 0.4,         # Opacité de la couche
+       border = "black",    # Couleur de bordure
+       lwd = 1,             # Largeur de bordure 
+       add = TRUE)          # Ajout à la carte 
 
 mf_legend(
   type = "symb",
@@ -726,42 +754,23 @@ Pour cartographier les délimitations du corpus "Beyrouth", nous construisons un
 #| fig-align: center
 
 # Récupération de l'emprise géographique de cartes mentales colléctées
-emprise <- st_bbox(beyrouth)
+emprise <- st_bbox(beirut)
 
 # Création grille vectorielle de points (objet sfc)
-grid_beyrouth <- st_make_grid(x = emprise,   # Étendue de la grille
-                     cellsize = 100,      # Résolution en mètres
+grid_beirut <- st_make_grid(x = emprise,   # Étendue de la grille
+                     cellsize = 150,      # Résolution en mètres
                      square = TRUE,          # Forme
                      what = "centers")       # Grille de points
 
 # Ajout d'un attribut (identifiant) à l'objet sfc (= objet sf)
-grid_beyrouth <- st_sf(ID = 1:length(grid_beyrouth), geom = grid_beyrouth )
+grid_beirut <- st_sf(ID = 1:length(grid_beirut), geom = grid_beirut )
 
 ```
 
-Pour l'affichage de la grille régulière créée :
-
-```{r grille_map_2}
-#| eval: false
-#| fig-align: center
-
-# Cartographie
-mf_init(st_bbox(mentals_maps_beyrouth))
-mf_map(x = beyrouth,
-     col = "#85c1d350",
-     border = "#85c1d3",
-     lwd = 1,
-     add = TRUE)
-mf_map(x = grid_beyrouth, cex = 0.3, add = TRUE)
-
-
-
-
-```
 
 ##### B. IMAGEUN
 
-Pour le corpus "IMAGEUN" nous suivrons la procédure de cartographie par cumul des surfaces. Pour ce faire nous construisons cette fois-ci une grille régulière de **points**, toujours avec la fonction `st_make_grid()` de `sf`. Ici, ces points sont espacés de 100km pour répondre aux mêmes contraintes que précédemment, couverture de l'emprise, finesse d'analyse et optimisation du temps de calcul.
+Pour le corpus "IMAGEUN" nous suivrons la procédure de cartographie par cumul des surfaces. Pour ce faire nous construisons cette fois-ci une grille régulière de **points**, toujours avec la fonction `st_make_grid()` de `sf`. Ici, ces points sont espacés de 50km pour répondre aux mêmes contraintes que précédemment, couverture de l'emprise, finesse d'analyse et optimisation du temps de calcul.
 
 ```{r grille_pts}
 #| fig-align: center
@@ -771,7 +780,7 @@ emprise <- st_bbox(mentals_maps_macro)
 
 # Création grille vectorielle de points (objet sfc)
 grid_caraibes <- st_make_grid(x = emprise,   # Étendue de la grille
-                     cellsize = 100000,      # Résolution en mètres
+                     cellsize = 75000,      # Résolution en mètres
                      square = TRUE,          # Forme
                      what = "centers")       # Grille de points
 
@@ -781,21 +790,58 @@ grid_caraibes <- st_sf(ID = 1:length(grid_caraibes), geom = grid_caraibes)
 
 ```
 
-Affichage de la grille régulière de points :
+
+
+:::
+
+:::{.columns}
+
+Affichage des grilles régulières de points :
+
+:::{.column width="49%"}
+
+```{r grille_map_2}
+#| eval: true
+#| echo: false
+
+# Cartographie
+mf_map(grid_beirut, cex = 0.3)
+mf_map(beirut,
+     col = "#85c1d350",
+     border = "#85c1d3",
+     lwd = 1,
+     add = TRUE)  
+mf_map(x = grid_beirut, cex = 0.3, add = TRUE)
+mf_title("Beyrouth - Grille régulière de points espacés de 150m", cex=1.2)
+
+```
+
+:::
+
+:::{.column width="2%"}
+
+::: 
+
+:::{.column width="49%"}
 
 ```{r grille_pts_map}
-#| fig-align: center
-#| eval: false
+#| eval: true
+#| echo: false
+
+
 # Cartographie
-mf_init(st_bbox(mentals_maps_macro))
+mf_map(grid_caraibes, cex = 0.3)
 mf_map(world,
      col = "#85c1d350",
      border = "#85c1d3",
      lwd = 1,
      add = TRUE)
 mf_map(grid_caraibes, cex = 0.3, add = TRUE)
+mf_title("Zone Caraïbes - Grille régulière de points espacés de 75km", cex=1.2)
 
 ```
+
+:::
 
 :::
 
@@ -820,8 +866,8 @@ Pour le corpus "Caraïbe" d'Imageun, nous détectons les intersections des polyg
 #| echo: true
 #| eval: true
 # Calcul des intersections grille - polygones
-result_intersection_A <- st_intersects(x = grid_beyrouth,
-                                     y = mentals_maps_beyrouth,
+result_intersection_A <- st_intersects(x = grid_beirut,
+                                     y = maps_beirut,
                                      sparse = TRUE)
 
 ```
@@ -829,34 +875,21 @@ result_intersection_A <- st_intersects(x = grid_beyrouth,
 Le résultat des intersections est stocké dans un objet `list` dont chaque vecteur correspondant à un point contient l'index de ses polygones intersectés. Exemple :
 
 ```{r}
+#| eval: true
+
 # Quelles(s) carte(s) mentale(s) intersecte(nt) le 2000e point de la grille ?
-result_intersection_A[[30]]
+result_intersection_A[[1496]]
 ```
 
 Nous utilisons ensuite la fonction `lenghts()` sur l'objet `list` généré, pour compter le nombre d'intersections de chaque point avec l'ensemble des régions dessinées. Le nombre d'intersections détectées par point est directement stocké dans la variable `count` de la grille.
 
 ```{r}
+#| eval: true
 
 # Ajout du nombre d'intersections détecté dans la variable "count"
-grid_beyrouth$count <- lengths(result_intersection_A)
+grid_beirut$count <- lengths(result_intersection_A)
 ```
 
-Nous obtenons ainsi la représentation graphique simple du nombre d'intersections détécté pour chaque point de la grille :
-
-```{r}
-#| fig-align: center
-
-
-mf_map(
-  x = grid_beyrouth,
-  var = "count",
-  type = "choro",
-  cex = 1,
-  breaks = c(1,10,20,30,40,50,60,70,max(grid_beyrouth$count)),
-  pal = "Reds",
-  leg_pos = "topright"
-)
-```
 
 
 
@@ -877,6 +910,8 @@ result_intersection_B <- st_intersects(x = grid_caraibes,
 Le résultat des intersections est stocké dans un objet `list` dont chaque vecteur correspondant à un point contient l'index de ses polygones intersectés. Exemple :
 
 ```{r}
+#| eval: true
+
 # Quelles(s) carte(s) mentale(s) intersecte(nt) le 2000e point de la grille ?
 result_intersection_B[[2000]]
 ```
@@ -889,23 +924,100 @@ Nous utilisons ensuite la fonction `lenghts()` sur l'objet `list` généré, pou
 grid_caraibes$count <- lengths(result_intersection_B)
 ```
 
-Nous obtenons ainsi la représentation graphique simple du nombre d'intersections détécté pour chaque point de la grille :
-
-```{r}
-#| fig-align: center
-
-mf_map(
-  x = grid_caraibes,
-  var = "count",
-  type = "choro",
-  cex = 1,
-  breaks = c(1,10,20,30,40,50,60,70,max(grid_caraibes$count)),
-  pal = "Reds",
-  leg_pos = "topright"
-)
-```
 
 :::
+
+<!-- Cartographie du nombre d'intersection sur les grilles de points :  -->
+
+<!-- :::{.columns} -->
+
+<!-- :::{.column width="49%"} -->
+
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- #| eval: true -->
+
+
+<!-- mf_map(beirut, -->
+<!--      col = "grey30", -->
+<!--      border = "white", -->
+<!--      lwd = 0.3) -->
+
+<!-- mf_map( -->
+<!--   x = grid_beirut, -->
+<!--   var = "count", -->
+<!--   type = "choro", -->
+<!--   border = NA, -->
+<!--   cex = 0.9, -->
+<!--   alpha=0.5, -->
+<!--   breaks = c(1,10,20,30,40,50,60,70,max(grid_beirut$count)), -->
+<!--   pal = "Reds", -->
+<!--   leg_pos = NA,  -->
+<!--   col_na = NA,  -->
+<!--   add = TRUE -->
+<!-- ) -->
+<!-- # mf_map(beirut, -->
+<!-- #      col = NA, -->
+<!-- #      border = "white", -->
+<!-- #      lwd = 0.3, -->
+<!-- #      add = TRUE) -->
+<!-- mf_title("Beyrouth - Aggrégation des cartes mentales sur la grille", cex=1.2) -->
+
+<!-- mf_legend( -->
+<!--   type = "choro", -->
+<!--   pos = "topright", -->
+<!--   val = c(1, 10, 20, 30, 40, 50, 60, 70, max(grid_beirut$count)), -->
+<!--   pal = "Reds", -->
+<!--   title = "Nombre\nintersections", size = 1.2 -->
+<!-- ) -->
+
+<!-- ``` -->
+
+<!-- ::: -->
+
+<!-- :::{.column width="2%"} -->
+
+<!-- ::: -->
+
+<!-- :::{.column width="49%"} -->
+
+<!-- ```{r} -->
+<!-- #| echo: false -->
+<!-- #| eval: true -->
+
+
+<!-- mf_map(grid_caraibes, col = NA) -->
+<!-- mf_map(world, -->
+<!--      col = "grey30", -->
+<!--      border = "white", -->
+<!--      lwd = 0.3,  -->
+<!--      add = TRUE) -->
+
+<!-- mf_map( -->
+<!--   x = grid_caraibes, -->
+<!--   var = "count", -->
+<!--   type = "choro", -->
+<!--   border = NA, -->
+<!--   cex = 0.8, -->
+<!--   alpha=0.5, -->
+<!--   breaks = c(1,10,20,30,40,50,60,70,max(grid_caraibes$count)), -->
+<!--   pal = "Reds", -->
+<!--   leg_pos = NA,  -->
+<!--   col_na = NA, -->
+<!--   add = TRUE -->
+<!-- ) -->
+<!-- mf_map(world, -->
+<!--      col = NA, -->
+<!--      border = "white", -->
+<!--      lwd = 0.3, -->
+<!--      add = TRUE) -->
+<!-- mf_title("Zone Caraïbes - Aggrégation des cartes mentales sur la grille", cex=1.2) -->
+<!-- ``` -->
+
+<!-- ::: -->
+
+<!-- ::: -->
 
 ### Cumul pondéré
 
@@ -948,16 +1060,43 @@ sum_weight <- aggregate(weight_scale ~ ID, data = sum_weight, FUN = sum)
 # Ajout sommes pondérée calculée à la grille régulières
 grid_caraibes_2 <- merge(grid_caraibes, sum_weight, by = "ID", all.x= TRUE)
 
+```
+
+Cartoo :
+
+```{r}
+#| eval: true
+#| echo: false
+#| fig-align: center
+#| code-fold: true
+#| code-summary: Cacher/Montrer le code
+
 # Représentation graphique simple de la somme des intersections pondérées
+
+mf_map(grid_caraibes_2, col = NA)
+mf_map(world,
+     col = "grey30",
+     border = "white",
+     lwd = 0.3,
+     add = TRUE)
+
 mf_map(
   x = grid_caraibes_2,
   var = "weight_scale",
   type = "choro",
-  cex = 1,
+  cex = 0.8,
   breaks = c(1,5,10,15,20,25,30,35,40,45,50,max(sum_weight$weight_scale)),
   pal = "Reds",
-  leg_pos = "topright"
+  alpha = 0.5,
+  leg_pos = "bottomleft", col_na = NA, border = NA, add =TRUE
 )
+mf_map(world,
+     col = NA,
+     border = "white",
+     lwd = 0.3,
+     add = TRUE)
+
+mf_title("Zone Caraïbes - Part des cartes mentales intersectées")
 ```
 
 ### Normalisation (%)
@@ -980,24 +1119,12 @@ Normalisation de la distribution : calcul de la part de polygones intersectés s
 #| fig-align: center
 
 # Nombre d'intersections / nombre total d'enquétés * 100
-grid_beyrouth$ratio <- grid_beyrouth$count / length(unique(mentals_maps_beyrouth$Numéro.entretien)) * 100
+grid_beirut$ratio <- grid_beirut$count / length(unique(maps_beirut$Numéro.entretien)) * 100
 
 # Remplacement des valeurs "0" par "NA".
-grid_beyrouth$ratio[grid_beyrouth$ratio == 0] <- NA
+grid_beirut$ratio[grid_beirut$ratio == 0] <- NA
 
 
-
-mf_map(
-  x = grid_beyrouth,
-  var = "ratio",
-  type = "choro",
-  cex = 1,
-  breaks = c(1,10,20,30,40,50,60,70,80,90,100),
-  pal = "Reds",
-  leg_pos = "topright"
-)
-
-mf_title("Part des zones intersectées (%)")
 ```
 
 ##### B. IMAGEUN {.unnembered}
@@ -1016,6 +1143,60 @@ grid_caraibes$ratio <- grid_caraibes$count / length(unique(mentals_maps_macro$X0
 grid_caraibes$ratio[grid_caraibes$ratio == 0] <- NA
 
 
+
+```
+
+:::
+
+Carto :
+
+:::{.columns}
+
+:::{.column width="49%"}
+
+```{r}
+#| echo: false
+#| eval: true
+
+mf_map(
+  x = grid_beirut,
+  var = "ratio",
+  type = "choro",
+  cex = 1,
+  breaks = c(1,10,20,30,40,50,60,70,80,90,100),
+  pal = "Reds",
+     leg_pos = NA
+)
+mf_map(beirut,
+     col = NA,
+     border = "#85c1d3",
+     lwd = 0.3,
+     add = TRUE
+     )
+
+mf_legend(
+  type = "choro",
+  pos = "topleft",
+  val = c(1, 10, 20, 30, 40, 50, 60, 70,80,90,100),
+  pal = "Reds",
+  title = "% cartes\nmentales", size = 1.2
+)
+mf_title("Beyrouth - Part des zones intersectées (%)", cex = 1.2)
+
+```
+
+:::
+
+:::{.column width="2%"}
+
+:::
+
+:::{.column width="49%"}
+
+```{r}
+#| echo: false
+#| eval: true
+
 mf_map(
   x = grid_caraibes,
   var = "ratio",
@@ -1023,12 +1204,21 @@ mf_map(
   cex = 1,
   breaks = c(1,10,20,30,40,50,60,70,80,90,100),
   pal = "Reds",
-  leg_pos = "topright"
+  leg_pos = NA
 )
+mf_map(world,
+     col = NA,
+     border = "#85c1d3",
+     lwd = 0.3,
+     add = TRUE
+     )
 
-mf_title("Part des zones intersectées (%)")
+mf_title("Zone Caraïbes - Part des zones intersectées (%)", cex = 1.2)
 ```
 
+:::
+
+:::
 
 ```{r}
 #| echo: false
@@ -1036,11 +1226,11 @@ mf_title("Part des zones intersectées (%)")
 #| message: false
 
 st_write(grid_caraibes, dsn = "data/grids.gpkg", layer = "isobande_caraibes", delete_layer = TRUE)
-st_write(grid_beyrouth, dsn = "data/grids.gpkg", layer = "isobande_beyrouth", delete_layer  = TRUE)
+st_write(grid_beirut, dsn = "data/grids.gpkg", layer = "isobande_beirut", delete_layer  = TRUE)
 
 ```
 
-:::
+
 
 # Cartographie
 
@@ -1095,19 +1285,10 @@ Pour calculer automatiquement les bornes de classes d'une discrétisation à amp
 
 
 
-mf_distr(grid_beyrouth$ratio, nbins = 40)
+breaks_delim_beirut  <- c(1.19, 4.5, 10.9, 21.1, 35.2, 50.6, 64.7, 77.6,
+                            max(grid_beirut$ratio, na.rm = TRUE))
 
-breaks_delim_beyrouth  <- c(1.19, 
-                            4.5, 
-                            10.9, 
-                            21.1, 
-                            35.2, 
-                            50.6,
-                            64.7,
-                            77.6,
-                            max(grid_beyrouth$ratio, na.rm = TRUE))
-
-mf_distr(grid_beyrouth$ratio, breaks = breaks_delim_beyrouth, nbins = 40)
+mf_distr(grid_beirut$ratio, breaks = breaks_delim_beirut, nbins = 40)
 
 
 ```
@@ -1119,19 +1300,7 @@ mf_distr(grid_beyrouth$ratio, breaks = breaks_delim_beyrouth, nbins = 40)
 #| fig-align: center
 
 
-mf_distr(grid_caraibes$ratio, nbins = 50)
-
-breaks_delim_caraibes  <- c(1.28, 
-                            3.2, 
-                            8.3, 
-                            14.7, 
-                            22.4, 
-                            32.7, 
-                            44.2, 
-                            55.8,
-                            66, 
-                            78.9, 
-                            93.6)
+breaks_delim_caraibes  <- c(1.28, 3.2, 8.3, 14.7, 22.4, 32.7, 44.2, 55.8, 66, 78.9, 93.6)
 
 mf_distr(grid_caraibes$ratio, nbins = 50, breaks = breaks_delim_caraibes)
 
@@ -1154,9 +1323,9 @@ Le package `mapiso` permet de créer des isolignes en fonction d'une discrétisa
 #| eval: true
 #| fig-align: center
 
-iso_limites <- mapiso(x = grid_beyrouth,
+iso_limites <- mapiso(x = grid_beirut,
                var = "ratio",
-               breaks = breaks_delim_beyrouth)
+               breaks = breaks_delim_beirut)
 
 ```
 
@@ -1203,56 +1372,15 @@ Il est possible à présent cartographier les isolignes calculées en utilisant 
 #| eval: true
 #| echo: false
 #| fig-align: center
-
-# Paramètrage de l'emprise de la carte
-mf_init(iso_limites)
-
-# Ajout fond de carte 'beyrouth'
-mf_map(x = beyrouth,
-       border = "lightblue",
-       col = "gray80",
-       lwd = 0.5,
-       add = TRUE)
-
-# Carte de chaleur
-mf_map(x = iso_limites,
-       var = "isomin",
-       type = "choro",
-       breaks = breaks_delim_beyrouth,
-       border = NA,
-       pal = "Rocket",
-       alpha = 0.6,
-       leg_pos = "left",
-       leg_title = "Tracés (%) des\nlimites dessinées",
-       leg_val_rnd = 1,
-       add = TRUE)
-
-# Superposition fond de carte 'beyrouth'
-mf_map(x = beyrouth,
-       border = "white",
-       col = NA,
-       lwd = 0.2,
-       add = TRUE)
-
-# Éléments de mise en page
-mf_layout(title = "Découpage de Beyrouth réalisé par les répondant·es",
-          credits = "Auteurs : Hugues Pecout, 2025\nSource : Jean Makhlouta, 2025")
-```
-
-```{r}
-#| eval: false
-#| echo: true
-#| fig-align: center
 #| code-fold: true
 #| code-summary: Cacher/Montrer le code
 
-# Paramètrage de l'emprise de la carte
-mf_init(iso_limites)
+mf_raster(osm_tiles, alpha = 0.4)
 
-# Ajout fond de carte 'beyrouth'
-mf_map(x = beyrouth,
+# Ajout fond de carte 'beirut'
+mf_map(x = beirut,
        border = "lightblue",
-       col = "gray80",
+       col = NA,
        lwd = 0.5,
        add = TRUE)
 
@@ -1260,7 +1388,7 @@ mf_map(x = beyrouth,
 mf_map(x = iso_limites,
        var = "isomin",
        type = "choro",
-       breaks = breaks_delim_beyrouth,
+       breaks = breaks_delim_beirut,
        border = NA,
        pal = "Rocket",
        alpha = 0.6,
@@ -1269,8 +1397,8 @@ mf_map(x = iso_limites,
        leg_val_rnd = 1,
        add = TRUE)
 
-# Superposition fond de carte 'beyrouth'
-mf_map(x = beyrouth,
+# Superposition fond de carte 'beirut'
+mf_map(x = beirut,
        border = "white",
        col = NA,
        lwd = 0.2,
@@ -1279,7 +1407,6 @@ mf_map(x = beyrouth,
 # Éléments de mise en page
 mf_layout(title = "Découpage de Beyrouth réalisé par les répondant·es",
           credits = "Auteurs : Hugues Pecout, 2025\nSource : Jean Makhlouta, 2025")
-
 ```
 
 :::{.callout-tip}
@@ -1295,53 +1422,11 @@ mf_layout(title = "Découpage de Beyrouth réalisé par les répondant·es",
 #| eval: true
 #| echo: false
 #| fig-align: center
-
-# initialisation de la fenêtre sur l'emprise choisie
-mf_init(iso_surface)
-
-# Ajout fond de carte
-mf_map(x = world,
-       border = "white",
-       col = "gray80",
-       lwd = 0.5,
-       add = TRUE)
-
-# cartographie des intersections
-mf_map(x = iso_surface,
-       var = "isomin",
-       type = "choro",
-       breaks = breaks_delim_caraibes,
-       border = NA,
-       pal = "Rocket",
-       alpha = 0.6,
-       leg_pos = "left",
-       leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées 'Caraïbes'",
-       add = TRUE)
-
-# superposition des frontières
-mf_map(x = world,
-       border = "white",
-       col = NA,
-       lwd = 0.2,
-       add = TRUE)
-
-# Habillage final
-mf_layout(title = "Emprises cumulées des cartes mentales de la régions 'Caraïbes'",
-          credits = "Auteur·es : Elina Marveaux, Camille Dabestani, & Hugues Pecout\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database")
-
-
-```
-
-
-```{r}
-#| eval: false
-#| echo: true
-#| fig-align: center
 #| code-fold: true
 #| code-summary: Cacher/Montrer le code
 
 # initialisation de la fenêtre sur l'emprise choisie
-mf_init(iso_surface)
+mf_map(iso_surface, border = NA, col=NA)
 
 # Ajout fond de carte
 mf_map(x = world,
@@ -1369,13 +1454,14 @@ mf_map(x = world,
        lwd = 0.2,
        add = TRUE)
 
-
 # Habillage final
 mf_layout(title = "Emprises cumulées des cartes mentales de la régions 'Caraïbes'",
           credits = "Auteur·es : Elina Marveaux, Camille Dabestani, & Hugues Pecout\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database")
 
 
 ```
+
+
 
 :::{.callout-tip}
 ## Commentaire de carte
@@ -1389,8 +1475,6 @@ Cette même démarche permet d'appréhender et de comparer des groupes au sein d
 
 # Pour aller plus loin
 
-## Cartographie des limites
-
 
 Corpus utilisés ?
 
@@ -1402,10 +1486,13 @@ mentals_maps_UE <- subset(mentals_maps_macro_reg,
 
 ```
 
+
 Les cartes mentales :
 
 ```{r}
-  mf_map(mentals_maps_UE, col = NA, border = NA)
+#| echo: false
+
+mf_map(mentals_maps_UE, col = NA, border = NA)
 mf_map(world,
      col = "#cccccc",
      border = "white",
@@ -1422,7 +1509,14 @@ title("Tous les tracés des régions nommées 'UE'",  adj = 0, cex.main = .9)
 
 ```
 
-### Construction carroyage
+
+
+
+## *Heatmap* des limites
+
+
+
+### Grille régulière
 ```{r}
 # Création grille vectorielle - objet sfc
 grid_UE <- st_make_grid(x = mentals_maps_UE,              # Étendue de la grille
@@ -1449,6 +1543,11 @@ result_inter_line <- st_intersects(x = grid_UE,
                                         
 grid_UE$count <- lengths(result_inter_line)
 
+```
+
+Normalisation :
+
+```{r}
 # Nombre d'intersections / nombre total d'enquétés * 100
 grid_UE$ratio <- grid_UE$count / length(unique(mentals_maps_UE$X0001_met_respID_aut)) * 100
 
@@ -1457,7 +1556,10 @@ grid_UE$ratio[grid_UE$ratio == 0] <- NA
 
 ```
 
-conversion en grille de point :
+### Interpolation
+
+Square to point
+
 
 Dans le cas où la grille utilisée est un carroyage, la première étape consiste à la transformer en grille régulière de points. Cela revient à extraire les centroïdes[^centro] des carreaux de la grille régulière, ici en appliquant la fonction `st_centroid()` du package `sf` sur le carroyage vectoriel :
 
@@ -1481,67 +1583,73 @@ length(unique(coords[,1]))
 length(unique(coords[,2]))
 
 
-
-
 ```
 
-Grille de points :
-
+Carto grille de points :
 
 
 ```{r}
+#| code-fold: true
+#| code-summary: Cacher/Montrer le code
+#| eval: true
+
+bornes_classe <- c(1,5,10,15,20,25,30,35,40,45,max(grid_UE_pts$ratio, na.rm=TRUE))
+
 mf_map(
   x = grid_UE_pts,
   var = "ratio",
   type = "choro",
-  cex = 1,
-  breaks = c(1,10,20,30,40,50,60,70,max(grid_beyrouth$count)),
+  cex = 0.8,
+  breaks = bornes_classe,
   pal = "Reds",
-  leg_pos = "topright"
+  leg_pos = NA
 )
 
+mf_legend(
+  type = "choro",
+  pos = "topleft",
+  val = bornes_classe,
+  pal = "Reds",
+  title = "En %", size = 1
+)
+
+mf_title("Part des cartes mentales intersectées avec les points de la grille")
 
 ```
 
 
-
-### interpolation spatial
-
-Dicrétisation et construction isoligne : 
+Dicrétisation :
 
 ```{r}
 
-
-breaks_delim_UE <- mf_get_breaks(x = grid_UE_pts$ratio,
-                              breaks = "fisher",
-                              nbreaks = 7)
-breaks_delim_UE <- c(1.35, 
-                  3.3,  
-                  7.4,
-                  11.5,
-                  16.9,
-                  21, 
-                  30.5,
-                  48.7)
-
-
+breaks_delim_UE <- c(1.35, 3.3, 7.4, 11.5, 16.9, 21, 30.5, 48.7)
 
 mf_distr(grid_UE_pts$ratio, breaks = breaks_delim_UE, nbins = 40)
 
+```
+
+construction isoligne : 
+
+```{r}
 iso_limites <- mapiso(x = grid_UE_pts,
                var = "ratio",
                breaks = breaks_delim_UE)
-               
-mf_map(iso_limites)
+
 ```
 
 ### Cartographie
 
 ```{r}
+#| eval: true
+#| echo: true
+#| fig-align: center
+#| code-fold: true
+#| code-summary: Cacher/Montrer le code
 
-mf_init(iso_limites)
 
-# Ajout fond de carte 'beyrouth'
+mf_map(iso_limites, col = NA, border = NA)
+
+# Ajout fond de carte 'world'
 mf_map(x = world,
        border = "lightblue",
        col = "gray80",
@@ -1556,12 +1664,12 @@ mf_map(x = iso_limites,
        border = NA,
        pal = "Rocket",
        alpha = 0.6,
-       leg_pos = "left",
-       leg_title = "Tracés (%) des\nlimites dessinées",
+       leg_pos = "right",
+       leg_title = "Part (%) des\nlimites dessinées",
        leg_val_rnd = 1,
        add = TRUE)
 
-# Superposition fond de carte 'beyrouth'
+# Superposition fond de carte 'beirut'
 mf_map(x = world,
        border = "white",
        col = NA,
@@ -1569,13 +1677,20 @@ mf_map(x = world,
        add = TRUE)
 
 # Éléments de mise en page
-mf_layout(title = "Découpage de UE réalisé par les répondant·es",
+mf_layout(title = "Les limites de l'UE réalisé par les répondant·es",
           credits = "Auteurs : Hugues Pecout, 2025")
 
 
 ```
 
-## Comparaison des corpus
+:::{.callout-tip}
+## Commentaire de carte
+
+UK, Ukraine, nord ouest de leurope, Balkans... vs limites bien reconnues : mediterrannée
+
+:::
+
+## *Heatmap* vs *Heatmap*
 
 Le cumul des tracés dans une même grille régulière géoréférencée permet la représentation graphique synthétique d'un ensemble de cartes mentales. Il s'agit donc d'une méthode d'aide à l'interprétation des données collectées, à une échelle agrégée.
 
@@ -1583,48 +1698,89 @@ La transposition de plusieurs sous-corpus de cartes dans une même grille de ré
 
 Ainsi, dans l'exemple suivant nous construisons une carte dite "différentielle" qui cartographie les écarts de recouvrement de l'espace entre deux groupes d'enquêtés : les étudiant·es des universités de France hexagonale et les étudiant·es des université allemandes. Il s'agit ici de comparer les différences d'emprises de l'Union Européenne dessinées par les deux groupes d'étudiant·es.
 
-### Importation des données
-
 Nous commençons par importer les données supplémentaires nécessaires, à savoir les réponses au questionnaire associées à la question de carte mentales (cf. @sec-corpus_B_regionales). Cela permet de sélectionner les répondant·es en fonction de leur pays d'étude.
 
-```{r}
-# Import des données d'enquête
-data <- read.csv("data/survey.csv")
-```
-
-Nous joignons ensuite le tableau de données à la couche géographique des cartes mentales collectées en utilisant l'identifiant unique des répondant·es.
-
-```{r}
-data_full <- merge(mentals_maps_macro_reg, data, by= "X0001_met_respID_aut")
-```
-
-Nous sélectionnons les régions dessinées nommées "UE" ou "Union Européenne".
-
-```{r}
-data_UE <-  subset(data_full,E1903_map_rgname_lab_fr %in% c("UE", "Union Européenne"))
-```
 
 Enfin, à partir de la sélection, nous créons deux sous-corpus de cartes mentales de l'UE, l'un des cartes réalisées dans les universités de France hexagonale, l'autre des cartes réalisées dans les universités allemandes.
 
 ```{r}
 # Corpus de cartes mentales des étudiants français
-data_french <- subset(data_UE, A0405_cad_univer_lab_country %in% c("France Metropolitan"))
+data_french <- subset(mentals_maps_UE, A0405_cad_univer_lab_country %in% c("France Metropolitan"))
 
 # Corpus de cartes mentales des étudiants allemands
-data_german <- subset(data_UE, A0405_cad_univer_lab_country %in% c("Germany"))
+data_german <- subset(mentals_maps_UE, A0405_cad_univer_lab_country %in% c("Germany"))
 ```
 
-### Une grille unique...
+Cartographie des régions nommées 'UE' par:
+
+
+:::{.columns}
+
+:::{.column width="49%"}
+
+```{r}
+#| eval: true
+#| echo: false
+
+mf_map(data_french, col = NA, border = NA)
+mf_map(world,
+     col = "#cccccc",
+     border = "white",
+       add = TRUE)
+
+mf_map(data_french,
+     col = NA,
+     border = "#85c1d3",
+     lwd = 1,
+     add = TRUE)
+
+
+title("Les étudiants de France métropolitaine",  adj = 0, cex.main = 1.3)
+```
+
+:::
+
+:::{.column width="2%"}
+
+:::
+
+:::{.column width="49%"}
+
+```{r}
+#| eval: true
+#| echo: false
+
+mf_map(data_german, col = NA, border = NA)
+mf_map(world,
+     col = "#cccccc",
+     border = "white",
+       add = TRUE)
+
+mf_map(data_german,
+     col = NA,
+     border = "#85c1d3",
+     lwd = 1,
+     add = TRUE)
+
+
+title("Les étudiants d'Allemagne",  adj = 0, cex.main = 1.3)
+```
+
+:::
+
+:::
+
+### Grille unique
 
 Nous construisons ensuite une seule grille de points (espacés de 100km) sur l'espace européen, avec laquelle nous intersectons respectivement les deux corpus de cartes mentales sélectionnés.
 
 ```{r}
 # Récupération de l'emprise géographique de cartes mentales des deux corpus
-emprise <- st_bbox(data_UE)
+emprise <- st_bbox(mentals_maps_UE)
 
 # Création grille vectorielle de points (objet sfc)
 grid_UE <- st_make_grid(x = emprise,
-                     cellsize = 100000,      # Résolution en mètres
+                     cellsize = 75000,      # Résolution en mètres
                      square = TRUE,          # Forme
                      what = "centers")       # Grille de points
 
@@ -1632,7 +1788,7 @@ grid_UE <- st_make_grid(x = emprise,
 grid_UE <- st_sf(ID = 1:length(grid_UE), geom = grid_UE)
 ```
 
-### ... pour deux cartes
+### Cumul des tracés
 
 Nous intersectons respectivement chaque sous-corpus avec la même grille et normalisons ensuite les données en rapportant le nombre d'intersections détectées au nombre total d'enquêté·es.
 
@@ -1727,7 +1883,8 @@ mf_layout(title = "Emprises cumulées des cartes de la régions 'UE' - Etudiant�
 :::
 
 ::: {.column width="2%"}
-<!-- empty column to create gap -->
+
+
 :::
 
 ::: {.column width="49%"}
@@ -1773,13 +1930,9 @@ mf_layout(title = "Emprises cumulées des cartes de la régions 'UE' - Etudiant�
 
 ```
 
-
 :::
 
 ::::
-
-
-
 
 :::{.callout-tip}
 ## Commentaire de cartes
@@ -1788,7 +1941,7 @@ Dans l'exemple présenté ici, l'analyse des deux corpus de cartes mentales (fra
 
 :::
 
-### Cartographie différentielle
+### Cartee différentielle
 
 Pour aller plus loin, la comparaison de ces deux cartes synthétiques peut être formalisée par la construction d'une carte différentielle qui met en exergue les écarts de représentation d'un même objet spatial entre deux groupes d'individus.
 
@@ -1807,7 +1960,7 @@ Pour la construction d'isolignes, nous devons déterminer des bornes de classes 
 
 ```{r}
 # Construction d'un vecteur de bornes de classes
-discr <- c(min(grid_UE$diff_fr_de), -20,-10,-5,-2,0,0,2,5,10,20,30,
+discr <- c(min(grid_UE$diff_fr_de), -30,-20,-10,-5,-2,0,0,2,5,10,20,30,
            max(grid_UE$diff_fr_de))
 ```
 
@@ -1815,7 +1968,7 @@ Nous construisons également une palette de couleurs divergentes (vecteur de cou
 
 ```{r}
 # Construction d'un vecteur de couleur divergentes
-cols <- mf_get_pal(n = c(5, 6), pal = c("greens", "Reds 2"), neutral = NA)
+cols <- mf_get_pal(n = c(6, 6), pal = c("greens", "Reds 2"), neutral = NA)
 ```
 
 À partir du vecteur de bornes de classes et de la grille de points, nous calculons les isolignes.
@@ -1834,12 +1987,12 @@ Enfin nous cartographions le résultat.
 #| code-fold: true
 #| eval: true
 # Paramétrage de l'emprise
-mf_init(iso_surface)
+mf_map(iso_surface, col = NA, border = NA)
 
 # Ajout fond de carte
 mf_map(x = world,
-       border = "lightblue",
-       col = "gray90",
+       border = NA,
+       col = "grey75",
        lwd = 0.5,
        add = TRUE)
 
@@ -1851,16 +2004,14 @@ mf_map(x = iso_surface,
        border = NA,
        pal = cols,
        alpha = 0.6,
-       leg_pos = "left",
-       leg_title = "Différence en\npoints (%)",
-       leg_val_rnd = 1,
+       leg_pos = NA,
        add = TRUE)
 
 # superposition des frontières
 mf_map(x = world,
-       border = "white",
+       border = "grey90",
        col = NA,
-       lwd = 0.3,
+       lwd = 0.8,
        add = TRUE)
 
 # Ajout d'un bloc de légende
@@ -1869,6 +2020,16 @@ mf_legend(type = "typo",
                   "Les étudiant·es en Allemagne"),
           pal = c("#7F000D99","#267C3599"),
           pos = "topleft", title = "D'avantage recouvert par :")
+
+
+# Ajout d'un bloc de légende
+mf_legend(type = "choro",
+          val = discr,
+          pal = cols,
+          val_rnd = 1,
+          pos = "left", 
+                 alpha = 0.6,
+          title = "Différence en\npoints (%)")
 
 # Titre
 mf_title("Différence des emprises dessinées de l'UE, entre étudiant·es FR et DE")
