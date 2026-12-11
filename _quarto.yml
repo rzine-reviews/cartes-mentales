@@ -3,10 +3,10 @@ project:
   render: 
     - index.qmd
 
-title: Aggréger des représentations spatiales
-subtitle: "Représentation cumulative des carte mentales"
-date: today
-# date-modified: last-modified
+title: De la carte mentale à la *heatmap*
+subtitle: "Aggréger des repésentations spatiales pour faire émerger des imaginaires collectifs"
+date: 01/01/1970
+date-modified: today
 author:
   - name: "Camille Dabestani"
     affiliations:
@@ -43,6 +43,8 @@ other-links:
 
 embed-resources: true
 lang: fr-FR 
+language:
+  title-block-modified: "Dérnière mise à jour"
 repo: "template"
 css: style.css
 format:
