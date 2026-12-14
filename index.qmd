@@ -715,7 +715,7 @@ Nous avons ainsi utilisé cette méthode de représentation cartographique afin 
 2. Cumul (comptage) des polygones dessinés dans la grille régulière (cf. @sec-aggregation_des_cartes).
 3. Simplification de la représentation graphique matricielle en isolignes (cf. @sec-carte_synthetique).
 
-![Processus d'agrégation des cartes mentales en carte de chaleur.</br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode.png){#fig-img_methode fig-align='center' width=80%}
+![Processus d'agrégation des cartes mentales en carte de chaleur.</br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_1.png){#fig-img_methode fig-align='center' width=100%}
 
 # Cumul des surfaces tracées
 
@@ -729,7 +729,7 @@ Dans les deux cas, la méthode d'agrégation reste similaire. Les surfaces (poly
 
 Pour réaliser cette opération, deux types de grille régulière sont utilisés en fonction de la représentation recherchée (@fig-img_methode_ter) de la représentation recherchée (Figure 5) : par une **grille régulière de carreaux** à intersecter avec des polylignes (délimitation, A), et par une **grille régulière de points** à intersecter avec des polygones (surface, B).
 
-![Utilisation d'un carroyage ou d'une grille régulière de points en fonction de la géométrie à intersecter. </br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_ter.png){#fig-img_methode_ter fig-align="center" width=70%}
+![Utilisation d'un carroyage ou d'une grille régulière de points en fonction de la géométrie à intersecter. </br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_2.png){#fig-img_methode_ter fig-align="center" width=70%}
 
 :::{.callout-warning}
 ## Choix de la résolution de la grille
@@ -852,7 +852,7 @@ mf_title("Zone Caraïbes - Grille régulière de points espacés de 75km", cex=1
 Pour cumuler les cartes mentales sur une grille régulière, nous utilisons la fonction `st_intersects()` qui permet de détecter une intersection spatiale entre deux géométries de différentes couches géographiques (@fig-img_methode_bis), ici entre les grilles régulières de carreaux ou de points, et les cartes mentales.
 
 
-![Intersection des carreaux et des points avec les régions des limites ou surfaces dessinées.</br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_bis.png){#fig-img_methode_bis fig-align="center" width=75%}
+<!-- ![Intersection des carreaux et des points avec les régions des limites ou surfaces dessinées.</br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_bis.png){#fig-img_methode_bis fig-align="center" width=75%} -->
 
 Intersection **grille de points - polygones** :
 
