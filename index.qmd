@@ -35,19 +35,26 @@ En sciences humaines et sociales, l'utilisation des cartes mentales et sensibles
 
 Toutefois, cet intérêt méthodologique présente des limites importantes en raison de la grande richesse des cartes produites, tant sur le plan de la restitution que dans l'interprétation des résultats. En effet, la collecte d'un grand nombre de cartes, si elle est nécessaire pour renseigner un objet et un espace donné, rend leur appréhension d'ensemble délicate. Leur caractère fortement subjectif demeure difficile à « objectiver », mais essayer de le faire fait courir le risque d’enfermer les représentations produites dans un exercice de cartographie normé, susceptible de ne pas restituer pleinement la subjectivité, la complexité et le flou inhérents aux représentations individuelles et collectives de l’espace, au coeur de l'intérêt même de cette méthode d'enquête [@bunel_modelisation_2021; @quesnot_approches_2024].
 
-C’est à cet enjeu que s’intéresse cet article : comment représenter un corpus de cartes mentales de manière objectivée et synthétique, tout en donnant à voir le flou, la complexité et la subjectivité qui font la richesse d'un tel matériau ?
+C’est à cet enjeu que s’intéresse cet article : comment représenter un corpus de cartes mentales de manière aggrégée et objectivée, tout en donnant à voir le flou, la complexité et la subjectivité qui font la richesse d'un tel matériau ?
 
-L’objectif est ainsi de proposer une méthodologie de cartographie synthétique d'un corpus cartes mentales. Pour cela, nous prenons appui sur deux enquêtes récentes, appréhendant des objets, des échelles et problématiques variées, mais qui mobilisent toutes deux des cartes mentales.
+L’objectif est ainsi de présenter une méthodologie de cartographie de l'ensemble d'un corpus cartes mentales. Pour cela, nous prenons appui sur deux enquêtes récentes, appréhendant des objets, des échelles et problématiques variées, mais qui mobilisent toutes deux des cartes mentales.
 
 - La première est élaborée par Jean @makhlouta_repenser_2025 dans le cadre de sa recherche doctorale sur les mobilités et les stratégies spatiales des minorités sexuelles et de genre à Beyrouth. Parmi d'autres outils méthodologiques qualitatifs, il y interroge au moyen de 84 cartes mentales, les représentations et les pratiques plurielles de la ville et de ses quartiers. L'objectif est d'accéder à une géographie émotionnelle de Beyrouth afin de mieux comprendre le rapport à l'espace urbain de ces minorités, encore peu enquêtées, et d'envisager la ville selon leurs perceptions négatives et positives des lieux.
 
 - La seconde enquête mobilisée est réalisée au sein de l'ANR-DFG Imageun (« *In the Mirror of the European Neighbourhood (Policy) : Mapping Macro-Regional Imaginations* ») et de la recherche doctorale de Camille @dabestani_refaire_2025 sur les représentations et les appropriations étudiantes des imaginaires macrorégionaux en contexte postcolonial, et plus spécifiquement en Martinique et en Guadeloupe. Cette enquête numérique a permis la collecte de plus de 2000 cartes mentales numériques sur des découpages du monde imaginés par des étudiants répartis dans 5 pays (Allemagne, France, Irlande, Tunisie et Turquie).
 
-À partir de ces deux enquêtes, nous proposons de présenter et d'analyser l'usage des cartes mentales et des représentations cartographiques synthétiques dans des dispositifs qualitatifs et quantitatifs. Il s'agit d'abord de présenter les protocoles de collecte des cartes mentales, puis leurs traitements respectifs sous R en vue de leurs agrégations et de leurs représentations sous forme de cartes de chaleur. Enfin, nous discuterons des articulations entre les corpus, des éléments d'interprétation émergeant ainsi que des limites et des perspectives à cette recherche.
+:::{.callout-tip}
+## Carte mentales ?
+Dans nos exemples, les cartes mentales c'est donc...
+
+:::
 
 Tout au long de cet article, nous articulerons les méthodes mobilisées dans le cadre des deux enquêtes. Elles permettent de montrer les manières dont cette démarche de cartographie peut être utilisée pour des cartes mentales aux formats papier et numérique, de l'échelle infra-urbaine au niveau macrorégional, pour des grands échantillons comme pour des ensembles et sous-ensembles plus fins, mais aussi en articulation avec des démarches qualitatives et mixtes.
 
 À travers ces deux exemples, l’objectif est pour nous d’expliciter, de permettre la reproduction et l’adaptation de cette démarche aux personnes travaillant à partir de cartes mentales dans le cadre de leurs projets. Nous présentons ainsi pas à pas les démarches des deux enquêtes afin de faciliter la réappropriation de cette méthode cartographique.
+
+Dans un premier temps, nous présentons les packages nécessaires, les données mobibilisées et la méthode de représentation cartographique utilisés. Nous détaillons ensuite leurs traitements respectifs sous R, de l'agrégations des cartes mentales sur une grille régulière à leur représentation cartographique lissée. Enfin, nous évoqueront d'autres forme d'utilisation de cette méthode pour appréhender des tracés (lignes) et pour comparer plusieurs corpus.
+
 
 # Packages, données & méthode
 
@@ -109,7 +116,7 @@ osm_tiles <- terra::rast("data/OSM.tif")
 
 ### Corpus de cartes mentales
 
-Pour cette démonstration, l'intégralité des données nécessaires à la reproductibilité de la chaîne de traitement est mise à disposition. Les deux jeux de données de cartes mentales issues des enquêtes utilisées dans l'article sont téléchargeables en cliquant sur l'icône ci-dessous. Pour assurer leur partage et leur réutilisation, ils ont été anonymisés.
+L'intégralité des données nécessaires à la reproductibilité de la chaîne de traitement présentée est mise à disposition. Pour assurer leur partage et leur réutilisation, ces jeux de données ont été anonymisés. Les données (corpus de de cartes mentales et fond de carte) sont téléchargeables en cliquant sur l'icône suivant :
 
 <center>
 [![](figures/download.png){width=10%}](data.zip)
@@ -128,9 +135,9 @@ Le Corpus A portant sur Beyrouth est composé de cartes mentales collectées lor
 Le Corpus B est lui, constitué de cartes mentales numériques intégrées au sein d'un questionnaire en ligne. Auto-administré et sans supervision, le questionnaire se déroule via une application en ligne (Maptionnaire). L'exercice de carte mentale, au milieu du questionnaire, propose aux étudiant.es enquêté.es de représenter les régions du monde dans lesquelles ils et elles résident sur un fond de carte interactif, où ils et elles peuvent naviguer. Dans le cadre de la thèse de Camille Dabestani (cas de la Guadeloupe et de la Martinique), l'entretien avec les répondant.es a lieu a posteriori du questionnaire.
 
 
-|   | 1\. Cartes mentales "locales" | 2\. Cartes mentales "globales" |
+|   | A\. Cartes mentales "locales" | B\. Cartes mentales "globales" |
 |:---------------:|:-------------------------------:|:----------------------------------:|
-| **Contexte de production** | Thèse [@makhlouta_repenser_2025] | ANR-DFG IMAGEUN, Thèse [@dabestani_refaire_2025] |
+| **Contexte de production** | Thèse [@makhlouta_repenser_2025] | Thèse [@dabestani_refaire_2025], ANR-DFG IMAGEUN |
 | **Type d'enquête** | **Entretien**, collecte **supervisée** | Enquête **non-supervisée** |
 | **Questionnement par carte mentale ?** | **Délimitations** et représentations positives et négatives de **quartier** | Délimitation de sa **région** d'appartenance |
 | **Outil de collecte** | Saisie sur **papier** - Cartographie sur un fond de carte avec uniquement la délimitation de quartiers | Saisie **numérique** - Cartographie sur fond de carte interactif (OpenStreetMap) |
@@ -154,10 +161,8 @@ Pour la première enquête menée à l'échelle de Beyrouth, le corpus de cartes
 
 Les participant·es sont invité·es à réaliser une carte mentale au début d'un entretien semi-directif qui constituait le socle de la recherche. L'entretien s'ouvre sur la consigne suivante : « Entourez les quartiers où l'expression de votre genre ou de votre sexualité est possible. Entourez, avec une autre couleur, ceux où c'est interdit ». Des crayons de couleur sont mis à disposition pour l'exercice et le choix des couleurs est entièrement laissé aux participant·es. Les tracés ainsi dessinés donnent à voir une délimitation de la ville fondée sur leurs ressentis et leurs expériences spatiales.
 
-[Ajouter un mot sur le fond de carte utilisé dans le paragraphe précédent]{.red} 
 
-
-Voici quelques exemples de cartes mentales collectées scannées :
+Voici quelques exemples de cartes mentales collectées scannées [@makhlouta_repenser_2025] :
 
 
 
@@ -166,54 +171,27 @@ Voici quelques exemples de cartes mentales collectées scannées :
 ###### Carte n°1 {.unnumbered}
 ![](figures/carte-01.jpg)
 
-
-::::: {.red} 
-
-Commentaire :rouge = ?; vert = ?
-Source : @makhlouta_repenser_2025
-
-::::: 
-
+*En rouge sont indiquées les zones où l'expression du genre ou de la sexualité de lenqueté·e est possible.*
 
 ###### Carte n°14 {.unnumbered}
 ![](figures/carte-14.jpg)
 
-::::: {.red} 
-
-Commentaire : bleu = ?; violet = ?
-Source : @makhlouta_repenser_2025
-
-:::::
+*En bleu sont indiquées les zones où l'expression du genre ou de la sexualité de lenqueté·e est possible.*
 
 ###### Carte n°24 {.unnumbered}
 ![](figures/carte-24.jpg)
 
-:::::{.red} 
-
-Commentaire : orange = ?; vert = ?
-Source : @makhlouta_repenser_2025
-
-::::
+*En vert sont indiquées les zones où l'expression du genre ou de la sexualité de lenqueté·e est possible.*
 
 ###### Carte n°34 {.unnumbered}
 ![](figures/carte-34.jpg)
 
-::::: {.red} 
-
-Commentaire : rouge = ?; vert = ?
-Source : @makhlouta_repenser_2025
-
-:::::
+*En vert sont indiquées les zones où l'expression du genre ou de la sexualité de lenqueté·e est possible.*
 
 ###### Carte n°56 {.unnumbered}
 ![](figures/carte-56.jpg)
 
-::::: {.red} 
-
-Commentaire : rouge = ?; vert = ?
-Source : @makhlouta_repenser_2025
-
-:::::
+*En rouge sont indiquées les zones où l'expression du genre ou de la sexualité de lenqueté·e est possible.*
 
 :::
 ::::
@@ -237,22 +215,24 @@ COMMENTAIRE GLOBAL ET SOURCE
 :::
 ::::
 
-Les cartes sont scannées puis géoréférencées sous QGIS (@fig-ex_digitalisation) et les tracés des participant·es vectorisés sous forme de polygones auxquels sont associés plusieurs attributs, dont, la qualification positive ou négative des espaces entourés. Le tableau et les cartes ci-dessous présentent la synthèse de ces informations sous QGIS.
 
 
 ##### Du dessin à l'information géographique
 
-Pour réaliser la chaîne de traitements présentée, il est indispensable que les "dessins" collectés soient géoréférencés[^georef] et digitalisés. Cela revient à positionner correctement les cartes mentales dans l'espace en leur assignant des coordonnées géographiques précises, puis à les numériser pour les transformer en données géographiques vectorielles (lignes ou polygones), manipulables et exploitables.
+Pour réaliser la chaîne de traitement présentée, il est indispensable que les "dessins" collectés soient géoréférencés[^georef] et digitalisés. Cela revient à positionner correctement les cartes mentales dans l'espace en leur assignant des coordonnées géographiques précises, puis à les numériser pour les transformer en données géographiques vectorielles (lignes ou polygones), manipulables et exploitables.
+
+Ainsi, les cartes ont été scannées puis géoréférencées sous QGIS (@fig-ex_digitalisation) et les tracés des participant·es vectorisés sous forme de polygones auxquels sont associés plusieurs attributs, dont, la qualification positive ou négative des espaces entourés. 
 
 [^georef]: Le géoréférencement est un processus permettant d'attribuer à une image numérique à dimension spatiale (image satellite, plan, etc.) des coordonnées géographiques, en lui appliquant une transformation.
 
-![Exemple de digitalisation des cartes mentales collectées sur papier. Source : Makhlouta J., 2025](figures/cover.jpg){#fig-ex_digitalisation width=70% fig-align='center'}
+![A MODIF ! Exemple de digitalisation des cartes mentales collectées sur papier. Source : Makhlouta J., 2025](figures/cover.jpg){#fig-ex_digitalisation width=70% fig-align='center'}
 
-Ainsi, les cartes mentales, représentant des surfaces ou des contours de territoires, sont converties en information géographique manipulable et cartographiable. Ce travail de géoréférencement et de digitalisation (@fig-ex_digitalisation) a par exemple été réalisé pour le premier corpus de cartes mentales utilisé dans cet article (cf. @sec-corpus_A_intra_urbaine).
+Ainsi, les cartes mentales, représentant des surfaces ou des contours de territoires, sont converties en information géographique manipulable et cartographiable. La caractérisation des quartiers par la possible expression du genre ou de la sexualité à été saisie dans la variable "Indicateur (ressenti)", en trois modalités : "Positif" (= possible) ; "Négatif" ; "Ambivalent".
+
 
 ##### Les données collectées
 
-Plusieurs variables descripives ont également été saisies dans le cadre de la collecte des cartes mentales : 
+Plusieurs variables de cadrage ou descriptives ont également été saisies dans le cadre de la construction de la base de données : 
 
 | Variables | Valeurs ou modalités |
 |:-------------|:---------------------|
@@ -272,58 +252,32 @@ Plusieurs variables descripives ont également été saisies dans le cadre de la
 
 : Variables de cadrage collectées avec les cartes mentales {#tbl-variable}
 
-Pour cet article, nous utiliserons uniquement les géométries collectées désignant des zones percues "positivement " par les enquêtées. Aucun variable de cadrage n'est fournie mise a part l'identifiant unique des zones déssinées et celui des répondant.es, et le ressentie associé au dessin.
+:::{.callout-warning}
 
-Ces données sont mises à disposition dans un fichier *geopackage* qui peut être importé avec la fonction `st_read()` du package `sf`.
+Pour cet article, nous n'utilisons que les zones déssinées percues "positivement" par les enquêté·es. De plus, seule trois variables associée auc géométries sont fournies : l'identifiant unique des zones déssinées et celui des répondant.es, et le ressentie associé à la zone délimitée.
+
+:::
+
+Ces données sont mises à disposition dans la couche nommée "Makhlouta_survey" du fichier *geopackage* "mind_maps.gpkg". Il peut être importé dans R avec la fonction `st_read()` du package `sf`.
 
 ```{r data_Makhlouta}
 #| echo: true
 #| eval: true
 
-maps_beirut <- st_read(dsn ="data/mind_maps.gpkg", layer = "Makhlouta_survey", quiet = TRUE)
+maps_beirut <- st_read(dsn ="data/mind_maps.gpkg", 
+                       layer = "Makhlouta_survey", 
+                       quiet = TRUE)
 
 
 ```
 \
 
-La table attributaire des zones dessinées :
-
-```{r data_Makhlouta_table}
-#| echo: false
-#| warning: false
-#| eval: !expr knitr::is_html_output()
-
-# POUR SORTIE HTML
-library(DT)
-datatable(
-    maps_beirut,
-    rownames = FALSE,
-    extensions = 'Buttons', options = list(
-    dom = 'Bfrtip', pageLength = 5))
-```
-
-::: {.content-visible when-format="pdf"}
-
-
-| Numéro.carte.mentale | Numéro.entretien | Pseudonyme | Genre...sexualité.minoritaire       | Perception.du.genre.dans.l.espace.public | Âge | Nationalité | Classe.sociale | Confession       | Quartier.de.résidence | Situation.au.domicile | Date.de.réalisation | Indicateur | geometry        |
-|---------------------:|-----------------:|------------|-------------------------------------|------------------------------------------|----:|-------------|----------------|------------------|-----------------------|-----------------------|---------------------|------------|-----------------|
-|                    1 |                9 | Bilal      | Gay                                 | Homme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Furn el Chebbak       | Colocation            | 2022-03-30          | Positif    | [object Object] |
-|                    1 |                9 | Bilal      | Gay                                 | Homme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Furn el Chebbak       | Colocation            | 2022-03-30          | Positif    | [object Object] |
-|                    2 |               10 | Amar       | Non-cisgenre et non hérérosexuel-le | Femme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Mazraa                | Avec partenaire       | 2022-03-31          | Négatif    | [object Object] |
-|                    2 |               10 | Amar       | Non-cisgenre et non hérérosexuel-le | Femme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Mazraa                | Avec partenaire       | 2022-03-31          | Négatif    | [object Object] |
-|                    2 |               10 | Amar       | Non-cisgenre et non hérérosexuel-le | Femme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Mazraa                | Avec partenaire       | 2022-03-31          | Positif    | [object Object] |
-:Extrait de la table attributaire corpus Beyrouth
-
-:::
-
-
-
-Après digitalisation des délimitations réalisées individuellement sur chaque carte mentale, il est ainsi possible de visualiser l'ensemble des délimitations collectées :
+Les geométries de la couches géographique "Makhlouta_survey" :
 
 :::: {.content-visible when-format="html"}
 ::: {.panel-tabset}
 
-##### Exemple de zone tracée
+##### Exemple de zone délimitée
 
 ```{r data_Makhlouta_ex}
 #| echo: false
@@ -403,6 +357,36 @@ map_mental_brth_all()
 
 :::
 ::::
+
+La table attributaire (variables) associée aux zones dessinées :
+
+```{r data_Makhlouta_table}
+#| echo: false
+#| warning: false
+#| eval: !expr knitr::is_html_output()
+
+# POUR SORTIE HTML
+library(DT)
+datatable(
+    maps_beirut,
+    rownames = FALSE,
+    extensions = 'Buttons', options = list(
+    dom = 'Bfrtip', pageLength = 5))
+```
+
+::: {.content-visible when-format="pdf"}
+
+
+| Numéro.carte.mentale | Numéro.entretien | Pseudonyme | Genre...sexualité.minoritaire       | Perception.du.genre.dans.l.espace.public | Âge | Nationalité | Classe.sociale | Confession       | Quartier.de.résidence | Situation.au.domicile | Date.de.réalisation | Indicateur | geometry        |
+|---------------------:|-----------------:|------------|-------------------------------------|------------------------------------------|----:|-------------|----------------|------------------|-----------------------|-----------------------|---------------------|------------|-----------------|
+|                    1 |                9 | Bilal      | Gay                                 | Homme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Furn el Chebbak       | Colocation            | 2022-03-30          | Positif    | [object Object] |
+|                    1 |                9 | Bilal      | Gay                                 | Homme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Furn el Chebbak       | Colocation            | 2022-03-30          | Positif    | [object Object] |
+|                    2 |               10 | Amar       | Non-cisgenre et non hérérosexuel-le | Femme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Mazraa                | Avec partenaire       | 2022-03-31          | Négatif    | [object Object] |
+|                    2 |               10 | Amar       | Non-cisgenre et non hérérosexuel-le | Femme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Mazraa                | Avec partenaire       | 2022-03-31          | Négatif    | [object Object] |
+|                    2 |               10 | Amar       | Non-cisgenre et non hérérosexuel-le | Femme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Mazraa                | Avec partenaire       | 2022-03-31          | Positif    | [object Object] |
+:Extrait de la table attributaire corpus Beyrouth
+
+:::
 
 #### Des cartes mentales pour appréhender les imaginaires portés sur les régions du monde (Corpus B){#sec-corpus_B_regionales}
 
@@ -488,6 +472,9 @@ mentals_maps_macro <- subset(mentals_maps_macro_reg,
 
 
 ```
+
+Affichage des cartes mentales séléctionnées, nommées 'Caraïbes' par les étudiant·es : 
+
 
 :::: {.content-visible when-format="html"}
 ::: panel-tabset
@@ -576,7 +563,7 @@ map_data_imageun_5()
 Cela représente `r nrow(mentals_maps_macro)` cartes mentales (surface ou polygones) collectée que l'on peut représenter individuellement (*Exemple de région délimitée*) ou par superposition des tracés (*Ensemble des régions nommées ‘Caraïbes'*)
 
 
-L'intégralité de la base de données finale, après traitement sur les géométries et pseudonymisation, est mise à disposition sous licence OdbL sur l'entrepôt Nakala : [https://nakala.fr/10.34847/nkl.1da840s6](https://nakala.fr/10.34847/nkl.1da840s6){target="_blank"} [@marveaux_imageun_2024]. Elle est accompagnée d'un site de présentation et de prise en main « pas à pas » de la base [@marveaux_etudier_2024] et d'un datapaper [@IMAGEUN_DEMC2025].
+L'intégralité de la base de données finale, après traitement sur les géométries et pseudonymisation, est mise à disposition sous licence OdbL sur l'entrepôt Nakala : [https://nakala.fr/10.34847/nkl.1da840s6](https://nakala.fr/10.34847/nkl.1da840s6){target="_blank"} [@marveaux_imageun_2024]. Elle est accompagnée d'un site ([https://imageun.gitpages.huma-num.fr/datapaper](https://imageun.gitpages.huma-num.fr/datapaper)) de présentation et de prise en main « pas à pas » de la base [@marveaux_etudier_2024] et d'un datapaper [@IMAGEUN_DEMC2025].
 
 
 ### Fonds de carte
@@ -727,9 +714,9 @@ Nous proposons ici deux types de représentations : par cumul des délimitations
 
 Dans les deux cas, la méthode d'agrégation reste similaire. Les surfaces (polygones) ou les périmètres (polylignes) sont intersectés avec un carroyage. De cette opération résulte une grille régulière où la valeur de chaque carreau/points est égale au nombre d'intersections détectées (pondérées ou non). Cela permet de résumer la densité des cartes mentales pour chaque unité d'un maillage régulier.
 
-Pour réaliser cette opération, deux types de grille régulière sont utilisés en fonction de la représentation recherchée (@fig-img_methode_ter) de la représentation recherchée (Figure 5) : par une **grille régulière de carreaux** à intersecter avec des polylignes (délimitation, A), et par une **grille régulière de points** à intersecter avec des polygones (surface, B).
+Pour réaliser cette opération, deux types de grille régulière sont utilisés en fonction de la représentation recherchée (@fig-img_methode_2) de la représentation recherchée (Figure 5) : par une **grille régulière de carreaux** à intersecter avec des polylignes (délimitation, A), et par une **grille régulière de points** à intersecter avec des polygones (surface, B).
 
-![Utilisation d'un carroyage ou d'une grille régulière de points en fonction de la géométrie à intersecter. </br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_2.png){#fig-img_methode_ter fig-align="center" width=70%}
+![Utilisation d'un carroyage ou d'une grille régulière de points en fonction de la géométrie à intersecter. </br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_2.png){#fig-img_methode_2 fig-align="center" width=70%}
 
 :::{.callout-warning}
 ## Choix de la résolution de la grille
@@ -849,10 +836,7 @@ mf_title("Zone Caraïbes - Grille régulière de points espacés de 75km", cex=1
 
 ### Intersection spatiale
 
-Pour cumuler les cartes mentales sur une grille régulière, nous utilisons la fonction `st_intersects()` qui permet de détecter une intersection spatiale entre deux géométries de différentes couches géographiques (@fig-img_methode_bis), ici entre les grilles régulières de carreaux ou de points, et les cartes mentales.
-
-
-<!-- ![Intersection des carreaux et des points avec les régions des limites ou surfaces dessinées.</br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_bis.png){#fig-img_methode_bis fig-align="center" width=75%} -->
+Pour cumuler les cartes mentales sur une grille régulière, nous utilisons la fonction `st_intersects()` qui permet de détecter une intersection spatiale entre deux géométries de différentes couches géographiques (@fig-img_methode_2), ici entre les grilles régulières de carreaux ou de points, et les cartes mentales.
 
 Intersection **grille de points - polygones** :
 
