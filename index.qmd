@@ -35,9 +35,9 @@ En sciences humaines et sociales, l'utilisation des cartes mentales et sensibles
 
 Toutefois, cet intérêt méthodologique présente des limites importantes en raison de la grande richesse des cartes produites, tant sur le plan de la restitution que dans l'interprétation des résultats. En effet, la collecte d'un grand nombre de cartes, si elle est nécessaire pour renseigner un objet et un espace donné, rend leur appréhension d'ensemble délicate. Leur caractère fortement subjectif demeure difficile à « objectiver », mais essayer de le faire fait courir le risque d’enfermer les représentations produites dans un exercice de cartographie normé, susceptible de ne pas restituer pleinement la subjectivité, la complexité et le flou inhérents aux représentations individuelles et collectives de l’espace, au coeur de l'intérêt même de cette méthode d'enquête [@bunel_modelisation_2021; @quesnot_approches_2024].
 
-C’est à cet enjeu que s’intéresse cet article : comment représenter un corpus de cartes mentales de manière aggrégée et objectivée, tout en donnant à voir le flou, la complexité et la subjectivité qui font la richesse d'un tel matériau ?
+C’est à cet enjeu que s’intéresse cet article : comment représenter un corpus de cartes mentales de manière agrégée et objectivée, tout en donnant à voir le flou, la complexité et la subjectivité qui font la richesse d'un tel matériau ?
 
-L’objectif est ainsi de présenter une méthodologie de cartographie de l'ensemble d'un corpus cartes mentales. Pour cela, nous prenons appui sur deux enquêtes récentes, appréhendant des objets, des échelles et problématiques variées, mais qui mobilisent toutes deux des cartes mentales.
+Ainsi, nous montrons comment l'utilisation de la représentation agrégée de cartes mentales sour forme de carte de chaleur (ou *heatmap*) peut aider à repondre à ces questions. Pour cela, nous prenons appui sur deux corpus de cartes mentales issues d'enquêtes récentes, et appréhendant des objets, des échelles et problématiques variées :
 
 - La première est élaborée par Jean @makhlouta_repenser_2025 dans le cadre de sa recherche doctorale sur les mobilités et les stratégies spatiales des minorités sexuelles et de genre à Beyrouth. Parmi d'autres outils méthodologiques qualitatifs, il y interroge au moyen de 84 cartes mentales, les représentations et les pratiques plurielles de la ville et de ses quartiers. L'objectif est d'accéder à une géographie émotionnelle de Beyrouth afin de mieux comprendre le rapport à l'espace urbain de ces minorités, encore peu enquêtées, et d'envisager la ville selon leurs perceptions négatives et positives des lieux.
 
@@ -49,11 +49,7 @@ Dans nos exemples, les cartes mentales c'est donc...
 
 :::
 
-Tout au long de cet article, nous articulerons les méthodes mobilisées dans le cadre des deux enquêtes. Elles permettent de montrer les manières dont cette démarche de cartographie peut être utilisée pour des cartes mentales aux formats papier et numérique, de l'échelle infra-urbaine au niveau macrorégional, pour des grands échantillons comme pour des ensembles et sous-ensembles plus fins, mais aussi en articulation avec des démarches qualitatives et mixtes.
-
-À travers ces deux exemples, l’objectif est pour nous d’expliciter, de permettre la reproduction et l’adaptation de cette démarche aux personnes travaillant à partir de cartes mentales dans le cadre de leurs projets. Nous présentons ainsi pas à pas les démarches des deux enquêtes afin de faciliter la réappropriation de cette méthode cartographique.
-
-Dans un premier temps, nous présentons les packages nécessaires, les données mobibilisées et la méthode de représentation cartographique utilisés. Nous détaillons ensuite leurs traitements respectifs sous R, de l'agrégations des cartes mentales sur une grille régulière à leur représentation cartographique lissée. Enfin, nous évoqueront d'autres forme d'utilisation de cette méthode pour appréhender des tracés (lignes) et pour comparer plusieurs corpus.
+Après avoir fait un lister sur les packages nécessaires, présenté les deux corpus de cartes mentales exploités et décrit la méthode de représentation cartographique mobibilisée, nous détaillons le processus de construction d'une carte de chaleur permettant la représentation synthétique d'un ensemble de cartes mentales. La chaîne de traitement est décrite pas à pas, de l'agrégations des cartes mentales sur une grille régulière à leur représentation cartographique lissée. Enfin, nous évoqueront d'autres formes d'utilisation de cette méthode pour appréhender des tracés (lignes) et pour comparer plusieurs corpus de cartes mentales.
 
 
 # Packages, données & méthode
@@ -86,11 +82,11 @@ for (p in c("sf", "maptiles", "geodata", "mapsf", "mapiso")) {
 #| echo: true
 #| eval: true
 
-library(sf)       # Manipulation de données géographiques
-library(maptiles) # Téléchargement tuiles (OpenStreetMap, ...)
-library(geodata)  # Téléchargement couche géographique vectoriel
-library(mapsf)    # Représentation cartographique
-library(mapiso)   # Création d'isobandes
+library(sf)         # Manipulation de données géographiques
+library(maptiles)   # Téléchargement tuiles (OpenStreetMap, ...)
+library(geodata)    # Téléchargement couche géographique vectoriel
+library(mapsf)      # Représentation cartographique
+library(mapiso)     # Création d'isobandes
 
 ```
 
@@ -116,12 +112,13 @@ osm_tiles <- terra::rast("data/OSM.tif")
 
 ### Corpus de cartes mentales
 
-L'intégralité des données nécessaires à la reproductibilité de la chaîne de traitement présentée est mise à disposition. Pour assurer leur partage et leur réutilisation, ces jeux de données ont été anonymisés. Les données (corpus de de cartes mentales et fond de carte) sont téléchargeables en cliquant sur l'icône suivant :
+Les données nécessaires à la reproductibilité de la chaîne de traitement présentée est mis à disposition. Pour assurer leur partage et leur réutilisation, ces jeux de données ont été anonymisés. L'intégralité des données (cartes mentales et fonds de carte) sont téléchargeables en cliquant sur l'icône suivant :
 
 <center>
 [![](figures/download.png){width=10%}](data.zip)
 </center>
 
+\
 
 Avant de détailler les étapes de cartographie synthétique, nous présentons ici brièvement les deux corpus de cartes mentales, les fonds de cartes et les démarches d'enquête mobilisées.
 
@@ -253,8 +250,8 @@ Plusieurs variables de cadrage ou descriptives ont également été saisies dans
 : Variables de cadrage collectées avec les cartes mentales {#tbl-variable}
 
 :::{.callout-warning}
-
-Pour cet article, nous n'utilisons que les zones déssinées percues "positivement" par les enquêté·es. De plus, seule trois variables associée auc géométries sont fournies : l'identifiant unique des zones déssinées et celui des répondant.es, et le ressentie associé à la zone délimitée.
+## L'échantillon de données utilisé
+Pour cet article, nous ne mettons à disposition et n'utilisons que les zones déssinées percues "positivement" par les enquêté·es. De plus, seule trois variables associées aux géométries sont fournies : l'identifiant unique des zones déssinées et celui des répondant.es, et le ressentie associé à la zone délimitée.
 
 :::
 
@@ -272,7 +269,8 @@ maps_beirut <- st_read(dsn ="data/mind_maps.gpkg",
 ```
 \
 
-Les geométries de la couches géographique "Makhlouta_survey" :
+Les zones déssinées percues "positivement" par les enquêté·es représente XX cartes mentales (surface ou polygones) que l’on peut représenter individuellementou par superposition des tracés :
+
 
 :::: {.content-visible when-format="html"}
 ::: {.panel-tabset}
@@ -357,6 +355,9 @@ map_mental_brth_all()
 
 :::
 ::::
+
+
+
 
 La table attributaire (variables) associée aux zones dessinées :
 
@@ -459,8 +460,26 @@ datatable(
 :Extrait de la table attributaire corpus IMAGEUN
 
 :::
+
 \
-Dans un premier temps, nous ne mobiliserons qu'une partie des cartes mentales de la base de données IMAGEUN, à savoir les macro-régions dessinées nommées 'Caraïbes' par les étudiant·es. Nous commençons donc par sélectionner les géométries concernées :
+
+:::{.callout-warning}
+## Les échantillons de données utilisés
+
+Pour cet article, nous ne mobilisons qu'une partie des cartes mentales de la base de données IMAGEUN. Ainsi, trois sous corpus de cartes mentales sont exploités :
+
+- Pour la chaine de traitement principale ([cf. partie 2](#cumul-des-surfaces-tracées)), nous utilisons uniquement les macro-régions dessinées nommées 'Caraïbes' par les étudiant·es. 
+
+- Pour la cartographie des limites ([cf. partie 4.1](#heatmap-des-limites)), nous utilisons les macro-régions dessinées nommées 'Union européenne' par les étudiant·es.
+
+- Enfin, pour la comparaison de cartes de chaleur ([cf. partie 4.2](#heatmap-vs-heatmap)), nous utilisons les macro-régions dessinées nommées 'Union européenne' par les étudiant·es de France, en comparaison avec les macro-régions dessinées et nommées 'Union européenne' par les étudiant·es d'Allemagne.
+
+:::
+
+\
+
+Séléction du sous corpus de macro-régions dessinées et nommées 'Caraïbes' par les étudiant·es :
+
 
 ```{r data_imageun_3}
 #| echo: true
@@ -473,8 +492,7 @@ mentals_maps_macro <- subset(mentals_maps_macro_reg,
 
 ```
 
-Affichage des cartes mentales séléctionnées, nommées 'Caraïbes' par les étudiant·es : 
-
+Affichage des cartes mentales séléctionnées : 
 
 :::: {.content-visible when-format="html"}
 ::: panel-tabset
@@ -579,25 +597,25 @@ Pour la mise en page des cartes de chaleur, nous utiliserons deux fonds de carte
 #| fig-align: center
 
 # Import couche géographique des quartiers de Beyrouth
-beirut <- st_read(dsn ="data/mind_maps.gpkg",   # Nom du fichier geopackage
-                    layer="Beirut",               # Nom de la couche 
-                    quiet = TRUE)                 # Suppression messages
+beirut <- st_read(dsn ="data/mind_maps.gpkg",          # Nom du fichier e
+                    layer="Beirut",                    # Nom de la couche 
+                    quiet = TRUE)                      # Suppression messages
 
 
 # Récupération d'une tuile OSM centrée sur Beyrouth
-osm_tiles <- get_tiles(x = st_buffer(beirut, 500),    # Emprise 
-                       provider = "OpenTopoMap",        # Fournisseur 
-                       zoom = 14,                       # niveau de zoom
-                       crop = TRUE)                     # Découpage tuiles
+osm_tiles <- get_tiles(x = st_buffer(beirut, 500),     # Emprise 
+                       provider = "OpenTopoMap",       # Fournisseur 
+                       zoom = 14,                      # niveau de zoom
+                       crop = TRUE)                    # Découpage tuiles
 
 # Affichage des données
-mf_raster(osm_tiles, alpha = 0.6)        # Affichage du fond OSM
-mf_map(beirut,            # Affichage des quartiers
-       col = "white",       # Couleur de fond 
-       alpha = 0.4,         # Opacité de la couche
-       border = "black",    # Couleur de bordure
-       lwd = 1,             # Largeur de bordure 
-       add = TRUE)          # Ajout à la carte 
+mf_raster(osm_tiles, alpha = 0.6)                      # Affichage du fond OSM
+mf_map(beirut,                                         # Affichage des quartiers
+       col = "white",                                  # Couleur de fond 
+       alpha = 0.4,                                    # Opacité de la couche
+       border = "black",                               # Couleur de bordure
+       lwd = 1,                                        # Largeur de bordure 
+       add = TRUE)                                     # Ajout à la carte 
 ```
 
 ```{r import_hiden}
@@ -702,6 +720,8 @@ Nous avons ainsi utilisé cette méthode de représentation cartographique afin 
 2. Cumul (comptage) des polygones dessinés dans la grille régulière (cf. @sec-aggregation_des_cartes).
 3. Simplification de la représentation graphique matricielle en isolignes (cf. @sec-carte_synthetique).
 
+\
+
 ![Processus d'agrégation des cartes mentales en carte de chaleur.</br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_1.png){#fig-img_methode fig-align='center' width=100%}
 
 # Cumul des surfaces tracées
@@ -714,28 +734,34 @@ Nous proposons ici deux types de représentations : par cumul des délimitations
 
 Dans les deux cas, la méthode d'agrégation reste similaire. Les surfaces (polygones) ou les périmètres (polylignes) sont intersectés avec un carroyage. De cette opération résulte une grille régulière où la valeur de chaque carreau/points est égale au nombre d'intersections détectées (pondérées ou non). Cela permet de résumer la densité des cartes mentales pour chaque unité d'un maillage régulier.
 
-Pour réaliser cette opération, deux types de grille régulière sont utilisés en fonction de la représentation recherchée (@fig-img_methode_2) de la représentation recherchée (Figure 5) : par une **grille régulière de carreaux** à intersecter avec des polylignes (délimitation, A), et par une **grille régulière de points** à intersecter avec des polygones (surface, B).
+Pour réaliser cette opération, deux types de grille régulière peuvent être utilisés (@fig-img_methode_2) : **(A) un carroyage régulier** ou **(B) une grille régulière de points**. Une grille régulière de carreaux peut être utilisée pour être intersectée avec des surfaces (A1) ou avec des tracés (A2) alors qu'une grille régulière de points ne sera utile que pour agréger des surfaces (B).
 
-![Utilisation d'un carroyage ou d'une grille régulière de points en fonction de la géométrie à intersecter. </br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_2.png){#fig-img_methode_2 fig-align="center" width=70%}
+
+![Utilisation d'un carroyage ou d'une grille régulière pour agréger des géométries. </br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_2.png){#fig-img_methode_2 fig-align="center" width=95%}
 
 :::{.callout-warning}
-## Choix de la résolution de la grille
+## Type de grille régulière et choix de sa résolution
 
-La résolution (ou finesse) de la grille construite conditionne directement la précision et la fidélité de la carte de chaleur produite. Une maille large lisse l'information et masque les hétérogénéités locales ; une maille fine préserve davantage les détails mais peut introduire du bruit.
+Il est préférable d'utiliser des grilles régulières de points plutôt qu'un carroyage régulier pour agréger des surfaces. Cela pour deux raisons :
 
-La résolution a également un impact sur les temps de calcul et l'utilisation de la mémoire vive de votre ordinateur. Le choix de la finesse de la grille implique donc un compromis entre lisibilité, conservation de l'information et puissance de votre machine.
+- chaque point matérialise un centre de maille unique et non ambigu, ce qui évite les doubles comptages et les artefacts de bordure le long des limites de cellules ;
+
+- le calcul d'intersection entre un point et un polygone est sensiblement moins coûteux, d'un point de vue algorithmique, qu'entre deux polygones (gain de vitesse de calcul).
+
+La résolution (ou finesse) d'une grille conditionne directement la précision et la fidélité de la carte de chaleur produite. Une maille large lisse l'information et masque les hétérogénéités locales. Une maille fine préserve davantage les détails, mais peut introduire du bruit, c'est à dire des variations « artificielles » produit par un découpage trop fin. La résolution d'une grille a également un impact sur les temps de calcul et la mémoire vive mobilisée. Le choix de la finesse de la grille implique donc un compromis entre lisibilité, conservation de l'information et ressources disponibles sur votre machine.
 
 :::
 
+\
 
 Construction d'une **grille régulière de points** :
 
 ::: panel-tabset
 
 
-##### A. Beyrouth
+##### Corpus A - Beyrouth
 
-Pour cartographier les délimitations du corpus "Beyrouth", nous construisons un carroyage de point de 100x100m
+Pour cartographier les délimitations du corpus "Beyrouth", nous construisons un carroyage de point de 150x150m
 
 ```{r grille_2}
 #| fig-align: center
@@ -744,8 +770,8 @@ Pour cartographier les délimitations du corpus "Beyrouth", nous construisons un
 emprise <- st_bbox(beirut)
 
 # Création grille vectorielle de points (objet sfc)
-grid_beirut <- st_make_grid(x = emprise,   # Étendue de la grille
-                     cellsize = 150,      # Résolution en mètres
+grid_beirut <- st_make_grid(x = emprise,     # Étendue de la grille
+                     cellsize = 150,         # Résolution en mètres
                      square = TRUE,          # Forme
                      what = "centers")       # Grille de points
 
@@ -755,9 +781,9 @@ grid_beirut <- st_sf(ID = 1:length(grid_beirut), geom = grid_beirut )
 ```
 
 
-##### B. IMAGEUN
+##### Corpus B - Caraïbes
 
-Pour le corpus "IMAGEUN" nous suivrons la procédure de cartographie par cumul des surfaces. Pour ce faire nous construisons cette fois-ci une grille régulière de **points**, toujours avec la fonction `st_make_grid()` de `sf`. Ici, ces points sont espacés de 50km pour répondre aux mêmes contraintes que précédemment, couverture de l'emprise, finesse d'analyse et optimisation du temps de calcul.
+Pour le corpus "IMAGEUN" nous suivrons la procédure de cartographie par cumul des surfaces. Pour ce faire nous construisons cette fois-ci une grille régulière de **points**, toujours avec la fonction `st_make_grid()` de `sf`. Ici, ces points sont espacés de 75km pour répondre aux mêmes contraintes que précédemment, couverture de l'emprise, finesse d'analyse et optimisation du temps de calcul.
 
 ```{r grille_pts}
 #| fig-align: center
@@ -766,18 +792,16 @@ Pour le corpus "IMAGEUN" nous suivrons la procédure de cartographie par cumul d
 emprise <- st_bbox(mentals_maps_macro)
 
 # Création grille vectorielle de points (objet sfc)
-grid_caraibes <- st_make_grid(x = emprise,   # Étendue de la grille
-                     cellsize = 75000,      # Résolution en mètres
-                     square = TRUE,          # Forme
-                     what = "centers")       # Grille de points
+grid_caraibes <- st_make_grid(x = emprise,            # Étendue de la grille
+                     cellsize = 75000,                # Résolution en mètres
+                     square = TRUE,                   # Forme
+                     what = "centers")                # Grille de points
 
 # Ajout d'un attribut (identifiant) à l'objet sfc (= objet sf)
 grid_caraibes <- st_sf(ID = 1:length(grid_caraibes), geom = grid_caraibes)
 
 
 ```
-
-
 
 :::
 
@@ -836,13 +860,12 @@ mf_title("Zone Caraïbes - Grille régulière de points espacés de 75km", cex=1
 
 ### Intersection spatiale
 
-Pour cumuler les cartes mentales sur une grille régulière, nous utilisons la fonction `st_intersects()` qui permet de détecter une intersection spatiale entre deux géométries de différentes couches géographiques (@fig-img_methode_2), ici entre les grilles régulières de carreaux ou de points, et les cartes mentales.
+Pour cumuler les cartes mentales sur une grille régulière, nous utilisons la fonction `st_intersects()` qui permet de détecter une intersection spatiale entre deux géométries de différentes couches géographiques (@fig-img_methode_2), ici entre les grilles de points et les cartes mentales.
 
-Intersection **grille de points - polygones** :
 
 ::: panel-tabset
 
-### A. Beyrouth
+### Corpus A - Beyrouth
 
 Pour le corpus "Caraïbe" d'Imageun, nous détectons les intersections des polygones dessinés avec la grille de points régulière en utilisant la fonction `st_intersects()`.
 
@@ -856,14 +879,7 @@ result_intersection_A <- st_intersects(x = grid_beirut,
 
 ```
 
-Le résultat des intersections est stocké dans un objet `list` dont chaque vecteur correspondant à un point contient l'index de ses polygones intersectés. Exemple :
-
-```{r}
-#| eval: true
-
-# Quelles(s) carte(s) mentale(s) intersecte(nt) le 2000e point de la grille ?
-result_intersection_A[[1496]]
-```
+Le résultat des intersections est stocké dans un objet `list` dont chaque vecteur correspondant à un point contient l'index de ses polygones intersectés. 
 
 Nous utilisons ensuite la fonction `lenghts()` sur l'objet `list` généré, pour compter le nombre d'intersections de chaque point avec l'ensemble des régions dessinées. Le nombre d'intersections détectées par point est directement stocké dans la variable `count` de la grille.
 
@@ -877,7 +893,7 @@ grid_beirut$count <- lengths(result_intersection_A)
 
 
 
-### B.IMAGEUN
+### Corpus B - Caraïbes
 
 Pour le corpus "Caraïbe" d'Imageun, nous détectons les intersections des polygones dessinés avec la grille de points régulière en utilisant la fonction `st_intersects()`.
 
@@ -891,14 +907,7 @@ result_intersection_B <- st_intersects(x = grid_caraibes,
 
 ```
 
-Le résultat des intersections est stocké dans un objet `list` dont chaque vecteur correspondant à un point contient l'index de ses polygones intersectés. Exemple :
-
-```{r}
-#| eval: true
-
-# Quelles(s) carte(s) mentale(s) intersecte(nt) le 2000e point de la grille ?
-result_intersection_B[[2000]]
-```
+Le résultat des intersections est stocké dans un objet `list` dont chaque vecteur correspondant à un point contient l'index de ses polygones intersectés. 
 
 Nous utilisons ensuite la fonction `lenghts()` sur l'objet `list` généré, pour compter le nombre d'intersections de chaque point avec l'ensemble des régions dessinées. Le nombre d'intersections détectées par point est directement stocké dans la variable `count` de la grille.
 
@@ -1046,10 +1055,10 @@ grid_caraibes_2 <- merge(grid_caraibes, sum_weight, by = "ID", all.x= TRUE)
 
 ```
 
-Cartoo :
+
 
 ```{r}
-#| eval: true
+#| eval: false
 #| echo: false
 #| fig-align: center
 #| code-fold: true
@@ -1093,7 +1102,7 @@ Afin de faciliter l'interprétation des cartes et leur comparaison, nous pouvons
 
 ::: panel-tabset
 
-##### A. Beyrouth {.unnembered}
+##### Corpus A - Beyrouth {.unnembered}
 
 Normalisation de la distribution : calcul de la part de polygones intersectés sur le total de répondant·es du corpus A.
 
@@ -1111,7 +1120,7 @@ grid_beirut$ratio[grid_beirut$ratio == 0] <- NA
 
 ```
 
-##### B. IMAGEUN {.unnembered}
+##### Corpus B - Caraïbes {.unnembered}
 
 Normalisation de la distribution : part de polylignes intersectées sur le total de répondant·es du corpus B.
 
@@ -1132,15 +1141,19 @@ grid_caraibes$ratio[grid_caraibes$ratio == 0] <- NA
 
 :::
 
-Carto :
+Représentation simple des valeurs d'intersection calculées :
+
+
 
 :::{.columns}
 
 :::{.column width="49%"}
 
 ```{r}
-#| echo: false
+#| echo: true
 #| eval: true
+#| code-fold: true
+#| code-summary: Cacher/Montrer le code
 
 mf_map(
   x = grid_beirut,
@@ -1149,7 +1162,7 @@ mf_map(
   cex = 1,
   breaks = c(1,10,20,30,40,50,60,70,80,90,100),
   pal = "Reds",
-     leg_pos = NA
+  leg_pos = NA
 )
 mf_map(beirut,
      col = NA,
@@ -1160,12 +1173,12 @@ mf_map(beirut,
 
 mf_legend(
   type = "choro",
-  pos = "topleft",
+  pos = "bottomleft",
   val = c(1, 10, 20, 30, 40, 50, 60, 70,80,90,100),
   pal = "Reds",
-  title = "% cartes\nmentales", size = 1.2
+  title = "% cartes\nmentales", size = 1.4
 )
-mf_title("Beyrouth - Part des zones intersectées (%)", cex = 1.2)
+mf_title("Corpus Beyrouth - Part de recouvrement des cartes mentales", cex = 1.3)
 
 ```
 
@@ -1178,8 +1191,10 @@ mf_title("Beyrouth - Part des zones intersectées (%)", cex = 1.2)
 :::{.column width="49%"}
 
 ```{r}
-#| echo: false
+#| echo: true
 #| eval: true
+#| code-fold: true
+#| code-summary: Cacher/Montrer le code
 
 mf_map(
   x = grid_caraibes,
@@ -1197,7 +1212,7 @@ mf_map(world,
      add = TRUE
      )
 
-mf_title("Zone Caraïbes - Part des zones intersectées (%)", cex = 1.2)
+mf_title("Corpus Caraïbes - Part de recouvrement des cartes mentales", cex = 1.3)
 ```
 
 :::
@@ -1250,43 +1265,67 @@ Cela permet, à partir de nos données, d'estimer des points inconnus dont la va
 
 ### Discrétisation
 
-À partir du semi de point associé à une variable (ici `ratio`), nous pouvons construire des isolignes et regrouper l'espace par classe de valeur et simplifier la lecture de la carte.
+À partir du semi de point associé à une variable (ici `ratio`), nous pouvons construire des isolignes et regrouper l'espace par classe de valeur et simplifier la lecture de la carte. 
 
-La construction d'isolignes repose sur le choix d'une méthode de discrétisation. Dans cet exemple, nous optons pour une discrétisation par amplitudes égales[^discr] en 9 classes (8 bornes).
-
-[^discr]: Une discrétisation d'amplitude égale ou discrétisation par équidistance implique que l'étendue de chaque classe est constante.
-
-Pour calculer automatiquement les bornes de classes d'une discrétisation à amplitudes égales, nous pouvons utiliser la fonction `mf_get_break()` du package `mapsf` qui renvoie un vecteur avec les bornes de classes recherchées.
+Pour cela, il est nécessaire de discrétiser les données à partir de la forme de la distribution observée (histogramme). 
+Ces bornes de classe determineront les seuils des isolignes créées.
 
 
 ::: panel-tabset
 
-### A. Beyrouth
+### Corpus A - Beyrouth
+
 
 ```{r}
 #| eval: true
 #| fig-align: center
 
+# Construction d'un vecteur de bornes de classes
+breaks_delim_beirut  <- c(1.19, 
+                          4.5, 
+                          10.9, 
+                          21.1, 
+                          35.2, 
+                          50.6, 
+                          64.7, 
+                          77.6,
+                          max(grid_beirut$ratio, na.rm = TRUE))
 
-
-breaks_delim_beirut  <- c(1.19, 4.5, 10.9, 21.1, 35.2, 50.6, 64.7, 77.6,
-                            max(grid_beirut$ratio, na.rm = TRUE))
-
-mf_distr(grid_beirut$ratio, breaks = breaks_delim_beirut, nbins = 40)
+# Histogramme de la distribution avec bornes de classes
+mf_distr(grid_beirut$ratio, 
+         breaks = breaks_delim_beirut, 
+         pal = "Reds",
+         main = "Discrétisation de la distibution - fixer les seuils des isolignes",
+         nbins = 40)
 
 
 ```
 
-### A. IMAGEUN
+### Corpus B - Caraïbes
 
 ```{r}
 #| eval: true
 #| fig-align: center
 
+# Construction d'un vecteur de bornes de classes
+breaks_delim_caraibes  <- c(1.28, 
+                            3.2, 
+                            8.3, 
+                            14.7, 
+                            22.4, 
+                            32.7, 
+                            44.2, 
+                            55.8, 
+                            66, 
+                            78.9, 
+                            max(grid_caraibes$ratio, na.rm = TRUE))
 
-breaks_delim_caraibes  <- c(1.28, 3.2, 8.3, 14.7, 22.4, 32.7, 44.2, 55.8, 66, 78.9, 93.6)
-
-mf_distr(grid_caraibes$ratio, nbins = 50, breaks = breaks_delim_caraibes)
+# Histogramme de la distribution avec bornes de classes
+mf_distr(grid_caraibes$ratio,
+         breaks = breaks_delim_caraibes,
+         pal = "Reds",
+         main = "Discrétisation de la distibution - fixer les seuils des isolignes",
+         nbins = 50)
 
 
 
@@ -1313,7 +1352,7 @@ iso_limites <- mapiso(x = grid_beirut,
 
 ```
 
-Voici l'affichage des isolignes (objet `sf` de polygones) générées :
+La fonction `mapiso()` construit des surfaces qui regroupent les zones par classe de valeur :
 
 ```{r}
 #| eval: true
@@ -1332,7 +1371,7 @@ iso_surface <- mapiso(x = grid_caraibes,
                breaks = breaks_delim_caraibes)
 ```
 
-Voici l'affichage des isolignes (objet `sf` de polygones) générées :
+La fonction `mapiso()` construit des surfaces qui regroupent les zones par classe de valeur :
 
 ```{r}
 #| eval: true
@@ -1344,9 +1383,11 @@ mf_map(iso_surface)
 
 :::
 
-Il est possible à présent cartographier les isolignes calculées en utilisant un dégradé de couleur, qui traduit la densité de recouvrement de l'espace par le corpus de cartes mentales étudié.
 
 ### Résultats cartographiques
+
+Nous pouvons maintenant construire en carte choroplèthe en utilisant un dégradé de couleur qui traduit la densité de recouvrement de l'espace par le corpus de cartes mentales étudié.
+
 
 :::: panel-tabset
 
@@ -1354,7 +1395,7 @@ Il est possible à présent cartographier les isolignes calculées en utilisant 
 
 ```{r}
 #| eval: true
-#| echo: false
+#| echo: true
 #| fig-align: center
 #| code-fold: true
 #| code-summary: Cacher/Montrer le code
@@ -1377,7 +1418,7 @@ mf_map(x = iso_limites,
        pal = "Rocket",
        alpha = 0.6,
        leg_pos = "left",
-       leg_title = "Tracés (%) des\nlimites dessinées",
+       leg_title = "Recouvrement des\nquartiers dessinées (%)",
        leg_val_rnd = 1,
        add = TRUE)
 
@@ -1389,8 +1430,8 @@ mf_map(x = beirut,
        add = TRUE)
 
 # Éléments de mise en page
-mf_layout(title = "Découpage de Beyrouth réalisé par les répondant·es",
-          credits = "Auteurs : Hugues Pecout, 2025\nSource : Jean Makhlouta, 2025")
+mf_layout(title = "Les quartiers percus de manière positive par les répondant·es",
+          credits = "Auteur·es : Elina Marveaux, Jean Makhlouta, & Hugues Pecout, 2026\nSource : Jean Makhlouta, 2025")
 ```
 
 :::{.callout-tip}
@@ -1404,7 +1445,7 @@ mf_layout(title = "Découpage de Beyrouth réalisé par les répondant·es",
 
 ```{r}
 #| eval: true
-#| echo: false
+#| echo: true
 #| fig-align: center
 #| code-fold: true
 #| code-summary: Cacher/Montrer le code
@@ -1440,7 +1481,7 @@ mf_map(x = world,
 
 # Habillage final
 mf_layout(title = "Emprises cumulées des cartes mentales de la régions 'Caraïbes'",
-          credits = "Auteur·es : Elina Marveaux, Camille Dabestani, & Hugues Pecout\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database")
+          credits = "Auteur·es : Elina Marveaux, Camille Dabestani, & Hugues Pecout, 2026\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database")
 
 
 ```
@@ -1459,8 +1500,7 @@ Cette même démarche permet d'appréhender et de comparer des groupes au sein d
 
 # Pour aller plus loin
 
-
-Corpus utilisés ?
+Pour les traitements suivants, nous utilisons un nouveau sous corpus de cartes mentales issus de la base de données d'enquête IMAGEUN (cf. Partie..). Il s'agit de toutes les macro-régions déssinées et nommées "UE" par les étudiant.es.
 
 ```{r}
 
@@ -1470,8 +1510,6 @@ mentals_maps_UE <- subset(mentals_maps_macro_reg,
 
 ```
 
-
-Les cartes mentales :
 
 ```{r}
 #| echo: false
@@ -1488,7 +1526,7 @@ mf_map(mentals_maps_UE,
      lwd = 1,
      add = TRUE)
 
-title("Tous les tracés des régions nommées 'UE'",  adj = 0, cex.main = .9)
+title("Les tracés des régions nommées 'UE' par les étudiant.es")
 
 
 ```
@@ -1498,15 +1536,19 @@ title("Tous les tracés des régions nommées 'UE'",  adj = 0, cex.main = .9)
 
 ## *Heatmap* des limites
 
-
+Même technique mais pour aggréger des limites (ou tracés, chemin...)
 
 ### Grille régulière
+
+On construit une grille régulière de carreaux cette fois ci ! cf figure...
+
+
 ```{r}
 # Création grille vectorielle - objet sfc
 grid_UE <- st_make_grid(x = mentals_maps_UE,              # Étendue de la grille
-                              cellsize = 100000,     # Résolution en mètres
-                              square = TRUE,            # Forme
-                              what = "polygons")        # Grille de surface
+                              cellsize = 75000,          # Résolution en mètres
+                              square = TRUE,              # Forme
+                              what = "polygons")          # Grille de surface
 
 # Ajout d'un attribut (identifiant) à l'objet sfc (= objet sf)
 grid_UE <- st_sf(ID = 1:length(grid_UE), geom = grid_UE)
@@ -1608,7 +1650,11 @@ Dicrétisation :
 
 breaks_delim_UE <- c(1.35, 3.3, 7.4, 11.5, 16.9, 21, 30.5, 48.7)
 
-mf_distr(grid_UE_pts$ratio, breaks = breaks_delim_UE, nbins = 40)
+mf_distr(grid_UE_pts$ratio, 
+         breaks = breaks_delim_UE, 
+         pal = "Reds",
+         main = "Discrétisation de la distibution - fixer les seuils des isolignes",
+         nbins = 40)
 
 ```
 
@@ -1925,7 +1971,7 @@ Dans l'exemple présenté ici, l'analyse des deux corpus de cartes mentales (fra
 
 :::
 
-### Cartee différentielle
+### Carte différentielle
 
 Pour aller plus loin, la comparaison de ces deux cartes synthétiques peut être formalisée par la construction d'une carte différentielle qui met en exergue les écarts de représentation d'un même objet spatial entre deux groupes d'individus.
 
@@ -1938,21 +1984,23 @@ Pour cela, nous soustrayons les taux d'intersection d'un corpus aux taux d'inter
 # étudiant·es français·es - étudiant·es allemand·es
 grid_UE$diff_fr_de <- grid_UE$pct_fr - grid_UE$pct_de
 
+grid_UE$diff_fr_de[grid_UE$diff_fr_de == 0] <- NA
+
 ```
 
 Pour la construction d'isolignes, nous devons déterminer des bornes de classes (valeur des isolignes).
 
 ```{r}
 # Construction d'un vecteur de bornes de classes
-discr <- c(min(grid_UE$diff_fr_de), -30,-20,-10,-5,-2,0,0,2,5,10,20,30,
-           max(grid_UE$diff_fr_de))
+discr <- c(min(grid_UE$diff_fr_de, na.rm=TRUE), -30,-20,-10,-5,-2,0,2,5,10,20,30,
+           max(grid_UE$diff_fr_de, na.rm=TRUE))
 ```
 
 Nous construisons également une palette de couleurs divergentes (vecteur de couleur) avec la fonction `mf_get_pal()` adaptée aux données réparties autour de 0.
 
 ```{r}
 # Construction d'un vecteur de couleur divergentes
-cols <- mf_get_pal(n = c(6, 6), pal = c("greens", "Reds 2"), neutral = NA)
+cols <- mf_get_pal(n = c(6, 6), pal = c("greens", "Reds 2"))
 ```
 
 À partir du vecteur de bornes de classes et de la grille de points, nous calculons les isolignes.
@@ -1976,7 +2024,7 @@ mf_map(iso_surface, col = NA, border = NA)
 # Ajout fond de carte
 mf_map(x = world,
        border = NA,
-       col = "grey75",
+       col = "grey55",
        lwd = 0.5,
        add = TRUE)
 
@@ -1987,13 +2035,13 @@ mf_map(x = iso_surface,
        breaks = discr,
        border = NA,
        pal = cols,
-       alpha = 0.6,
+       # alpha = 0.6,
        leg_pos = NA,
        add = TRUE)
 
 # superposition des frontières
 mf_map(x = world,
-       border = "grey90",
+       border = "grey95",
        col = NA,
        lwd = 0.8,
        add = TRUE)
@@ -2002,7 +2050,7 @@ mf_map(x = world,
 mf_legend(type = "typo",
           val = c("Les étudiant·es de l'hexagone",
                   "Les étudiant·es en Allemagne"),
-          pal = c("#7F000D99","#267C3599"),
+          pal = c("#7F000D","#267C35"),
           pos = "topleft", title = "D'avantage recouvert par :")
 
 
@@ -2012,7 +2060,7 @@ mf_legend(type = "choro",
           pal = cols,
           val_rnd = 1,
           pos = "left", 
-                 alpha = 0.6,
+          # alpha = 0.6,
           title = "Différence en\npoints (%)")
 
 # Titre
