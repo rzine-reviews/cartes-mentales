@@ -10,16 +10,13 @@ contributes:
       anchor-sections: true
       toc-title: Table des matières
       code-copy: true
-      code-overflow: wrap
-      code-block-border-left: false
       code-block-background: true
-      code-block-bg: "#f4f9ff"
-      highlight-style: github
       bibliography: references.bib  
       csl: universite-de-montreal-apa.csl
       license: "CC BY-SA"
       css: styles.css
       date-format: long
+      highlight-style: github
       shortcodes:
         # You can include here Lua filters defining shortcodes from your extension
         - shortcodes.lua
@@ -35,7 +32,8 @@ contributes:
         - textheight=24cm
         - textwidth=15.5cm
       fontsize: 11pt
-      # monofont: "Montserrat"
+      fontfamily: montserrat
+      monofont: montserrat
       monofontoptions:
         - Scale=0.92
       lof: true
@@ -47,10 +45,8 @@ contributes:
         - "partials/pdf/before-body.tex"
       format-resources:
         - logo.png
-        - cc-by.png 
-      fig-width: 7
-      fig-height: 5
-    
+        - cc-by.png
+        
     html:
       title-block-banner: "#0c3762"
       title-block-banner-color: "#C4D6EE"
@@ -62,23 +58,16 @@ contributes:
       reference-location: document    
       hover-citations: true
       hover-footnotes: true
-      fig-format: png
-      fig-dpi: 300
-      fig-width: 7
-      fig-height: 5
+      fig-format: svg
       code-summary: "Cacher/Montrer le code"
       code-fold: false
       link-external-newwindow: true
       crossref:
-        sec-prefix: Partie
+        sec-prefix: Section
         eq-prefix: Equation
         fig-prefix: Figure
         tbl-prefix: Table
         html-math-method: katex
-        
-        html:
-    fig-format: png
-    fig-dpi: 300
     
     
 

@@ -30,7 +30,7 @@ author:
     
 keywords: [carte mentale, carte de chaleur, isoligne, régionalisation, méthodes mixtes]
 abstract: |
-     L’article présente une méthode cartographique reproductible permettant de synthétiser des corpus de cartes mentales dans une démarche mixte s'inscrivant dans les champs des sciences sociales. Nous formalisons ainsi chaque étape de la chaîne de traitement adaptée pour des cartes mentales papiers et numériques en prenant appui sur deux recherches récentes. Les cartes mentales sont converties en données géographiques et agrégées sur une grille régulière afin de mesurer la densité ou le recouvrement des tracés sur une même matrice. À partir de ces agrégations, des cartes de chaleur et des isolignes sont générées afin de visualiser des tendances collectives dans les représentations spatiales. Cette méthode, applicable dans différents contextes et terrains d’enquête, fournit un cadre facilitant la comparaison entre des corpus variés, permettant de combiner matériaux et démarches qualitatives (cartes mentales et sensibles, entretiens, etc.) et quantitatives (cartographie de synthèse, indicateurs, comparaison, etc.).
+     Cet article présente une méthode de représentation cartographique pour traiter et synthétiser des corpus de cartes mentales dans le cadre de recherches en sciences sociales. À partir de cartes collectées sur papier ou sur support numérique, les tracés sont convertis en données géographiques puis agrégés sur une grille régulière afin de produire des cartes de chaleur et des isolignes révélant les tendances collectives dans les représentations spatiales. Cette approche, applicable dans différents contextes et terrains d’enquête, facilite la comparaison entre différents corpus et permet d’articuler analyses qualitatives et traitements quantitatifs.
      
 draft: true # set to false once the build is running
 published: false 
@@ -41,7 +41,7 @@ other-links:
     icon: github
     href: "https://github.com/rzine-reviews/rzine-article-template"
 
-embed-resources: true
+
 lang: fr-FR 
 language:
   title-block-modified: "Dérnière mise à jour"

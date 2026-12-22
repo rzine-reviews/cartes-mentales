@@ -1,5 +1,5 @@
-# Synthétiser un corpus de carte mentales [<img src="https://rzine.fr/assets/img/rzine.png"  align="right" width="120"/>](http://rzine.fr/)
-### Cartographier des représentations spatiales de manière agrégée
+# De la carte mentale à la *heatmap* [<img src="https://rzine.fr/assets/img/rzine.png"  align="right" width="120"/>](http://rzine.fr/)
+### Aggréger des repésentations spatiales pour faire émerger des imaginaires collectifs
 
 **Auteur·es :**     
 Camille Dabestani (Géographie-cités, Université Paris 1 Panthéon-Sorbonne)        
@@ -11,7 +11,7 @@ Hugues Pecout (Géographie-cités, CNRS)
 
 
 **Résumé :**  
-L’article décrit une méthode reproducible pour synthétiser des corpus de cartes mentales en sciences humaines et sociales. Conçue pour dépasser l’interprétation qualitative des dessins individuels, elle formalise une chaîne de traitement complète : les cartes mentales converties en données géographiques sont agrégées sur une grille régulière pour mesurer la densité ou le recouvrement des tracés sur une même matrice. À partir de ces agrégations, des cartes de chaleur et des isolignes sont générées afin de visualiser des tendances collectives dans les représentations spatiales. Cette méthode, applicable dans différents contextes et terrains d’enquête, fournit un cadre standardisé facilitant la comparaison entre corpus variés et combinant éléments qualitatifs des dessins avec des mesures objectives et reproductibles utiles à l’analyse en SHS.
+Cet article présente une méthode de représentation cartographique pour traiter et synthétiser des corpus de cartes mentales dans le cadre de recherches en sciences sociales. À partir de cartes collectées sur papier ou sur support numérique, les tracés sont convertis en données géographiques puis agrégés sur une grille régulière afin de produire des cartes de chaleur et des isolignes révélant les tendances collectives dans les représentations spatiales. Cette approche, applicable dans différents contextes et terrains d’enquête, facilite la comparaison entre différents corpus et permet d’articuler analyses qualitatives et traitements quantitatifs.
 
 Pour le consulter, cliquez [ici](https://rzine-reviews.github.io/cartes-mentales/)
 
