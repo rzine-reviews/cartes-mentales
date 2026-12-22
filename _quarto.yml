@@ -46,7 +46,6 @@ lang: fr-FR
 language:
   title-block-modified: "Dérnière mise à jour"
 repo: "template"
-css: style.css
 format:
   rzine-html: default
   rzine-pdf: default
