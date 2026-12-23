@@ -41,11 +41,10 @@ other-links:
     icon: github
     href: "https://github.com/rzine-reviews/rzine-article-template"
 
-
+embed-resources: false
 lang: fr-FR 
-language:
-  title-block-modified: "Dérnière mise à jour"
 repo: "template"
+
 format:
   rzine-html: default
   rzine-pdf: default

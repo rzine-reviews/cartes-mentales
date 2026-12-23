@@ -205,7 +205,7 @@ Ainsi, les cartes ont été scannées puis géoréférencées à l'aide du logic
 
 [^georef]: Le géoréférencement est un processus permettant d'attribuer à une image numérique à dimension spatiale (image satellite, plan, etc.) des coordonnées géographiques, en lui appliquant une transformation.
 
-![A MODIF ! Géoréférencement et digitalisation de cartes mentales collectées sur papier. Source : Makhlouta, 2025](figures/cover.jpg){#fig-ex_digitalisation width=70% fig-align='center'}
+![A MODIF ! Géoréférencement et digitalisation de cartes mentales collectées sur papier. Source : Makhlouta, 2025](figures/cover.jpg){#fig-ex_digitalisation width=80% fig-align='center'}
 
 Ainsi, les dessin sont converties en véritable information géographique, manipulable et cartographiable. La caractérisation des quartiers par la possible expression du genre ou de la sexualité à été saisie dans la variable  `Indicateur (ressenti)`, en trois modalités : `Positif` (possible) ; `Négatif` ; `Ambivalent`.
 
@@ -386,9 +386,13 @@ La diffusion du questionnaire, non supervisée, a eu lieu entre novembre 2021 et
 
 [^questImageun]: Plus de précisions sur le mode de collecte, les établissements enquêtés, la composition des sous-groupes et les enjeux et limites qu'elle pose, sont apportées par le datapaper publié dans la revue DEMC.
 
-La collecte a été effectuée avec l'outil d'enquête Maptionnaire. Cette application de SIG participatif a été créée par une équipe de chercheuses et de professionnelles de l'aménagement pour répondre à des besoins de cartographie collaborative, avec le soutien de l'institut de recherche Nordregio[^nordregio] [@geertman_softgis_2009]. Elle permet ainsi de présenter des questions standards du format de questionnaire (choix uniques, choix multiples, ouverts, etc.) et des questions cartographiques, permettant de placer des points, de tracer des lignes ou de polygones « comme avec un crayon » sur un fond de carte adaptatif OpenStreetMap dans lequel les étudiant·es peuvent circuler comme sur une interface de navigation GPS quotidienne. L'avantage de cette interface adaptative – où les frontières, les limites administratives et les toponymes s'affichent – était de fournir un fond de carte ne mettant pas les étudiant·es dans la posture de réponse à un test de connaissances.
+La collecte a été effectuée avec l'outil d'enquête Maptionnaire. Cette application de SIG participatif a été créée par une équipe de chercheuses et de professionnelles de l'aménagement pour répondre à des besoins de cartographie collaborative, avec le soutien de l'institut de recherche Nordregio[^nordregio] [@geertman_softgis_2009]. Elle permet ainsi de présenter des questions standards du format de questionnaire (choix uniques, choix multiples, ouverts, etc.) et des questions cartographiques (@fig-maptionnaire), permettant de placer des points, de tracer des lignes ou de polygones « comme avec un crayon » sur un fond de carte adaptatif OpenStreetMap dans lequel les étudiant·es peuvent circuler comme sur une interface de navigation GPS quotidienne. L'avantage de cette interface adaptative – où les frontières, les limites administratives et les toponymes s'affichent – était de fournir un fond de carte ne mettant pas les étudiant·es dans la posture de réponse à un test de connaissances.
 
 [^nordregio]: *Nordic research institute for regional development and planning*
+
+
+![Collecte de cartes mentales dans le cadre d'un questionnaire en ligne construit avec l'outil Maptionnaire. IMAGEUN (ANR-19-FRAL-011)](figures/maptionnaire.png){#fig-maptionnaire width=100% fig-align='center'}
+
 
 La question de carte mentale a un statut central dans cette enquête. Elle permet d'inviter les étudiant·es à tracer les régions du monde dans lesquelles ils et elles se trouvent au moment de l'enquête (un à cinq espaces). Après chaque tracé, une fenêtre pop-up permet de nommer l'espace représenté.
 
@@ -681,7 +685,7 @@ Source : [https://gadm.org](https://gadm.org){target="_blank"}, via le package `
 
 Dans le cadre des deux recherches mobilisées ici, nous avons choisi une cartographie synthétique à partir d'un modèle connu sous le nom de « cartes de chaleur » (carte thermique, carte de fréquentation, ou *heatmap*). Il s'agit d'une représentation graphique de données statistiques qui permet de décrire l'intensité d'une variable par un dégradé de couleur, dans un espace à deux dimensions (matrice).
 
-![Exemple de *Calendar heatmap*. Source : [https://insights.datylon.com](https://insights.datylon.com/workspace/designs/new?publication=iYGtqNoAlm--uPbLtQJGHQ)](figures/heatmap.png){#fig-1 fig-align="center" width=70% target="_blank"}
+![Exemple de *Calendar heatmap*. Source : [https://insights.datylon.com](https://insights.datylon.com/workspace/designs/new?publication=iYGtqNoAlm--uPbLtQJGHQ)](figures/heatmap.png){#fig-1 fig-align="center" width=60% target="_blank"}
 
 Cette méthode de représentation en deux dimensions (@fig-1) peut être appliquée à une image (matrice de pixels) géoréférencée dans l'espace (image matricielle ou *raster*[^raster]). Elle est souvent utilisée pour représenter des données géographiques issues de la télédétection[^teledec], comme les températures (@fig-2), les précipitations ou l'altitude.
 
@@ -689,7 +693,7 @@ Cette méthode de représentation en deux dimensions (@fig-1) peut être appliqu
 
 [^teledec]: La télédétection regroupe toutes les opérations systématiques et automatisées de traitement et d'interprétation des photographies aériennes et des images satellites. Contrairement à la photo-interprétation qui est réalisée par des humains, elle met en œuvre des procédés technologiques, autrefois analogiques et aujourd'hui numériques, pour transformer l'image en données géolocalisées, notamment en couches exploitables dans les systèmes d'information géographique. (source : Géoconfluences, 2025)
 
-[![Surface air temperature anomaly for January 2026 relative to the January average for the period 1991-2020. Data source: ERA5. Credit: C3S/ECMWF. Source : https://climate.copernicus.eu](figures/carte_temp.jpg){#fig-2 fig-align="center" width=70%}](https://climate.copernicus.eu/surface-air-temperature-january-2026){target="_blank"}
+[![*Surface air temperature anomaly for January 2026 relative to the January average for the period 1991-2020*. Data source: ERA5. Credit: C3S/ECMWF. Source : https://climate.copernicus.eu](figures/carte_temp.jpg){#fig-2 fig-align="center" width=100%}](https://climate.copernicus.eu/surface-air-temperature-january-2026){target="_blank"}
 
 Dans ce cas, les deux dimensions de la matrice (longitude et latitude) permettent de localiser un phénomène dont l'intensité est décrite par l'usage d'une variable visuelle de couleur et/ou de valeur en dégradé ou camaïeu [@Bertin1967]. Cette méthode permet alors d'identifier facilement les zones de forte ou faible intensité et d’interpréter l'organisation spatiale du phénomène étudié.
 
@@ -701,7 +705,7 @@ Nous avons ainsi utilisé cette méthode de représentation cartographique afin 
 
 \
 
-![Processus d'agrégation des cartes mentales en carte de chaleur.</br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_1.png){#fig-img_methode fig-align='center' width=100%}
+![Processus d'agrégation des cartes mentales en carte de chaleur.</br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_1.png){#fig-img_methode fig-align='center' width=95%}
 
 # Cumul des surfaces tracées
 
@@ -716,7 +720,7 @@ Dans les deux cas, la méthode d'agrégation reste similaire. Les surfaces (poly
 Pour réaliser cette opération, deux types de grille régulière peuvent être utilisés (@fig-img_methode_2) : **(A) un carroyage régulier** ou **(B) une grille régulière de points**. Une grille régulière de carreaux peut être utilisée pour être intersectée avec des surfaces (A1) ou avec des tracés (A2) alors qu'une grille régulière de points ne sera utile que pour agréger des surfaces (B).
 
 
-![Utilisation d'un carroyage ou d'une grille régulière pour agréger des géométries. </br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_2.png){#fig-img_methode_2 fig-align="center" width=95%}
+![Utilisation d'un carroyage ou d'une grille régulière pour agréger des géométries. </br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_2.png){#fig-img_methode_2 fig-align="center" width=100%}
 
 :::{.callout-warning}
 ## Type de grille régulière et choix de sa résolution
