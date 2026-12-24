@@ -47,7 +47,7 @@ other-links:
     icon: github
     href: "https://github.com/rzine-reviews/rzine-article-template"
 
-embed-resources: false
+embed-resources: true
 lang: fr-FR 
 repo: "template"
 
