@@ -1,8 +1,4 @@
----
-output: html_document
-editor_options: 
-  chunk_output_type: console
----
+
 ```{r setup}
 #| echo: false
 #| eval: true
@@ -17,12 +13,6 @@ knitr::opts_chunk$set(echo=TRUE,
                       message=FALSE,
                       warning=FALSE)
 
-# Pour wrap les longs textes exécutés (long print par exemple)
-verbwrap <- function(x, options) {
-  paste("\\begin{Verbatim}\n",
-        x, "\\end{Verbatim}\n", sep = "")
-}
-knitr::knit_hooks$set(output = verbwrap)
 
 # Pour titre des cartes
 library(mapsf)
@@ -30,6 +20,7 @@ mf_theme("base", title_cex = 1)
 ```
 
 # Introduction {.unnumbered}
+
 
 En sciences humaines et sociales, l'utilisation des cartes mentales et sensibles est fréquente dans les dispositifs méthodologiques des recherches sur les représentations et les pratiques de l'espace. Initiées par des travaux en psychologie [@gould_mental_1974] et en architecture [@lynch_image_1960], les cartes mentales visent à appréhender les « représentations subjectives, à travers un langage graphique (le dessin) d'une réalité spatiale par un individu ou un groupe d'individus » [@toureille_cartes_2016]. Qu'il s'agisse de *sketch maps*, portant sur les représentations spatiales individuelles à partir d'une feuille blanche [@battersby_area_2009; @pinheiro_determinants_1998; @saarinen_advantages_1988], de cartes cognitives [@Montello02092014], relatives à des connaissances spatiales non cartographiées [@dias_relations_2017] ou de cartes interprétatives, analysant les rapports entre espace réel et espace interprété [@didelon_monde_2011], les cartes mentales sont un outil d'enquête riche et foisonnant. Elles permettent d'accéder aux représentations de l'espace tel qu'il est vu, imaginé et construit en fonction du vécu, des expériences et de l'ancrage social d'individus ou de collectifs [@spgeo_0046-2497_1984_num_13_2_3909; @michelhal-01931408].
 
@@ -244,7 +235,9 @@ Les données sont dans la couche géographique nommée *Makhlouta_survey*, stock
 #| echo: true
 #| eval: true
 
-maps_beirut <- st_read(dsn ="data/mind_maps.gpkg", layer = "Makhlouta_survey", quiet = TRUE)
+maps_beirut <- st_read(dsn ="data/mind_maps.gpkg", 
+                       layer = "Makhlouta_survey", 
+                       quiet = TRUE)
 
 
 ```
@@ -262,7 +255,9 @@ maps_beirut <- st_read(dsn ="data/mind_maps.gpkg", layer = "Makhlouta_survey", q
 #| echo: false
 #| fig-align: center
 
-maps_beirut <- st_read(dsn ="data/mind_maps.gpkg", layer="Makhlouta_survey", quiet = TRUE)
+maps_beirut <- st_read(dsn ="data/mind_maps.gpkg", 
+                       layer="Makhlouta_survey", 
+                       quiet = TRUE)
 
 map_mental_brth_1 <- function(){
     mf_map(x = maps_beirut[1,],     
@@ -281,7 +276,9 @@ map_mental_brth_1 <- function(){
 
 # Titre avec l'id du répondant et l'id de la géométrie
 title(paste0(
-  "Enquété n°",maps_beirut[1,]$Numéro.entretien,  " - Zone déssinée n°",maps_beirut[1,]$Numéro.carte.mentale, " - Ressenti positif"), adj = 0, cex.main = .9)
+  "Enquété n°",maps_beirut[1,]$Numéro.entretien,  " - Zone déssinée n°", 
+  maps_beirut[1,]$Numéro.carte.mentale, " - Ressenti positif"), 
+  adj = 0, cex.main = .9)
 }
 
 map_mental_brth_1()
@@ -504,9 +501,11 @@ mf_map(mentals_maps_macro [9,],
      add = TRUE)
 
 # Titre avec l'id du répondant et l'id de la géométrie
-title(paste0("Répondant N° ",mentals_maps_macro [9,]$X0001_met_respID_aut, " - Carte N° ", mentals_maps_macro [9,]$ID_geom, " - Mot associé : '",mentals_maps_macro[9,]$E1903_map_rgname,"'"),  adj = 0, cex.main=.9)
-
-
+title(paste0(
+      "Répondant N° ",mentals_maps_macro [9,]$X0001_met_respID_aut, 
+      " - Carte N° ", mentals_maps_macro [9,]$ID_geom, " - Mot associé : '",
+      mentals_maps_macro[9,]$E1903_map_rgname,"'"),
+   adj = 0, cex.main=.9)
 }
 
 map_data_imageun_4()
@@ -580,9 +579,9 @@ Pour la mise en page des cartes de chaleur, nous utiliserons deux fonds de carte
 #| fig-align: center
 
 # Import couche géographique des quartiers de Beyrouth
-beirut <- st_read(dsn ="data/mind_maps.gpkg",          # Nom du fichier e
-                    layer="Beirut",                    # Nom de la couche 
-                    quiet = TRUE)                      # Suppression messages
+beirut <- st_read(dsn ="data/mind_maps.gpkg",        # Nom du fichier e
+                    layer="Beirut",                  # Nom de la couche 
+                    quiet = TRUE)                    # Suppression messages
 
 
 # Récupération d'une tuile OSM centrée sur Beyrouth
@@ -592,13 +591,13 @@ osm_tiles <- get_tiles(x = st_buffer(beirut, 500),     # Emprise
                        crop = TRUE)                    # Découpage tuiles
 
 # Affichage des données
-mf_raster(osm_tiles, alpha = 0.6)                      # Affichage du fond OSM
-mf_map(beirut,                                         # Affichage des quartiers
-       col = "white",                                  # Couleur de fond 
-       alpha = 0.4,                                    # Opacité de la couche
-       border = "black",                               # Couleur de bordure
-       lwd = 1,                                        # Largeur de bordure 
-       add = TRUE)                                     # Ajout à la carte 
+mf_raster(osm_tiles, alpha = 0.6)                    # Affichage du fond OSM
+mf_map(beirut,                                       # Affichage des quartiers
+       col = "white",                                # Couleur de fond 
+       alpha = 0.4,                                  # Opacité de la couche
+       border = "black",                             # Couleur de bordure
+       lwd = 1,                                      # Largeur de bordure 
+       add = TRUE)                                   # Ajout à la carte 
 ```
 
 ```{r import_hiden}
@@ -608,12 +607,12 @@ mf_map(beirut,                                         # Affichage des quartiers
 
 # Affichage
 mf_raster(osm_tiles, alpha = 0.6)
-mf_map(beirut,            # Affichage des quartiers
-       col = "white",       # Couleur de fond 
-       alpha = 0.4,         # Opacité de la couche
-       border = "black",    # Couleur de bordure
-       lwd = 1,             # Largeur de bordure 
-       add = TRUE)          # Ajout à la carte 
+mf_map(beirut,                    # Affichage des quartiers
+       col = "white",             # Couleur de fond 
+       alpha = 0.4,               # Opacité de la couche
+       border = "black",          # Couleur de bordure
+       lwd = 1,                   # Largeur de bordure 
+       add = TRUE)                # Ajout à la carte 
 
 mf_legend(
   type = "symb",
@@ -1207,8 +1206,13 @@ mf_title("Corpus Caraïbes - Part de recouvrement des cartes mentales", cex = 1.
 #| eval: false
 #| message: false
 
-st_write(grid_caraibes, dsn = "data/grids.gpkg", layer = "isobande_caraibes", delete_layer = TRUE)
-st_write(grid_beirut, dsn = "data/grids.gpkg", layer = "isobande_beirut", delete_layer  = TRUE)
+st_write(grid_caraibes, dsn = "data/grids.gpkg", 
+         layer = "isobande_caraibes", 
+         delete_layer = TRUE)
+
+st_write(grid_beirut, dsn = "data/grids.gpkg", 
+         layer = "isobande_beirut", 
+         delete_layer  = TRUE)
 
 ```
 
@@ -1602,7 +1606,8 @@ Carto grille de points :
 #| code-summary: Cacher/Montrer le code
 #| eval: true
 
-bornes_classe <- c(1,5,10,15,20,25,30,35,40,45,max(grid_UE_pts$ratio, na.rm=TRUE))
+bornes_classe <- c(1,5,10,15,20,25,30,35,40,45,
+                   max(grid_UE_pts$ratio, na.rm=TRUE))
 
 mf_map(
   x = grid_UE_pts,
@@ -1793,7 +1798,7 @@ emprise <- st_bbox(mentals_maps_UE)
 
 # Création grille vectorielle de points (objet sfc)
 grid_UE <- st_make_grid(x = emprise,
-                     cellsize = 75000,      # Résolution en mètres
+                     cellsize = 75000,       # Résolution en mètres
                      square = TRUE,          # Forme
                      what = "centers")       # Grille de points
 

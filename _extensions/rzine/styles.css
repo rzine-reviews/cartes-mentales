@@ -1,17 +1,12 @@
-/* TODO: Use css to format the HTML output */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap');
 
-.rzine-review{
-  font-size:90%;
-  margin-top:30px;
+body,
+h1, h2, h3, h4, h5, h6,
+.quarto-title-banner .title {
+  font-family: 'Montserrat', sans-serif;
 }
 
-.quarto-title-banner .title{
-   margin-top:5px;
-}
 
-.quarto-title-banner .subtitle{
-   font-size:120%;
-}
 
 .quarto-title-banner a{
   color:#8192a3;
@@ -43,25 +38,26 @@ text-align: justify;
   display: block;
 }
 
-
 .rzine-header {
   display: flex;
   flex-direction: row;
   align-items: flex-start;
-  gap: 25px;
+  gap: 30px;
 }
 
 .rzine-logo {
-  flex: 0 0 155px;
+  flex: 0 0 clamp(80px, 13vw, 170px);
+  align-self: center;
 }
 
 .rzine-logo img {
   display: block;
-  width: 150px;
+  width: 100%;
   height: auto;
 }
 
 .rzine-content {
+  margin-top:10px;
   flex: 1;
   min-width: 0;
 }
@@ -70,41 +66,91 @@ text-align: justify;
   margin-top: 0;
 }
 
+.rzine-review{
+  font-size:90%;
+  margin-top:30px;
+}
+
 /* Mobile */
 @media (max-width: 600px) {
   .rzine-header {
     gap: 15px;
   }
-
-  .rzine-logo {
-    flex-basis: 110px;
-  }
-
-  .rzine-logo img {
-    width: 110px;
-  }
 }
 
-/* Keywords sur toute la largeur du body */
-.keywords-full-width {
-  width: 100%;
-  max-width: 100%;
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  display: block;
-}
-
-.keywords-title {
-  font-weight: bold;
-  margin-bottom: 0.4rem;
-}
-
-.keywords-content {
-  width: 100%;
+main.content p,
+main.content li {
   text-align: justify;
-  line-height: 1.6;
 }
 
-.red{
-  color: red;
+#title-block-header .abstract p {
+  font-size: 1rem;
 }
+
+#title-block-header h1.title {
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+#title-block-header .subtitle {
+  font-size: 1.05rem;
+}
+
+
+#quarto-document-content h1 {
+  font-size: 1.6rem;
+}
+
+#quarto-document-content h2 {
+  font-size: 1.35rem;
+}
+
+#quarto-document-content h3 {
+  font-size: 1.20rem;
+}
+
+#quarto-document-content h4 {
+  font-size: 1.1rem;
+}
+
+#quarto-document-content h5 {
+  font-size: 1rem;
+}
+
+
+
+/* Couleur de fond pour sorties textuelles */
+
+.cell-output-stdout,
+.cell-output-stderr,
+.cell-output-asis {
+  background-color: #f9fafb;
+  padding: 0.6rem 0.8rem;
+  border-radius: 4px;
+  margin-bottom: 0.8rem;
+}
+
+/* Ne pas colorer les sorties tableaux ou figures */
+.cell-output-stdout:has(table),
+.cell-output-stdout:has(img),
+.cell-output-stderr:has(table),
+.cell-output-stderr:has(img) {
+  background-color: transparent;
+  padding: 0;
+}
+
+pre,
+pre code {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
+
+.quarto-title-author-orcid::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2ZpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDo1N0NEMjA4MDI1MjA2ODExOTk0QzkzNTEzRjZEQTg1NyIgeG1wTU06RG9jdW1lbnRJRD0ieG1wLmRpZDozM0NDOEJGNEZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wTU06SW5zdGFuY2VJRD0ieG1wLmlpZDozM0NDOEJGM0ZGNTcxMUUxODdBOEVCODg2RjdCQ0QwOSIgeG1wOkNyZWF0b3JUb29sPSJBZG9iZSBQaG90b3Nob3AgQ1M1IE1hY2ludG9zaCI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOkZDN0YxMTc0MDcyMDY4MTE5NUZFRDc5MUM2MUUwNEREIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjU3Q0QyMDgwMjUyMDY4MTE5OTRDOTM1MTNGNkRBODU3Ii8+IDwvcmRmOkRlc2NyaXB0aW9uPiA8L3JkZjpSREY+IDwveDp4bXBtZXRhPiA8P3hwYWNrZXQgZW5kPSJyIj8+84NovQAAAR1JREFUeNpiZEADy85ZJgCpeCB2QJM6AMQLo4yOL0AWZETSqACk1gOxAQN+cAGIA4EGPQBxmJA0nwdpjjQ8xqArmczw5tMHXAaALDgP1QMxAGqzAAPxQACqh4ER6uf5MBlkm0X4EGayMfMw/Pr7Bd2gRBZogMFBrv01hisv5jLsv9nLAPIOMnjy8RDDyYctyAbFM2EJbRQw+aAWw/LzVgx7b+cwCHKqMhjJFCBLOzAR6+lXX84xnHjYyqAo5IUizkRCwIENQQckGSDGY4TVgAPEaraQr2a4/24bSuoExcJCfAEJihXkWDj3ZAKy9EJGaEo8T0QSxkjSwORsCAuDQCD+QILmD1A9kECEZgxDaEZhICIzGcIyEyOl2RkgwAAhkmC+eAm0TAAAAABJRU5ErkJggg==") no-repeat center / contain;
+}
+

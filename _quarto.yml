@@ -32,7 +32,13 @@ keywords: [carte mentale, carte de chaleur, isoligne, régionalisation, méthode
 abstract: |
      Cet article présente une méthode de représentation cartographique pour traiter et synthétiser des corpus de cartes mentales dans le cadre de recherches en sciences sociales. À partir de cartes collectées sur papier ou sur support numérique, les tracés sont convertis en données géographiques puis agrégés sur une grille régulière afin de produire des cartes de chaleur et des isolignes révélant les tendances collectives dans les représentations spatiales. Cette approche, applicable dans différents contextes et terrains d’enquête, facilite la comparaison entre différents corpus et permet d’articuler analyses qualitatives et traitements quantitatifs.
      
-draft: true # set to false once the build is running
+bibliography: references.bib 
+
+
+##############################
+## Ne pas modifier ci-dessous
+
+draft: true 
 published: false 
 doi: "10.xxxx/xxx-xxx"
 
