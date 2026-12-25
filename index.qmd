@@ -1,7 +1,3 @@
-
-
-
-
 ```{r setup}
 #| echo: false
 #| eval: true

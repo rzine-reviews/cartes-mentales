@@ -44,6 +44,7 @@ contributes:
         - cc-by.png
         
     html:
+      code-tools: true
       title-block-banner: "#0c3762"
       title-block-banner-color: "#C4D6EE"
       tbl-cap-location: margin
