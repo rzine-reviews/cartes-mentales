@@ -13,6 +13,8 @@ contributes:
       code-block-bg: "#F1F3F5"
       csl: universite-de-montreal-apa.csl
       license: "CC BY-SA"
+      fig-format: png
+      fig-dpi: 150
       css: styles.css
       date-format: long
       highlight-style: github
@@ -52,7 +54,6 @@ contributes:
       reference-location: document    
       hover-citations: true
       hover-footnotes: true
-      fig-format: svg
       code-summary: "Cacher/Montrer le code"
       link-external-newwindow: true
       crossref:
