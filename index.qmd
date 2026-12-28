@@ -88,12 +88,22 @@ osm_tiles <- terra::rast("data/OSM.tif")
 
 ### Corpus de cartes mentales
 
-Les données nécessaires à la reproductibilité de la méthode présentée sont mises à disposition. Pour assurer leur partage et leur réutilisation, Les deux jeux de données ont été anonymisés. L'intégralité des données sont téléchargeables en cliquant sur l'icône suivant :
+Les données nécessaires à la reproductibilité de la méthode présentée sont mises à disposition. Pour assurer leur partage et leur réutilisation, Les deux jeux de données ont été anonymisés. L'intégralité des données sont téléchargeables :
 
+::: {.content-visible when-format="html"}
 <center>
-[![](figures/download.png){width=10%}](data.zip)
+[![](figures/download.png){width=10%}](data.zip)</span> <br/> [Télécharger les données](data.zip)
 </center>
+:::
 
+::: {.content-visible when-format="pdf"}
+```{=latex}
+\begin{center}
+\href{data.zip}{\includegraphics[width=0.1\textwidth]{figures/download.png}}\\
+\href{data.zip}{\text{Télécharger les données}}
+\end{center}
+```
+:::
 \
 
 Dans cette partie, nous présentons ici brièvement les deux corpus de cartes mentales et les démarches d'enquête utilisées. Nous nommerons le corpus des cartes mentales sur les représentations des quartiers de Beyrouth « **Corpus A** », et le corpus sur les représentations des régions du monde « **Corpus B** ». 

@@ -1,10 +1,11 @@
 title: Template article Rzine
 author: Rzine CoreTeam
-version: 0.1.0
+version: 0.1.1
 quarto-required: ">=1.5.0"
 contributes:
   formats:
     common:
+      code-tools: true
       toc: true
       number-sections: true
       anchor-sections: true
@@ -13,11 +14,13 @@ contributes:
       code-block-bg: "#F1F3F5"
       csl: universite-de-montreal-apa.csl
       license: "CC BY-SA"
-      fig-format: png
-      fig-dpi: 150
-      css: styles.css
+      css: 
+        - montserrat.css
+        - styles.css
       date-format: long
       highlight-style: github
+      fig-format: png
+      fig-dpi: 150
       citation:
         type: article-journal
         container-title: Rzine
@@ -29,12 +32,16 @@ contributes:
     pdf:
       papersize: a4
       geometry: 
-        - a4paper
         - textheight=24cm
         - textwidth=15.5cm
       lof: true
-      lof-title: "liste des figures"
       lot: true
+      crossref:
+        fig-title: Figure
+        tbl-title: Tableau
+        tbl-prefix: Tableau
+        lof-title: "Liste des figures"
+        lot-title: "Liste des tableaux"
       include-in-header:
         - "partials/pdf/include-in-header.tex"
       template-partials:
@@ -44,7 +51,6 @@ contributes:
         - cc-by.png
         
     html:
-      code-tools: true
       title-block-banner: "#0c3762"
       title-block-banner-color: "#C4D6EE"
       tbl-cap-location: margin
@@ -59,10 +65,11 @@ contributes:
       link-external-newwindow: true
       crossref:
         sec-prefix: Section
-        eq-prefix: Equation
+        eq-prefix: Équation
         fig-prefix: Figure
-        tbl-prefix: Table
-      html-math-method: katex
+        tbl-prefix: Tableau
+        tbl-title: Tableau
+      html-math-method: mathml
       format-resources:
         - logo.png
         - cc-by.png

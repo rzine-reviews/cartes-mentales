@@ -1,8 +1,32 @@
+% graphiques
 \usepackage{tikz}
 \usepackage{xcolor}
 \usepackage{tabularx}
+
+% Orcid
 \usepackage{orcidlink}
-\usepackage[defaultfam]{montserrat}
+
+% Mise en page
+\usepackage{lineno}
 \usepackage{draftwatermark}
+
+% Polices
+\usepackage{fontspec}
+\setmainfont{Libertinus Serif}
+\setsansfont{Montserrat}
+
+% Point médian
 \catcode`\·=\active
 \protected\def·{\textperiodcentered}
+
+% Blocs de code : 9 pt au lieu de 10 pt (\small)
+% et retour à la ligne automatique
+\usepackage{fvextra}
+\usepackage{etoolbox}
+\AtBeginDocument{%
+  \ifdefined\Highlighting
+    \RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},fontsize=\small,breaklines}%
+  \fi
+}
+% Sorties texte (résultats de R)
+\AtBeginEnvironment{verbatim}{\small}
