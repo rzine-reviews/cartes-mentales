@@ -3,7 +3,6 @@
 #| eval: true
 
 library(knitr)
-
 # Global options
 knitr::opts_chunk$set(echo=TRUE,
         	            cache=FALSE,
@@ -20,59 +19,49 @@ mf_theme("base", title_cex = 1)
 
 # Introduction {.unnumbered}
 
+En sciences humaines et sociales, l'utilisation des cartes mentales et sensibles est fréquente dans les dispositifs méthodologiques des recherches sur les représentations et les pratiques de l'espace. Initiées par des travaux en psychologie [@gould_mental_1974] et en architecture [@lynch_image_1960], les cartes mentales visent à appréhender les « représentations subjectives, à travers un langage graphique (le dessin) d'une réalité spatiale par un individu ou un groupe d'individus » [@toureille_cartes_2016]. Le terme de « carte mentale » recouvre toutefois des objets et des pratiques variés, qui diffèrent par leurs consignes, leurs supports, leurs modes de collecte et leurs méthodes d’analyse. Mais qu'il s'agisse de *sketch maps*, portant sur les représentations spatiales individuelles à partir d'une feuille blanche [@battersby_area_2009; @pinheiro_determinants_1998; @saarinen_advantages_1988], de cartes cognitives [@Montello02092014], relatives à des connaissances spatiales non cartographiées [@dias_relations_2017] ou de cartes interprétatives, analysant les rapports entre espace réel et espace interprété [@didelon_monde_2011], les cartes mentales sont un outil d'enquête riche et foisonnant. Elles permettent d'accéder aux représentations de l'espace tel qu'il est vu, imaginé et construit en fonction du vécu, des expériences et de l'ancrage social d'individus ou de collectifs [@spgeo_0046-2497_1984_num_13_2_3909; @michelhal-01931408].
 
-En sciences humaines et sociales, l'utilisation des cartes mentales et sensibles est fréquente dans les dispositifs méthodologiques des recherches sur les représentations et les pratiques de l'espace. Initiées par des travaux en psychologie [@gould_mental_1974] et en architecture [@lynch_image_1960], les cartes mentales visent à appréhender les « représentations subjectives, à travers un langage graphique (le dessin) d'une réalité spatiale par un individu ou un groupe d'individus » [@toureille_cartes_2016]. Qu'il s'agisse de *sketch maps*, portant sur les représentations spatiales individuelles à partir d'une feuille blanche [@battersby_area_2009; @pinheiro_determinants_1998; @saarinen_advantages_1988], de cartes cognitives [@Montello02092014], relatives à des connaissances spatiales non cartographiées [@dias_relations_2017] ou de cartes interprétatives, analysant les rapports entre espace réel et espace interprété [@didelon_monde_2011], les cartes mentales sont un outil d'enquête riche et foisonnant. Elles permettent d'accéder aux représentations de l'espace tel qu'il est vu, imaginé et construit en fonction du vécu, des expériences et de l'ancrage social d'individus ou de collectifs [@spgeo_0046-2497_1984_num_13_2_3909; @michelhal-01931408].
-
-Toutefois, cet intérêt méthodologique présente des limites importantes en raison de la grande richesse des cartes produites, tant sur le plan de la restitution que dans l'interprétation des résultats. En effet, la collecte d'un grand nombre de cartes, si elle est nécessaire pour renseigner un objet et un espace donné, rend leur appréhension d'ensemble délicate. Leur caractère fortement subjectif demeure difficile à « objectiver », mais essayer de le faire fait courir le risque d’enfermer les représentations produites dans un exercice de cartographie normé, susceptible de ne pas restituer pleinement la subjectivité, la complexité et le flou inhérents aux représentations individuelles et collectives de l’espace, au coeur de l'intérêt même de cette méthode d'enquête [@bunel_modelisation_2021; @quesnot_approches_2024].
+Toutefois, cet intérêt méthodologique présente des limites importantes en raison de la grande richesse des cartes produites, tant sur le plan de la restitution que dans l'interprétation des résultats. En effet, la collecte d'un grand nombre de cartes, si elle est nécessaire pour renseigner un objet et un espace donné, rend leur appréhension d'ensemble délicate. Leur caractère fortement subjectif demeure difficile à « objectiver », mais essayer de le faire fait courir le risque d’enfermer les représentations produites dans un exercice de cartographie normé, susceptible de ne pas restituer pleinement la subjectivité, la complexité et le flou inhérents aux représentations individuelles et collectives de l’espace, au cœur de l'intérêt même de cette méthode d'enquête [@bunel_modelisation_2021; @quesnot_approches_2024].
 
 C’est à cet enjeu que s’intéresse cet article : comment représenter un corpus de cartes mentales de manière agrégée et objectivée, tout en donnant à voir le flou, la complexité et la subjectivité qui font la richesse d'un tel matériau ?
 
-Ainsi, nous montrons comment l'utilisation de la représentation cumulée de cartes mentales sous forme de carte de chaleur (ou *heatmap*) peut aider à repondre à ces questions. Pour cela, nous prenons appui sur deux corpus de cartes mentales issues d'enquêtes récentes, et appréhendant des objets, des échelles et problématiques variées :
+Ainsi, nous montrons comment la représentation cumulée de cartes mentales sous forme de carte de chaleur (ou *heatmap*) peut aider à répondre à ces questions. Pour cela, nous prenons appui sur deux corpus de cartes mentales issues d'enquêtes récentes, et appréhendant des objets, des échelles et des problématiques variées :
 
 - La première a été élaborée par Jean @makhlouta_repenser_2025 dans le cadre de sa recherche doctorale sur les mobilités et les stratégies spatiales des minorités sexuelles et de genre à Beyrouth. Parmi d'autres outils méthodologiques qualitatifs, la carte mentale est utilisée pour interroger les représentations et les pratiques plurielles de la ville et de ses quartiers. L'objectif est d'accéder à une géographie émotionnelle de Beyrouth afin de mieux comprendre le rapport à l'espace urbain de ces minorités, encore peu enquêtées, et d'envisager la ville selon leurs perceptions négatives et positives des lieux.
 
 - La seconde enquête a été réalisée dans le cadre de l'ANR-DFG Imageun (« *In the Mirror of the European Neighbourhood (Policy) : Mapping Macro-Regional Imaginations* ») et de la recherche doctorale de Camille @dabestani_refaire_2025 sur les représentations et les appropriations étudiantes des imaginaires macrorégionaux en contexte postcolonial, et plus spécifiquement en Martinique et en Guadeloupe. Cette enquête numérique a permis la collecte de plus de 2000 cartes mentales numériques sur des découpages du monde imaginés par des étudiants répartis dans 5 pays (Allemagne, France, Irlande, Tunisie et Turquie).
 
-Après avoir contextualisé et présenté les deux corpus de cartes ainsi que la méthode de représentation cartographique mobilisée, nous détaillons le processus de construction d'une carte de chaleur permettant de représenter de manière cumulée un ensemble de cartes mentales. La chaîne de traitement est décrite pas à pas, de l’agrégation des cartes sur une grille régulière à leur représentation cartographique lissée. Enfin, nous évoqueront d'autres formes d'utilisation de cette méthode pour appréhender des tracés (lignes) et pour comparer plusieurs corpus de cartes mentales.
-
+Après avoir contextualisé et présenté les deux corpus de cartes, ainsi que la méthode de représentation cartographique retenue, nous détaillons les différentes étapes de construction d'une carte de chaleur visant à restituer, de manière agrégée, un ensemble de cartes mentales. Nous décrivons ainsi la chaîne de traitement, depuis la superposition et l'agrégation des cartes sur une grille régulière jusqu'à la production d'une représentation cartographique lissée. Enfin, nous montrons comment cette méthode peut aussi être appliquée à des tracés linéaires, ou être utilisée pour comparer différents corpus de cartes mentales.
 
 # Packages, données & méthode
 
-## Packages nécessaires
+## Les packages
 
-Les packages mobilisés pour réaliser la chaîne de traitement présentée sont les suivants :
+Les packages nécessaires pour reproduire la méthode présentée sont : 
 
 -   `sf` pour la manipulation des données géographiques vectorielles [@sf]
--   `maptiles` pour récupérer et afficher des tuiles cartographiques[@maptiles]
--   `geodata` pour télécharger des données géographiques [@geodata2025]
--   `mapsf` pour la construction de cartes thématiques [@mapsf]
 -   `mapiso` pour la création d'isobandes [@mapiso]
-
+-   `mapsf` pour la construction de cartes thématiques [@mapsf]
+-   `maptiles` pour récupérer des tuiles cartographiques, fond de carte [@maptiles]
+-   `geodata` pour télécharger des données géographiques [@geodata2025]
 
 ```{r install}
-#| echo: false
-
-# Installation
-for (pack in c("sf", "maptiles", "geodata", "mapsf", "mapiso")) {
-  if (!requireNamespace(pack, quietly = TRUE)) install.packages(pack)
+# Installation des librairies
+for (package in c("sf", "mapiso", "mapsf", "maptiles", "geodata")) {
+  if (!requireNamespace(package, quietly = TRUE)) {install.packages(package)}
 }
 ```
 
-
-```{r load_library}
+```{r load}
 # Chargement des librairies
 library(sf)         # Manipulation de données géographiques
+library(mapiso)     # Création d'isobandes
+library(mapsf)      # Représentation cartographique
 library(maptiles)   # Téléchargement de tuiles (OpenStreetMap, ...)
 library(geodata)    # Téléchargement de couches géographiques vectorielles
-library(mapsf)      # Représentation cartographique
-library(mapiso)     # Création d'isobandes
-
 ```
 
-
-
-
-## Données mobilisées
+## Cartes mentales
 
 ```{r hidden_import}
 #| echo: false
@@ -85,10 +74,7 @@ osm_tiles <- terra::rast("data/OSM.tif")
 ```
 
 
-
-### Corpus de cartes mentales
-
-Les données nécessaires à la reproductibilité de la méthode présentée sont mises à disposition. Pour assurer leur partage et leur réutilisation, Les deux jeux de données ont été anonymisés. L'intégralité des données sont téléchargeables :
+Les cartes mentales mobilisées pour la démonstration sont issues de **deux corpus de cartes mentales** : un corpus des cartes sur les représentations des quartiers de Beyrouth (« Corpus A », voir [partie  1.2.1](#sec-corpus_A_intra_urbaine)), et un corpus sur les représentations des régions du monde (« Corpus B », voir [partie  1.2.2](#sec-corpus_B_regionales)). Ces deux corpus (anonymisés), ainsi que des données géographiques complémentaires utilisées pour la mise en page des cartes (voir [partie 1.2.3](#sec-fdc)) sont mises à disposition. 
 
 ::: {.content-visible when-format="html"}
 <center>
@@ -106,100 +92,63 @@ Les données nécessaires à la reproductibilité de la méthode présentée son
 :::
 \
 
-Dans cette partie, nous présentons ici brièvement les deux corpus de cartes mentales et les démarches d'enquête utilisées. Nous nommerons le corpus des cartes mentales sur les représentations des quartiers de Beyrouth « **Corpus A** », et le corpus sur les représentations des régions du monde « **Corpus B** ». 
+Bien qu'ils s’inscrivent tous les deux dans des dispositifs d’enquête pluri-méthodologiques visant à appréhender les pratiques et les représentations ascendantes de l’espace, ils se distinguent néanmoins sensiblement, tant par les supports mobilisés que par les modalités de collecte des cartes mentales :
 
-Si les deux enquêtes mobilisent toutes deux des cartes mentales au sein de dispositifs pluri-méthodologiques et pour appréhender des pratiques et des représentations de l'espace ascendantes, elles n'en restent pas moins très différentes autant dans les supports, que dans le processus de collecte :
+- Le « **Corpus A** » portant sur **Beyrouth** est composé de cartes mentales collectées lors d'entretiens individuels. Les personnes enquêtées ont été invitées à délimiter et à représenter les perceptions positives et négatives qu'elles ont des **différents quartiers de la ville**. En interaction avec l'enquêteur, les enquêté·es ont tracé des zones sur un fond de carte papier habillé des limites administratives des quartiers de la ville.
 
-- Le Corpus A portant sur Beyrouth est composé de cartes mentales collectées lors d'entretiens individuels. Les personnes enquêtées ont été invitées à délimiter et à représenter les perceptions positives et négatives qu'elles ont des différents quartiers de la ville. En interaction avec l'enquêteur, les enquêté·es ont tracé des zones sur un fond de carte papier habillé des limites administratives des quartiers de la ville.
-
-- Le Corpus B est lui constitué de cartes mentales numériques collectées dans le cadre d'un questionnaire en ligne (non supervisée) mis à disposition *via* l'application Maptionnaire [@kytta2023maptionnaire]. La saisie de cartes mentales, positionnée à mi-parcours du questionnaire, invitée aux étudiant·es enquêté·es de représenter les régions du monde dans lesquelles ils et elles résident sur un fond de carte interactif (*OpenStreetMap*), dans lequel ils et elles pouvaient naviguer. Dans le cadre de la thèse de Camille Dabestani (cas de la Guadeloupe et de la Martinique), un entretien certain·es répondant·es a lieu *a posteriori* de la saisie.
+- Le « **Corpus B** » est lui constitué de cartes mentales numériques collectées dans le cadre d'un questionnaire en ligne (non supervisé) mis à disposition *via* l'application Maptionnaire [@kytta2023maptionnaire]. La saisie de cartes mentales, positionnée à mi-parcours du questionnaire, invitée les étudiant·es enquêté·es de **représenter les régions du monde** dans lesquelles ils et elles résident sur un fond de carte interactif (*OpenStreetMap*), dans lequel ils et elles pouvaient naviguer. Dans le cadre de la thèse de Camille Dabestani (cas de la Guadeloupe et de la Martinique), un entretien avec certain·es répondant·es a lieu *a posteriori* de la saisie.
 
 
 |   | A. Cartes mentales « locales » | B. Cartes mentales « globales » |
 |:---------------:|:-------------------------------:|:----------------------------------:|
 | **Contexte de production** | Thèse [@makhlouta_repenser_2025] | Thèse [@dabestani_refaire_2025], ANR-DFG IMAGEUN |
-| **Type d'enquête** | **Entretien**, collecte **supervisée** | Enquête **non-supervisée** |
+| **Type d'enquête** | **Entretien**, collecte **supervisée** | Enquête **non supervisée** |
 | **Questionnement par carte mentale ?** | **Délimitations** et représentations positives et négatives de **quartiers** | Délimitation de sa **région** d'appartenance |
 | **Outil de collecte** | Saisie sur **papier** - Cartographie sur un fond de carte présentant les délimitations des quartiers | Saisie **numérique** - Cartographie sur fond de carte interactif (*OpenStreetMap*) |
-| **Echelle de saisie** | Intra-urbaine | Multiple (fonction de *zoom*) |
+| **Échelle de saisie** | Intra-urbaine | Multiple (fonction de *zoom*) |
 | **Nombre d'enquêtés** | 80 | 2030 |
 | **Nombre de zones tracées** | 402 | 2744 |
 
-: Des corpus de cartes issus de travaux de recherche qui ont mobilisés différentes méthodes de collecte {#tbl-donnees}
+: Des corpus de cartes et deux méthodes de collecte {#tbl-donnees}
 
 Ces deux processus de collecte, répondant à des objectifs distincts et s’inscrivant dans des contextes différenciés, ont permis de constituer deux corpus de données aux caractéristiques hétérogènes. Le Corpus B se distingue notamment par un volume important de cartes et une grande variété de représentations, directement liée au caractère auto-administré du questionnaire, diffusé dans cinq pays. En nous appuyant sur la complémentarité et la diversité des situations documentées par ces deux corpus de cartes mentales, nous entendons montrer que la méthode de cartographie en carte de chaleur peut être mobilisée dans des contextes variés et appliquée à des données présentant des caractéristiques diverses.
 
+Afin de faciliter la compréhension des traitements réalisés et des représentations cartographiques produites, nous présentons les modalités de collecte et les principales caractéristiques de ces deux corpus dans les parties suivantes.
+
+### Corpus A {#sec-corpus_A_intra_urbaine}
+
+#### Des cartes mentales pour appréhender les représentations intra-urbaines de Beyrouth
+
+Le premier corpus de cartes mentales mobilisé est issu d'une enquête menée à l'échelle de Beyrouth [@makhlouta_repenser_2025]. Il se compose de 84 cartes recueillies sur place entre 2022 et 2023. Celles-ci sont réalisées sur un fond de carte indiquant les noms des quartiers de Beyrouth retenus pour l'enquête ainsi que leurs limites administratives. Ce fond de carte inclut l'ensemble des quartiers de la municipalité de Beyrouth, autrement dit *intra-muros*, ainsi que des quartiers situés dans les banlieues est et sud de la ville.
+
+Les participant·es ont été invité·es à réaliser une carte mentale au début d'un entretien semi-directif qui constituait le socle de la recherche. L'entretien s'ouvre sur la consigne suivante : « Entourez les quartiers où l'expression de votre genre ou de votre sexualité est possible. Entourez, avec une autre couleur, ceux où c'est interdit ». Des crayons de couleur sont mis à disposition pour l'exercice et le choix des couleurs est entièrement laissé aux participant·es. Les tracés ainsi dessinés donnent à voir une délimitation de la ville fondée sur leurs ressentis et leurs expériences spatiales {@fig-maps-collected}.
+
+Voici quelques exemples de cartes mentales collectées qui ont été scannées :
 
 
-### Méthodes d'enquête et données collectées 
-
-Afin de faciliter la compréhension des traitements réalisés et des représentations cartographiques produites, nous présentons succinctement les modalités de collecte et les principales caractéristiques des cartes mentales mobilisées.
-
-#### Des cartes mentales pour appréhender les représentations intra-urbaines de Beyrouth (Corpus A) {#sec-corpus_A_intra_urbaine}
-
-Pour la première enquête menée à l'échelle de Beyrouth, le corpus de cartes mentales se compose de 84 cartes recueillies sur place entre 2022 et 2023. Celles-ci sont réalisées sur un fond de carte de Beyrouth indiquant les noms des quartiers retenus pour l'enquête ainsi que leurs limites administratives. Ce fond de carte inclut l'ensemble des quartiers de la municipalité de Beyrouth, autrement dit *intra-muros*, ainsi que des quartiers situés dans les banlieues est et sud de la ville.
-
-Les participant·es sont invité·es à réaliser une carte mentale au début d'un entretien semi-directif qui constituait le socle de la recherche. L'entretien s'ouvre sur la consigne suivante : « Entourez les quartiers où l'expression de votre genre ou de votre sexualité est possible. Entourez, avec une autre couleur, ceux où c'est interdit ». Des crayons de couleur sont mis à disposition pour l'exercice et le choix des couleurs est entièrement laissé aux participant·es. Les tracés ainsi dessinés donnent à voir une délimitation de la ville fondée sur leurs ressentis et leurs expériences spatiales.
-
-
-Voici quelques exemples de cartes mentales collectées scannées [@makhlouta_repenser_2025] :
-
-
-
-:::: {.content-visible when-format="html"}
-::: panel-tabset
-###### Carte n°1 {.unnumbered}
-![](figures/carte-01.jpg)
-
-*En rouge sont indiquées les zones où l'expression du genre ou de la sexualité de l'enqueté·e est possible.*
-
-###### Carte n°14 {.unnumbered}
-![](figures/carte-14.jpg)
-
-*En bleu sont indiquées les zones où l'expression du genre ou de la sexualité de l'enqueté·e est possible.*
-
-###### Carte n°24 {.unnumbered}
-![](figures/carte-24.jpg)
-
-*En vert sont indiquées les zones où l'expression du genre ou de la sexualité de l'enqueté·e est possible.*
-
-###### Carte n°34 {.unnumbered}
-![](figures/carte-34.jpg)
-
-*En vert sont indiquées les zones où l'expression du genre ou de la sexualité de l'enqueté·e est possible.*
-
-###### Carte n°56 {.unnumbered}
-![](figures/carte-56.jpg)
-
-*En rouge sont indiquées les zones où l'expression du genre ou de la sexualité de l'enqueté·e est possible.*
-
-:::
-::::
-
-
-:::: {.content-visible when-format="pdf"}
-::: {layout-ncol=2}
+::: {#fig-maps-collected layout-ncol=2}
 
 ![Carte n°1](figures/carte-01.jpg)
 
+
 ![Carte n°14](figures/carte-14.jpg)
+
 
 ![Carte n°24](figures/carte-24.jpg)
 
-![Carte n°34](figures/carte-34.jpg)
 
 ![Carte n°56](figures/carte-56.jpg)
 
-COMMENTAIRE GLOBAL ET SOURCE
+
+Les zones où l'expression du genre ou de la sexualité de l'enquêté·e est possible (ou non) sont indiquées par dessin sur un support papier, habillé d'un fond de carte des quartiers de Beyrouth. [@makhlouta_repenser_2025]
+
 
 :::
-::::
 
 
+#### Du dessin à l'information géographique
 
-##### Du dessin à l'information géographique
-
-Une fois colléctés, ces « dessins » ont été géoréférencés[^georef] et digitalisés. Cela revient à positionner correctement les cartes mentales dans l'espace en leur assignant des coordonnées géographiques précises, puis à les numériser pour les transformer en données géographiques vectorielles (lignes ou polygones), manipulables et exploitables.
+Une fois collectés, ces « dessins » ont été géoréférencés[^georef] et digitalisés. Cela revient à positionner correctement les cartes mentales dans l'espace en leur assignant des coordonnées géographiques précises, puis à les numériser pour les transformer en données géographiques vectorielles (lignes ou polygones), manipulables et exploitables.
 
 Ainsi, les cartes ont été scannées puis géoréférencées à l'aide du logiciel [QGIS](https://www.qgis.org/) (@fig-ex_digitalisation). Les tracés des participant·es ont ensuite été vectorisés sous forme de polygones. 
 
@@ -207,19 +156,22 @@ Ainsi, les cartes ont été scannées puis géoréférencées à l'aide du logic
 
 ![A MODIF ! Géoréférencement et digitalisation de cartes mentales collectées sur papier. Source : Makhlouta, 2025](figures/cover.jpg){#fig-ex_digitalisation width=80% fig-align='center'}
 
-Ainsi, les dessin sont converties en véritable information géographique, manipulable et cartographiable. La caractérisation des quartiers par la possible expression du genre ou de la sexualité à été saisie dans la variable  `Indicateur (ressenti)`, en trois modalités : `Positif` (possible) ; `Négatif` ; `Ambivalent`.
+La caractérisation des quartiers tracés (devenus polygones) par la possible expression du genre ou de la sexualité a été saisie dans la variable  `Indicateur (ressenti)`, en trois modalités : 
+- `Positif` (possible); 
+- `Négatif` (impossible); 
+- `Ambivalent`.
 
 
-##### Les données collectées
+#### Données mobilisées
 
-Plusieurs variables de cadrage ou descriptives ont également été saisies : 
+Plusieurs variables de cadrage ou descriptives associées aux cartes mentales ont pu être colléctées durant les entretiens : 
 
 | Variables | Valeurs ou modalités |
 |:-------------|:---------------------|
 | `Numéro carte mentale` | *Identifiant* |
 | `Numéro entretien` | *Identifiant* |
-| `Pseudonyme` | *Chaîne de caractère* |
-| `Genre/sexualité minoritaire` | *Chaîne de caractère* |
+| `Pseudonyme` | *Chaîne de caractères* |
+| `Genre/sexualité minoritaire` | *Chaîne de caractères* |
 | `Perception du genre` | `Homme` ; `Femme`; `Non-binaire` |
 | `Âge` | *Numérique* |
 | `Nationalité` | `Libanaise` ; `Syrienne` ; `Apatride` |
@@ -233,12 +185,14 @@ Plusieurs variables de cadrage ou descriptives ont également été saisies :
 : Variables de cadrage collectées avec les cartes mentales. (Makhlouta, 2025) {#tbl-variable}
 
 :::{.callout-warning}
-## Variables mise à disposition
-Pour cet article, nous n'utilisons que les zones déssinées percues « positivement » par les enquêté·es. Ainsi, **seule trois variables sont fournies : l'identifiant unique des zones déssinées et celui des répondant.es, et le ressentie associé à la zone délimitée**.
+## Variables mises à disposition
+Pour cet article, nous n'utilisons qu'une partie du corpus : les zones dessinées perçues « positivement » par les enquêté·es. 
+
+Ainsi, **seuls les polygones indiqués avec un ressenti `Positif` (201) sont mis à disposition**. De plus, **seules trois variables sont fournies** : l'identifiant unique des zones dessinées et celui des répondant.es, et le ressenti associé à la zone délimitée.
 
 :::
 
-Les données sont dans la couche géographique nommée *Makhlouta_survey*, stockée dans le fichier *geopackage* `mind_maps.gpkg`. Il peut être importé dans R avec la fonction `st_read()` du package `sf`.
+Les données sont mises à disposition dans la couche géographique nommée `Makhlouta_survey`, stockée dans le fichier *geopackage* `mind_maps.gpkg`. elle peut être importée dans R avec la fonction `st_read()` du package `sf`.
 
 ```{r data_Makhlouta}
 #| echo: true
@@ -252,48 +206,39 @@ maps_beirut <- st_read(dsn ="data/mind_maps.gpkg",
 ```
 \
 
-201 zones (surface ou polygones) percues « positivement » par les enquêté·es ont été collectées.
 
+Affichage des premières lignes de `maps_beirut` :
+
+```{r data_Makhlouta_table}
+#| echo: false
+#| warning: false
+#| eval: !expr knitr::is_html_output()
+
+knitr::kable(head(maps_beirut, 6))
+```
+
+::: {.content-visible when-format="pdf"}
+
+| Numéro.carte.mentale  | Numéro.entretien  | Indicateur  | geom                         |
+|-----------------------|-------------------|-------------|------------------------------|
+| 1                     | 9                 | Positif     | POLYGON ((3948543 4015360, … |
+| 1                     | 9                 | Positif     | POLYGON ((3953634 4010138, … |
+| 2                     | 10                | Positif     | POLYGON ((3954195 4011982, … |
+| 2                     | 10                | Positif     | POLYGON ((3955575 4014487, … |
+| 2                     | 10                | Positif     | POLYGON ((3950370 4014870, … |
+| 3                     | 11                | Positif     | POLYGON ((3950704 4015374, … | 
+: Extrait de la table attributaire de `maps_beirut`
+
+:::
+
+\
+
+Affichage des polygones (geométries) de `maps_beirut` :
 
 :::: {.content-visible when-format="html"}
 ::: {.panel-tabset}
 
-##### Exemple de zone percue « positivement »
-
-```{r data_Makhlouta_ex}
-#| echo: false
-#| fig-align: center
-
-maps_beirut <- st_read(dsn ="data/mind_maps.gpkg", 
-                       layer="Makhlouta_survey", 
-                       quiet = TRUE)
-
-map_mental_brth_1 <- function(){
-    mf_map(x = maps_beirut[1,],     
-           col = NA,
-           border = NA)
-  
-  mf_map(x = beirut,
-     col = "#cccccc",
-     border = "white", add = TRUE )
-
-  mf_map(x = maps_beirut[1,],
-       col = "#85c1d350",
-       border = "#85c1d3",
-       lwd = 2,
-       add = TRUE)
-
-# Titre avec l'id du répondant et l'id de la géométrie
-title(paste0(
-  "Enquété n°",maps_beirut[1,]$Numéro.entretien,  " - Zone déssinée n°", 
-  maps_beirut[1,]$Numéro.carte.mentale, " - Ressenti positif"), 
-  adj = 0, cex.main = .9)
-}
-
-map_mental_brth_1()
-```
-
-##### Superposition de tous les tracés
+##### Tous les tracés
 
 ```{r data_Makhlouta_corpus}
 #| echo: false
@@ -302,27 +247,85 @@ map_mental_brth_1()
 
 
 map_mental_brth_all <- function(){
-  mf_map(maps_beirut,     
-           col = NA,
-           border = NA)
-mf_map(x = beirut,
-     col = "#cccccc",
-     border = "white",
-       add = TRUE)
+  
+mf_raster(osm_tiles, alpha = 0.6)                    # Affichage du fond OSM
+mf_map(beirut,                                       # Affichage des quartiers
+       col = "white",                                # Couleur de fond 
+       alpha = 0.1,                                  # Opacité de la couche
+       border = "black",                             # Couleur de bordure
+       lwd = 0.3,                                      # Largeur de bordure 
+       add = TRUE)     
 
 mf_map(x = maps_beirut,
        col = NA,
-       border = "#85c1d3",
-       lwd = 1,
+       border = "red4",
+       lwd = 0.8,
        add = TRUE)
 
+mf_legend(
+  type = "symb",
+  pos = c(3948187,4017550),
+  val = "Tracés des zones dessinées",
+  pal = NA,
+  pch = 22,
+  border = "red4",
+   lwd = 0.8,
+  size = 1,
+  cex = 2,
+  title = NA
+)
 
 # Titre avec l'id du répondant et l'id de la géométrie
-title('Tracés des zones percues « positivement »',  adj = 0, cex.main = .9)
-}
+mf_title("Zones où l'expression du genre / sexualité est possible",  
+      cex = .9, 
+      pos = "center")}
 
 map_mental_brth_all()
+
 ```
+
+**`r nrow( maps_beirut)` cartes mentales** (tracés, surfaces ou polygones) sont superposées.
+
+##### Exemple d'une zone tracée
+
+```{r data_Makhlouta_ex}
+#| echo: false
+#| fig-align: center
+
+map_mental_brth_2 <- function(){
+mf_map(x = maps_beirut[1,],     
+      col = NA,
+      border = NA)
+
+mf_raster(osm_tiles, 
+          alpha = 0.7, 
+          add = TRUE)                    # Affichage du fond OSM
+mf_map(beirut,                                       # Affichage des quartiers
+       col = "white",                                # Couleur de fond 
+       alpha = 0.4,                                  # Opacité de la couche
+       border = "black",                             # Couleur de bordure
+       lwd = 0.7,                                      # Largeur de bordure 
+       add = TRUE)    
+
+
+  mf_map(x = maps_beirut[1,],
+       col = "#C57F7F50",
+       border = "red4",
+       alpha = 0.5,
+       lwd = 2,
+       add = TRUE)
+  
+
+# Titre avec l'id du répondant et l'id de la géométrie
+title(paste0(
+  "Enquêté n°",maps_beirut[1,]$Numéro.entretien,  " - Zone dessinée n°", 
+  maps_beirut[1,]$Numéro.carte.mentale, " - Ressenti positif"), 
+  adj = 0, cex.main = .9,)
+}
+
+map_mental_brth_2()
+```
+
 
 :::
 ::::
@@ -332,83 +335,50 @@ map_mental_brth_all()
 
 ```{r}
 #| echo: false
-map_mental_brth_1()
+map_mental_brth_all()
 ```
 
 ```{r}
 #| echo: false
-map_mental_brth_all()
+map_mental_brth_2()
 ```
 
 :::
 ::::
 
+### Corpus B {#sec-corpus_B_regionales}
 
-Affichage de la table attributaire (variables) associée aux zones dessinées :
+#### Des cartes mentales pour appréhender les imaginaires portés sur les régions du monde
 
-```{r data_Makhlouta_table}
-#| echo: false
-#| warning: false
-#| eval: !expr knitr::is_html_output()
-
-# POUR SORTIE HTML
-library(DT)
-datatable(
-    maps_beirut,
-    rownames = FALSE,
-    extensions = 'Buttons', options = list(
-    dom = 'Bfrtip', pageLength = 5))
-```
-
-::: {.content-visible when-format="pdf"}
-
-
-| Numéro.carte.mentale | Numéro.entretien | Pseudonyme | Genre...sexualité.minoritaire       | Perception.du.genre.dans.l.espace.public | Âge | Nationalité | Classe.sociale | Confession       | Quartier.de.résidence | Situation.au.domicile | Date.de.réalisation | Indicateur | geometry        |
-|---------------------:|-----------------:|------------|-------------------------------------|------------------------------------------|----:|-------------|----------------|------------------|-----------------------|-----------------------|---------------------|------------|-----------------|
-|                    1 |                9 | Bilal      | Gay                                 | Homme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Furn el Chebbak       | Colocation            | 2022-03-30          | Positif    | [object Object] |
-|                    1 |                9 | Bilal      | Gay                                 | Homme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Furn el Chebbak       | Colocation            | 2022-03-30          | Positif    | [object Object] |
-|                    2 |               10 | Amar       | Non-cisgenre et non hérérosexuel-le | Femme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Mazraa                | Avec partenaire       | 2022-03-31          | Négatif    | [object Object] |
-|                    2 |               10 | Amar       | Non-cisgenre et non hérérosexuel-le | Femme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Mazraa                | Avec partenaire       | 2022-03-31          | Négatif    | [object Object] |
-|                    2 |               10 | Amar       | Non-cisgenre et non hérérosexuel-le | Femme                                    |  28 | Libanaise   | Classe moyenne | Musulmane chiite | Mazraa                | Avec partenaire       | 2022-03-31          | Positif    | [object Object] |
-:Extrait de la table attributaire corpus Beyrouth
-
-:::
-
-#### Des cartes mentales pour appréhender les imaginaires portés sur les régions du monde (Corpus B){#sec-corpus_B_regionales}
-
-La seconde enquête par carte mentale que nous mobilisons dans cet article est celle créée dans le cadre du volet « *Student Survey* » de l'ANR-DFG Imageun [@IMAGEUN_DEMC2025]. En prenant appui sur de précédentes recherches comme le projet EuroBroadMap [@beauguitte_projet_2012], Espon [@didelon_vision_2010] ou encore la thèse de doctorat d'Etienne Toureille [-@toureille_turquie_2017], l'objectif de ce projet est d'analyser ce qu'on appelle les imaginaires macrorégionaux des étudiant·es, soit les pratiques, les représentations et les discours portés sur des ensembles géographiques entre l'échelle de l'État et l'échelle mondiale. Ces imaginaires sont appréhendés comme des objets construits de manière descendante par les institutions, les décideurs politiques ou encore par les médias, mais aussi vécus, questionnés et réappropriés de manière ascendante par les individus et les collectifs, ici les étudiant·es.
+La seconde enquête par carte mentale que nous mobilisons dans cet article est celle créée dans le cadre du volet « *Student Survey* » de l'ANR-DFG Imageun [@IMAGEUN_DEMC2025]. En prenant appui sur de précédentes recherches comme le projet EuroBroadMap [@beauguitte_projet_2012], Espon [@didelon_vision_2010] ou encore la thèse de doctorat d'Étienne Toureille [-@toureille_turquie_2017], l'objectif de ce projet est d'analyser ce qu'on appelle les imaginaires macrorégionaux des étudiant·es, soit les pratiques, les représentations et les discours portés sur des ensembles géographiques entre l'échelle de l'État et l'échelle mondiale. Ces imaginaires sont appréhendés comme des objets construits de manière descendante par les institutions, les décideurs politiques ou encore par les médias, mais aussi vécus, questionnés et réappropriés de manière ascendante par les individus et les collectifs, ici les étudiant·es.
 
 Le volet « *Student Survey* » du projet a deux objectifs. Le premier est d'analyser les manières dont les étudiant·es pratiquent et représentent les macrorégions qui leur sont associées ou qu'ils et elles revendiquent : comment les étudiant·es mobilisent-ils, refusent-ils ou repensent-ils les imaginaires géographiques qu'on leur associe ?
 
-Dans la mesure où l'enquête devait être réalisée dans le contexte pandémique du Covid-19, le cahier des charges a nécessité des ajustements quant à la mise en place du dispositif d'enquête. Ainsi, cette enquête avait aussi pour but d'interroger les manières d'appréhender et d'objectiver des objets géographiques flous et subjectifs à l'aide d'un questionnaire portant un exercice de carte mentale numérique.
+Dans la mesure où l'enquête devait être réalisée dans le contexte pandémique du Covid-19, le cahier des charges a nécessité des ajustements quant à la mise en place du dispositif d'enquête. Ainsi, cette enquête avait aussi pour but d'interroger les manières d'appréhender et d'objectiver des objets géographiques flous et subjectifs à l'aide d'un questionnaire comportant un exercice de carte mentale numérique.
 
 L'enquête prend donc la forme d'un questionnaire cartographique en ligne. Il se divise en sept parties visant à appréhender les imaginaires macrorégionaux dans une approche socio-constructiviste : des questions de cadrage socio-démographique sur l'étudiant·e, les pratiques linguistiques, les mobilités réalisées et souhaitées, la représentation cartographique de leurs macrorégions (carte mentale), les pratiques médiatiques, les pratiques culturelles, les représentations de l'Europe et de l'UE et les questions de cadrage socio-démographique sur les parents et tuteurs des étudiant·es[^demc].
 
 [^demc]: Pour la présentation détaillée de l'enquête, voir l'article publié dans la revue DEMC : [https://demc-journal.org/articles/revue-3/4077-studying-geographical-imaginaries-with-numeric-mental-maps](https://demc-journal.org/articles/revue-3/4077-studying-geographical-imaginaries-with-numeric-mental-maps){target="_blank"}.
 
-La diffusion du questionnaire, non supervisée, a eu lieu entre novembre 2021 et juin 2022. Les étudiant·es peuvent répondre sur PC, tablette ou sur smartphone et sélectionner au départ la langue de visualisation et de réponse parmi les cinq langues de traduction du questionnaire : allemand, anglais, darija[^darija], français, turc. Le questionnaire est auto-administré et dure entre 10 à 25 minutes dans le cas où l'enquêté·e répond à toutes les questions, malgré les questions de tri visant à réduire la durée du questionnaire[^questImageun]  en fonction des informations renseignées au fil de la participation.
+La diffusion du questionnaire, non supervisée, a eu lieu entre novembre 2021 et juin 2022. Les étudiant·es peuvent répondre sur PC, tablette ou sur smartphone et sélectionner au départ la langue de visualisation et de réponse parmi les cinq langues de traduction du questionnaire : allemand, anglais, darija[^darija], français, turc. Le questionnaire est auto-administré et dure entre 10 et 25 minutes dans le cas où l'enquêté·e répond à toutes les questions, malgré les questions de tri visant à réduire la durée du questionnaire[^questImageun]  en fonction des informations renseignées au fil de la participation.
 
 [^darija]: Langues vernaculaires dérivées de l'arabe, parlées en Tunisie, au Maroc et en Algérie.
 
-[^questImageun]: Plus de précisions sur le mode de collecte, les établissements enquêtés, la composition des sous-groupes et les enjeux et limites qu'elle pose, sont apportées par le datapaper publié dans la revue DEMC.
-
-La collecte a été effectuée avec l'outil d'enquête Maptionnaire. Cette application de SIG participatif a été créée par une équipe de chercheuses et de professionnelles de l'aménagement pour répondre à des besoins de cartographie collaborative, avec le soutien de l'institut de recherche Nordregio[^nordregio] [@geertman_softgis_2009]. Elle permet ainsi de présenter des questions standards du format de questionnaire (choix uniques, choix multiples, ouverts, etc.) et des questions cartographiques (@fig-maptionnaire), permettant de placer des points, de tracer des lignes ou de polygones « comme avec un crayon » sur un fond de carte adaptatif OpenStreetMap dans lequel les étudiant·es peuvent circuler comme sur une interface de navigation GPS quotidienne. L'avantage de cette interface adaptative – où les frontières, les limites administratives et les toponymes s'affichent – était de fournir un fond de carte ne mettant pas les étudiant·es dans la posture de réponse à un test de connaissances.
-
-[^nordregio]: *Nordic research institute for regional development and planning*
-
+[^questImageun]: Plus de précisions sur le mode de collecte, les établissements enquêtés, la composition des sous-groupes et les enjeux et limites qu'il pose, sont apportées par le datapaper publié dans la revue DEMC.
 
 ![Collecte de cartes mentales dans le cadre d'un questionnaire en ligne construit avec l'outil Maptionnaire. IMAGEUN (ANR-19-FRAL-011)](figures/maptionnaire.png){#fig-maptionnaire width=100% fig-align='center'}
 
+La collecte a été effectuée avec l'outil d'enquête Maptionnaire. Cette application de SIG participatif a été créée par une équipe de chercheuses et de professionnelles de l'aménagement pour répondre à des besoins de cartographie collaborative, avec le soutien de l'institut de recherche Nordregio[^nordregio] [@geertman_softgis_2009]. Elle permet ainsi de présenter des questions standards du format de questionnaire (choix uniques, choix multiples, ouverts, etc.) et des questions cartographiques (@fig-maptionnaire), permettant de placer des points, de tracer des lignes ou des polygones « comme avec un crayon » sur un fond de carte adaptatif OpenStreetMap dans lequel les étudiant·es peuvent circuler comme sur une interface de navigation GPS quotidienne. L'avantage de cette interface adaptative – où les frontières, les limites administratives et les toponymes s'affichent – était de fournir un fond de carte ne mettant pas les étudiant·es dans la posture de réponse à un test de connaissances.
+
+[^nordregio]: *Nordic research institute for regional development and planning*
 
 La question de carte mentale a un statut central dans cette enquête. Elle permet d'inviter les étudiant·es à tracer les régions du monde dans lesquelles ils et elles se trouvent au moment de l'enquête (un à cinq espaces). Après chaque tracé, une fenêtre pop-up permet de nommer l'espace représenté.
 
-##### Les données collectées
+#### Données mobilisées
 
-Les données sont collectées sous la forme de deux fichiers : le premier (*survey.csv*) contient les réponses aux questions dites « standards » codées de différentes manières (brut, booléens, etc.), et le second, au format *geopackage*, intègre les géométries des cartes mentales tracés (*geometries.gpkg*).
+Les données collectées dans le cadre de cette enquête ont fait l’objet de plusieurs étapes de traitement : nettoyage, réparation des géométries, pseudonymisation, etc. L’intégralité de la base de données finale est mise à disposition sous licence ODbL sur l’[entrepôt Nakala](https://nakala.fr/10.34847/nkl.1da840s6) [@marveaux_imageun_2024]. Elle est accompagnée d’un [site web](https://imageun.gitpages.huma-num.fr/datapaper) de présentation et de prise en main « pas à pas » de la base [@marveaux_etudier_2024] et d’un datapaper [@IMAGEUN_DEMC2025].
 
-Ces géométries ont fait l’objet de plusieurs étapes de traitement : nettoyage, construction et réparation. Ces opérations, ainsi que les procédures de pseudonymisation, sont décrites en détail dans un article [@IMAGEUN_DEMC2025] accompagné d’un site de présentation et de prise en main [@marveaux_etudier_2024] de la base de données mise à disposition [@marveaux_imageun_2024]. L’ensemble de ces traitements a permis d’obtenir 2 744 géométries, produites par 2 030 répondant·es, couvrant l’ensemble des pays de l’enquête.
-
-Pour importer la couche géographique contenant les cartes mentales, nous utilisons le package `sf` et sa fonction `st_read()`.
+La base de données contient 2 744 polygones (cartes mentales), produites par 2 030 répondant·es, et couvrant l’ensemble des pays de l’enquête. Si l'intégralité des cartes mentales fournie pour cet article, seules 5 variables les caractérisant sont mise à disposition. Pour importer les données, nous utilisons le package `sf` et sa fonction `st_read()`.
 
 ```{r data_imageun_1}
 #| echo: true
@@ -417,137 +387,143 @@ Pour importer la couche géographique contenant les cartes mentales, nous utilis
 mentals_maps_macro_reg <- st_read(dsn = "data/mind_maps.gpkg",
                                   layer = "IMAGEUN_survey", quiet = TRUE)
 
+mentals_maps_macro_reg2 <- mentals_maps_macro_reg[, c(1,2,12,34,31)]
+mentals_maps_macro_reg2$weight_scale <- round(mentals_maps_macro_reg2$weight_scale, 2)
+
+mentals_maps_macro_reg <- mentals_maps_macro_reg2
 ```
 
-La table attributaire des délimitations dessinées comporte plusieurs variables associées aux tracés (nom associé par l'étudiant.e à l'espace représenté, identifiants, recodages et traductions). Les données socio-démographiques et le reste des réponses du questionnaires sont disponibles dans une seconde base de données, qui peut être jointe aux tracés :
+Affichage des premières lignes de `mentals_maps_macro_reg` :
 
-```{r data_imageun_2}
+```{r data_Dabestani_table}
 #| echo: false
 #| warning: false
 #| eval: !expr knitr::is_html_output()
-#| cache: false
 
-# POUR SORTIE HTML
-library(DT)
-datatable(
-    mentals_maps_macro_reg[, c(2,3,8,12)],
-    rownames = FALSE,
-    extensions = 'Buttons', options = list(
-    dom = 'Bfrtip', pageLength = 5))
+knitr::kable(head(mentals_maps_macro_reg, 6))
 ```
 
 ::: {.content-visible when-format="pdf"}
 
-
-| X0001_met_respID_aut | Index | E1903_map_rgname | E1903_map_rgname_concept_fr | geom            |
-|----------------------|------:|------------------|-----------------------------|-----------------|
-| 22ar4abw96i7         |     1 |                  |                             | [object Object] |
-| 22fom832dsi6         |     1 | Europe           | Europe                      | [object Object] |
-| 22ir9ngt4ft3         |     1 | Europe           | Europe                      | [object Object] |
-| 22ix4ge73ema         |     1 | Antilles         | Antilles                    | [object Object] |
-| 22nri3iyx7w4         |     1 | Franken          | Franconie                   | [object Object] |
-:Extrait de la table attributaire corpus IMAGEUN
+|X0001_met_respID_aut |ID_geom  |E1903_map_rgname_concept_fr |A0405_cad_univer_lab_country | weight_scale|geom                           |
+|:--------------------|:--------|:---------------------------|:----------------------------|------------:|:------------------------------|
+|22ar4abw96i7         |GEOM1189 |NA                          |Ireland                      |            1|MULTIPOLYGON (((-1429351 69... |
+|22fom832dsi6         |GEOM1396 |Europe                      |Ireland                      |            1|MULTIPOLYGON (((-1632742 80... |
+|22ir9ngt4ft3         |GEOM22   |Europe                      |France Metropolitan          |            1|MULTIPOLYGON (((-169653.7 8... |
+|22ix4ge73ema         |GEOM350  |Antilles                    |France Antilles              |            1|MULTIPOLYGON (((-8098902 29... |
+|22nri3iyx7w4         |GEOM2647 |Franconie                   |Germany                      |            1|MULTIPOLYGON (((1247683 647... |
+|22pu2bnj9uwa         |GEOM209  |France                      |France Metropolitan          |            1|MULTIPOLYGON (((420572.9 66... |
+: Extrait de la table attributaire de `mentals_maps_macro_reg`
 
 :::
 
-\
 
 :::{.callout-warning}
-## Les échantillons de données utilisés
+## Seulement deux sous-corpus exploités
 
-Pour cet article, nous ne mobilisons qu'une partie des cartes mentales de la base de données IMAGEUN. Ainsi, trois sous corpus de cartes mentales sont exploités :
+Pour cet article, nous ne mobilisons qu'une partie des cartes mentales de la base de données IMAGEUN. Ainsi, **deux sous-corpus de cartes mentales sont exploités** :
 
-- Pour la chaine de traitement principale ([cf. partie 2](#cumul-des-surfaces-tracées)), nous utilisons uniquement les macro-régions dessinées nommées 'Caraïbes' par les étudiant·es. 
+- Pour la chaîne de traitement principale ([partie 2](#sec-cumul)), nous utilisons uniquement les zones dessinées nommées « Caraïbes » par les étudiant·es. 
 
-- Pour la cartographie des limites ([cf. partie 4.1](#heatmap-des-limites)), nous utilisons les macro-régions dessinées nommées 'Union européenne' par les étudiant·es.
+- Pour les traitements secondaires ([partie 4](#sec-aller-plus-loin)), nous utilisons les zones dessinées nommées « Union européenne » par les étudiant·es.
 
-- Enfin, pour la comparaison de cartes de chaleur ([cf. partie 4.2](#heatmap-vs-heatmap)), nous utilisons les macro-régions dessinées nommées 'Union européenne' par les étudiant·es de France, en comparaison avec les macro-régions dessinées et nommées 'Union européenne' par les étudiant·es d'Allemagne.
 
 :::
 
-\
+Séléction et affichage des deux sous-corpus : 
 
-Séléction du sous corpus de macro-régions dessinées et nommées 'Caraïbes' par les étudiant·es :
+:::: {.content-visible when-format="html"}
+::: panel-tabset
 
 
-```{r data_imageun_3}
+##### Tracés des régions nommées « Caraïbes »
+
+Sélection du sous-corpus « Caraïbes ».
+
+```{r data_imageun_subset1}
 #| echo: true
 #| warning: false
 #| cache: false
 
-mentals_maps_macro <- subset(mentals_maps_macro_reg,
+mentals_maps_caraibes <- subset(mentals_maps_macro_reg,
                              E1903_map_rgname_concept_fr %in% c("Caraïbes"))
 
-
 ```
 
-Affichage des cartes mentales séléctionnées : 
+Affichage des tracés contenus dans `mentals_maps_caraibes` :
 
-:::: {.content-visible when-format="html"}
-::: panel-tabset
-##### Exemple de région délimitée
-
-
-
-```{r data_imageun_4}
-#| eval: true
+```{r data_imageun_caraibes}
 #| echo: false
 #| cache: true
 #| fig-align: center
 
-map_data_imageun_4 <- function(){
-mf_init(mentals_maps_macro [9,])
-
+map_data_imageun_caraibes <- function(){
+  mf_map(mentals_maps_caraibes, col = NA, border = NA)
 mf_map(world,
      col = "#cccccc",
      border = "white",
        add = TRUE)
 
-mf_map(mentals_maps_macro [9,],
-     col = "#85c1d350",
-     border = "#85c1d3",
-     lwd = 2,
-     add = TRUE)
-
-# Titre avec l'id du répondant et l'id de la géométrie
-title(paste0(
-      "Répondant N° ",mentals_maps_macro [9,]$X0001_met_respID_aut, 
-      " - Carte N° ", mentals_maps_macro [9,]$ID_geom, " - Mot associé : '",
-      mentals_maps_macro[9,]$E1903_map_rgname,"'"),
-   adj = 0, cex.main=.9)
-}
-
-map_data_imageun_4()
-```
-
-##### Ensemble des régions nommées 'Caraïbes'
-
-```{r data_imageun_5}
-#| echo: false
-#| cache: true
-#| fig-align: center
-
-map_data_imageun_5 <- function(){
-  mf_map(mentals_maps_macro, col = NA, border = NA)
-mf_map(world,
-     col = "#cccccc",
-     border = "white",
-       add = TRUE)
-
-mf_map(mentals_maps_macro,
+mf_map(mentals_maps_caraibes,
      col = NA,
-     border = "#85c1d3",
-     lwd = 1,
+     border = "red4",
+     lwd = 0.8,
      add = TRUE)
 
+mf_title("Régions dessinées et nommées « Caraïbes  »",  
+      cex = .9, 
+      pos = "center")
+}
 
-title("Tous les tracés des régions nommées 'Caraïbes'",  adj = 0, cex.main = .9)
+map_data_imageun_caraibes()
+```
+
+Cela représente **`r nrow(mentals_maps_caraibes)` cartes mentales** (tracés, surfaces ou polygones).
+
+##### Tracés des régions nommées « UE »
+
+Sélection du sous-corpus « UE ».
+
+```{r data_imageun_subset2}
+#| echo: true
+#| warning: false
+#| cache: false
+
+mentals_maps_UE <- subset(mentals_maps_macro_reg,
+                          E1903_map_rgname_concept_fr %in% c("UE"))
+
+```
+
+Affichage des tracés contenus dans `mentals_maps_UE` :
+
+```{r data_imageun_UE}
+#| echo: false
+#| cache: true
+#| fig-align: center
+
+map_data_imageun_UE <- function(){
+  mf_map(mentals_maps_UE, col = NA, border = NA)
+mf_map(world,
+     col = "#cccccc",
+     border = "white",
+       add = TRUE)
+
+mf_map(mentals_maps_UE,
+     col = NA,
+     border = "red4",
+     lwd = 0.8,
+     add = TRUE)
+
+mf_title("Régions dessinées et nommées « Union européenne »",  
+      cex = .9, 
+      pos = "center")
 
 }
 
-map_data_imageun_5()
+map_data_imageun_UE()
 ```
 
+Cela représente **`r nrow(mentals_maps_UE)` cartes mentales** (tracés, surfaces ou polygones).
 :::
 ::::
 
@@ -557,35 +533,34 @@ map_data_imageun_5()
 ```{r}
 #| eval: false
 #| echo: false
-map_data_imageun_4()
+map_data_imageun_caraibes()
 
 ```
 
 ```{r}
 #| eval: false
 #| echo: false
-map_data_imageun_5()
+map_data_imageun_UE()
 ```
 :::
 ::::
 
-Cela représente `r nrow(mentals_maps_macro)` cartes mentales (surface ou polygones) collectée que l'on peut représenter individuellement (*Exemple de région délimitée*) ou par superposition des tracés (*Ensemble des régions nommées ‘Caraïbes'*)
+### Fonds de cartes {#sec-fdc}
 
+Trois couches géographiques sont utilisées pour la mise en page des cartes de chaleur :
 
-L'intégralité de la base de données finale, après traitement sur les géométries et pseudonymisation, est mise à disposition sous licence OdbL sur l'entrepôt Nakala : [https://nakala.fr/10.34847/nkl.1da840s6](https://nakala.fr/10.34847/nkl.1da840s6){target="_blank"} [@marveaux_imageun_2024]. Elle est accompagnée d'un site ([https://imageun.gitpages.huma-num.fr/datapaper](https://imageun.gitpages.huma-num.fr/datapaper)) de présentation et de prise en main « pas à pas » de la base [@marveaux_etudier_2024] et d'un datapaper [@IMAGEUN_DEMC2025].
-
-
-### Fonds de carte
-
-Pour la mise en page des cartes de chaleur, nous utiliserons deux fonds de carte différents : le premier représentant les quartiers de Beyrouth (A), le second les pays du monde (B).
+- Corpus A. Limite des quartiers de Beyrouth (`mind_maps.gpkg`)
+- Corpus A. Tuile OpenTopoMap, récupérée *via* le package `maptiles` (`OSM.tif`)
+- Corpus B. Limite des pays, récupérée *via* le package `geodata`(`mind_maps.gpkg`)
 
 ::: panel-tabset
-##### A. Quartiers de Beyrouth
+##### Corpus A. Quartiers de Beyrouth et tuile OSM
 
 ```{r basemap_1}
 #| echo: true
 #| eval: false
 #| fig-align: center
+#| code-fold: true
 
 # Import couche géographique des quartiers de Beyrouth
 beirut <- st_read(dsn ="data/mind_maps.gpkg",        # Nom du fichier e
@@ -606,12 +581,15 @@ mf_map(beirut,                                       # Affichage des quartiers
        alpha = 0.4,                                  # Opacité de la couche
        border = "black",                             # Couleur de bordure
        lwd = 1,                                      # Largeur de bordure 
-       add = TRUE)                                   # Ajout à la carte 
+       add = TRUE)    
+
+mf_title("Fonds de carte pour les cartes mentales sur Beyrouth", 
+         cex = 0.9)
 ```
 
 ```{r import_hiden}
 #| echo: false
-#| out-width: 100%
+
 
 
 # Affichage
@@ -636,19 +614,22 @@ mf_legend(
   title = NA
 )
 
+mf_title("Fonds de carte pour les cartes mentales sur Beyrouth", 
+         cex = 0.9)
 ```
-
 
 Source : Farah, 2011 ; Beirut Urban Lab, 2021 ; Makhlouta, 2025 et Marveaux, 2026 - OpenTopoMap, OpenStreetMap 2026 
 
+:::{.callout-note}
+AJOUTER COMMENTAIRE SUR LA CONSTRUCTION DES QUARTIERS ? qui quoi comment ? 
+:::
 
-**INCLURE COMMENTAIRE SUR LA CONSTRUCTION DES QUARTIERS - DU FOND DE CARTE**
-
-##### B. Pays du Monde
+##### Corpus B. Pays du Monde
 
 ```{r basemap_wolrd_hidden}
 #| echo: true
 #| eval: false
+#| code-fold: true
 
 # Téléchargement couche géographique pays du monde
 world <- st_as_sf(
@@ -663,6 +644,9 @@ mf_map(world,
        lwd =0.3,             # Largeur de bordure 
        border = "grey85")    # Couleur de bordure
 
+
+mf_title("Fonds de carte pour les cartes mentales sur les macro-régions", 
+         cex = 0.9)
 ```
 
 ```{r basemap_world}
@@ -674,24 +658,21 @@ mf_map(world,
 world2 <- st_transform(world, crs = 4326)
 
 mf_map(world2,
-       col = "grey50",
+       col = "grey70",
        lwd =0.3,
-       border = "grey85")
+       border = "grey95")
 
-
-
+mf_title("Fonds de carte pour les cartes mentales sur les macro-régions",
+         cex = 0.9)
 ```
 
-Source : [https://gadm.org](https://gadm.org){target="_blank"}, via le package `geodata` (@geodata2025)
+Source : [https://gadm.org](https://gadm.org){target="_blank"}, package `geodata`.
 
 :::
 
+## Carte de chaleur
 
-
-
-## La carte de chaleur
-
-Dans le cadre des deux recherches mobilisées ici, nous avons choisi une cartographie synthétique à partir d'un modèle connu sous le nom de « cartes de chaleur » (carte thermique, carte de fréquentation, ou *heatmap*). Il s'agit d'une représentation graphique de données statistiques qui permet de décrire l'intensité d'une variable par un dégradé de couleur, dans un espace à deux dimensions (matrice).
+Dans le cadre des deux recherches mobilisées ici, nous avons fait le choix de recourir à une forme de représentation cartographique inspirée d'un modèle connu sous le nom de « carte de chaleur » (ou carte thermique, carte de fréquentation, *heatmap* en anglais). Il s'agit d'une représentation graphique de données statistiques qui permet de visualiser l'intensité d'une variable au moyen d'un dégradé de couleur, dans un espace à deux dimensions organisé sous forme de matrice.
 
 ![Exemple de *Calendar heatmap*. Source : [https://insights.datylon.com](https://insights.datylon.com/workspace/designs/new?publication=iYGtqNoAlm--uPbLtQJGHQ)](figures/heatmap.png){#fig-1 fig-align="center" width=60% target="_blank"}
 
@@ -707,21 +688,21 @@ Dans ce cas, les deux dimensions de la matrice (longitude et latitude) permetten
 
 Nous avons ainsi utilisé cette méthode de représentation cartographique afin d'analyser les deux ensembles de cartes mentales de manière agrégée, en vue d'une interprétation synthétique et quantifiée de tracés aux formats papier (enquête de Jean Makhlouta) et numérique (enquête de l'ANR-DFG Imageun et de Camille Dabestani) collectés. Nous avons décomposé la construction de cartes de chaleur à partir de ces deux corpus de cartes mentales (@fig-img_methode) :
 
-1. Création d'une grille régulière de points, comme maillage de référence (cf. @sec-creation_dune_grille ).
-2. Cumul (comptage) des polygones dessinés dans la grille régulière (cf. @sec-aggregation_des_cartes).
-3. Simplification de la représentation graphique matricielle en isolignes (cf. @sec-carte_synthetique).
+1. Création d'une grille régulière de points, comme maillage de référence (voir @sec-creation_dune_grille).
+2. Cumul (comptage) des polygones dessinés dans la grille régulière (voir @sec-aggregation_des_cartes).
+3. Simplification de la représentation graphique matricielle en isolignes (voir @sec-carte_synthetique).
 
 \
 
 ![Processus d'agrégation des cartes mentales en carte de chaleur.</br>Auteur : Pecout H., 2025](figures/IMAGEUN_methode_1.png){#fig-img_methode fig-align='center' width=95%}
 
-# Cumul des surfaces tracées
+# Cumul des surfaces {#sec-cumul}
 
 ## Création d'une grille {#sec-creation_dune_grille}
 
 Les différentes zones dessinées par les répondant·es des deux enquêtes peuvent être agrégées (ou « cumulées ») en utilisant une grille régulière (ou carroyage).
 
-Nous proposons ici deux types de représentations : par cumul des délimitations des zones dessinées (polylignes, A), et par cumul des surfaces dessinées (polygones, B). Même si les deux types de représentations peuvent s'appliquer aux deux corpus, pour la suite de la démonstration et afin de faciliter la compréhension des démarches, nous appliquerons la représentation du cumul des délimitation au corpus sur les quartiers de Beyrouth (A), et la représentation du cumul de surfaces dessinées au corpus « Caraïbe » d'Imageun (B).
+Nous proposons ici deux types de représentations : par cumul des délimitations des zones dessinées (polylignes, A), et par cumul des surfaces dessinées (polygones, B). Même si les deux types de représentations peuvent s'appliquer aux deux corpus, pour la suite de la démonstration et afin de faciliter la compréhension des démarches, nous appliquerons la représentation du cumul des délimitations au corpus sur les quartiers de Beyrouth (A), et la représentation du cumul de surfaces dessinées au corpus « Caraïbe » d'Imageun (B).
 
 Dans les deux cas, la méthode d'agrégation reste similaire. Les surfaces (polygones) ou les périmètres (polylignes) sont intersectés avec un carroyage. De cette opération résulte une grille régulière où la valeur de chaque carreau/points est égale au nombre d'intersections détectées (pondérées ou non). Cela permet de résumer la densité des cartes mentales pour chaque unité d'un maillage régulier.
 
@@ -739,7 +720,7 @@ Il est préférable d'utiliser des grilles régulières de points plutôt qu'un 
 
 - le calcul d'intersection entre un point et un polygone est sensiblement moins coûteux, d'un point de vue algorithmique, qu'entre deux polygones (gain de vitesse de calcul).
 
-La résolution (ou finesse) d'une grille conditionne directement la précision et la fidélité de la carte de chaleur produite. Une maille large lisse l'information et masque les hétérogénéités locales. Une maille fine préserve davantage les détails, mais peut introduire du bruit, c'est à dire des variations « artificielles » produit par un découpage trop fin. La résolution d'une grille a également un impact sur les temps de calcul et la mémoire vive mobilisée. Le choix de la finesse de la grille implique donc un compromis entre lisibilité, conservation de l'information et ressources disponibles sur votre machine.
+La résolution (ou finesse) d'une grille conditionne directement la précision et la fidélité de la carte de chaleur produite. Une maille large lisse l'information et masque les hétérogénéités locales. Une maille fine préserve davantage les détails, mais peut introduire du bruit, c'est à dire des variations « artificielles » produites par un découpage trop fin. La résolution d'une grille a également un impact sur les temps de calcul et la mémoire vive mobilisée. Le choix de la finesse de la grille implique donc un compromis entre lisibilité, conservation de l'information et ressources disponibles sur votre machine.
 
 :::
 
@@ -752,12 +733,12 @@ Construction d'une **grille régulière de points** :
 
 ##### Corpus A - Beyrouth
 
-Pour cartographier les délimitations du corpus « Beyrouth », nous construisons un carroyage de point de 150x150m
+Pour cartographier les délimitations du corpus « Beyrouth », nous construisons une grille de point de 150x150m.
 
 ```{r grille_2}
 #| fig-align: center
 
-# Récupération de l'emprise géographique de cartes mentales colléctées
+# Récupération de l'emprise géographique de cartes mentales collectées
 emprise <- st_bbox(beirut)
 
 # Création grille vectorielle de points (objet sfc)
@@ -780,7 +761,7 @@ Pour le corpus « IMAGEUN » nous suivrons la procédure de cartographie par cum
 #| fig-align: center
 
 # Récupération de l'emprise géographique de cartes mentales collectées
-emprise <- st_bbox(mentals_maps_macro)
+emprise <- st_bbox(mentals_maps_caraibes)
 
 # Création grille vectorielle de points (objet sfc)
 grid_caraibes <- st_make_grid(x = emprise,            # Étendue de la grille
@@ -847,9 +828,7 @@ mf_title("Zone Caraïbes - Grille régulière de points espacés de 75km", cex=1
 
 :::
 
-## Cumul des tracés  {#sec-aggregation_des_cartes}
-
-### Intersection spatiale
+## Intersection spatiale  {#sec-aggregation_des_cartes}
 
 Pour cumuler les cartes mentales sur une grille régulière, nous utilisons la fonction `st_intersects()` qui permet de détecter une intersection spatiale entre deux géométries de différentes couches géographiques (@fig-img_methode_2), ici entre les grilles de points et les cartes mentales.
 
@@ -872,7 +851,7 @@ result_intersection_A <- st_intersects(x = grid_beirut,
 
 Le résultat des intersections est stocké dans un objet `list` dont chaque vecteur correspondant à un point contient l'index de ses polygones intersectés. 
 
-Nous utilisons ensuite la fonction `lenghts()` sur l'objet `list` généré, pour compter le nombre d'intersections de chaque point avec l'ensemble des régions dessinées. Le nombre d'intersections détectées par point est directement stocké dans la variable `count` de la grille.
+Nous utilisons ensuite la fonction `lengths()` sur l'objet `list` généré, pour compter le nombre d'intersections de chaque point avec l'ensemble des régions dessinées. Le nombre d'intersections détectées par point est directement stocké dans la variable `count` de la grille.
 
 ```{r}
 #| eval: true
@@ -893,7 +872,7 @@ Pour le corpus « Caraïbe » d'IMAGEUN, nous détectons les intersections des p
 #| eval: true
 # Calcul des intersections grille - polygones
 result_intersection_B <- st_intersects(x = grid_caraibes,
-                                     y = mentals_maps_macro,
+                                     y = mentals_maps_caraibes,
                                      sparse = TRUE)
 
 ```
@@ -1017,7 +996,7 @@ Dans le cas d'une pondération de chaque carte mentale, nous utilisons la foncti
 
 # Jointure spatiale entre grille de points et polygone
 sum_weight <- st_join(x = grid_caraibes,
-                      y = mentals_maps_macro)
+                      y = mentals_maps_caraibes)
 ```
 
 
@@ -1025,9 +1004,9 @@ sum_weight <- st_join(x = grid_caraibes,
 ## Weighted or not weighted ?
 Pour résumer, deux méthodes sont possibles pour agréger des cartes mentales :
 
-- De manière **non-pondérée avec `st_intersects()`** qui permet de comptabilisé le nombre brut d'intersections des cartes avec chaque carreau/point de la grille régulière.
+- De manière **non-pondérée avec `st_intersects()`** qui permet de comptabiliser le nombre brut d'intersections des cartes avec chaque carreau/point de la grille régulière.
 
-- De manière **pondérée avec `st_join()`** qui permet récupérer (puis d'additionner) une valeur attribuée à chaque carte, pour chaque carreau/point qui les intersecte.
+- De manière **pondérée avec `st_join()`** qui permet de récupérer (puis d'additionner) une valeur attribuée à chaque carte, pour chaque carreau/point qui l'intersecte.
 :::
 
 Il suffit ensuite de faire la somme des pondérations récupérées pour chaque carreau avec la fonction `aggregate()`, puis de joindre le résultat à la grille régulière de points avec `merge()`.
@@ -1041,7 +1020,7 @@ Il suffit ensuite de faire la somme des pondérations récupérées pour chaque 
 # Groupement par ID - Somme des "weight_scale"
 sum_weight <- aggregate(weight_scale ~ ID, data = sum_weight, FUN = sum)
 
-# Ajout sommes pondérée calculée à la grille régulières
+# Ajout des sommes pondérées calculées à la grille régulières
 grid_caraibes_2 <- merge(grid_caraibes, sum_weight, by = "ID", all.x= TRUE)
 
 ```
@@ -1083,17 +1062,17 @@ mf_map(world,
 mf_title("Zone Caraïbes - Part des cartes mentales intersectées")
 ```
 
-### Normalisation (%)
+## Normalisation (%)
 
 Afin de faciliter l'interprétation des cartes et leur comparaison, nous pouvons normaliser[^normalisation] la variable `count` en pourcentage.
 
-[^normalisation]: Normaliser, ici, consiste à transformer un comptage brut (nombre de polygones par carreaux) en une valeur relative en le rapportant à un total de référence (nombre de répondant·es du corpus observé)
+[^normalisation]: Normaliser, ici, consiste à transformer un comptage brut (nombre de polygones par carreau) en une valeur relative en le rapportant à un total de référence (nombre de répondant·es du corpus observé)
 
 #### Normalisation de la densité des tracés, en pourcentage (%) :
 
 ::: panel-tabset
 
-##### Corpus A - Beyrouth {.unnembered}
+##### Corpus A - Beyrouth {.unnumbered}
 
 Normalisation de la distribution : calcul de la part de polygones intersectés sur le total de répondant·es du corpus A.
 
@@ -1102,7 +1081,7 @@ Normalisation de la distribution : calcul de la part de polygones intersectés s
 #| eval: true
 #| fig-align: center
 
-# Nombre d'intersections / nombre total d'enquétés * 100
+# Nombre d'intersections / nombre total d'enquêtés * 100
 grid_beirut$ratio <- grid_beirut$count / length(unique(maps_beirut$Numéro.entretien)) * 100
 
 # Remplacement des valeurs "0" par "NA".
@@ -1113,7 +1092,7 @@ grid_beirut$ratio[grid_beirut$ratio == 0] <- NA
 
 ##### Corpus B - Caraïbes {.unnembered}
 
-Normalisation de la distribution : part de polylignes intersectées sur le total de répondant·es du corpus B.
+Normalisation de la distribution : part de polygones intersectées sur le total de répondant·es du corpus B.
 
 ```{r}
 #| echo: true
@@ -1121,7 +1100,7 @@ Normalisation de la distribution : part de polylignes intersectées sur le total
 #| fig-align: center
 
 # Nombre d'intersections / nombre total de répondants * 100
-grid_caraibes$ratio <- grid_caraibes$count / length(unique(mentals_maps_macro$X0001_met_respID_aut)) * 100
+grid_caraibes$ratio <- grid_caraibes$count / length(unique(mentals_maps_caraibes$X0001_met_respID_aut)) * 100
 
 # Remplacement des valeurs "0" par "NA".
 grid_caraibes$ratio[grid_caraibes$ratio == 0] <- NA
@@ -1227,25 +1206,19 @@ st_write(grid_beirut, dsn = "data/grids.gpkg",
 
 
 
-# Cartographie
+# Interpolation spatiale
 
-## Représentation graphique par carte de chaleur {#sec-carte_synthetique}
+Nous disposons de toute l'information nécessaire à la construction d'une carte de chaleur représentant la densité des zones ou des tracés dessinés. Cette information étant stockée sous la forme d'un maillage régulier (carreaux ou points), sa représentation graphique est continue et d'aspect « carroyé », comme le montrent les figures précédentes.
 
-Nous disposons de toute l'information nécessaire à la construction d'une carte de chaleur représentant la densité des zones ou des tracés dessinés. Cette information étant stockée sous la forme d'un maillage régulier (carreaux ou points), sa représentation graphique est continue et d'aspect « carroyé », comme le montre les figures précédentes.
-
-
-Bien que ces cartes soit interprétables en l'état, il est possible d'améliorer leur lisibilité et leur efficacité graphique en construisant des isolignes[^isolignes] à partir de la grille régulière de points.
+Bien que ces cartes soient interprétables en l'état, il est possible d'améliorer leur lisibilité et leur efficacité graphique en construisant des isolignes[^isolignes] à partir de la grille régulière de points.
 
 [^isolignes]: En cartographie, des isolignes sont des lignes d'égale valeur, généralement obtenues par triangulation à partir de points de mesure, représentant la répartition d'une information statistique continue dans l'espace. Exemples : les courbes de niveau (altitude) ou lignes isobares (pression atmosphérique).
 
-### Interpolation spatiale
-
 Dans l'objectif d'accentuer l'efficacité visuelle des cartes synthétiques, nous réalisons une interpolation spatiale[^interpol] des valeurs des centroïdes[^centroides] de notre grille régulière.
 
+[^interpol]: L'interpolation spatiale est une technique qui permet d'estimer et insérer des valeurs inconnues entre des données connues. L'interpolation permet de réaliser des estimations en utilisant des méthodes mathématiques pour agrémenter des données entre des points de données existants.
 
-[^interpol]: L'interpolation spatiale est une technique qui permet d'estimer et insérer des valeurs inconnues entre des données connues. L'interpolation permet de réaliser des estimations en utilisant des méthodes mathématiques pour agrémenter des données entre des points de données existantes.
-
-[^centro]: Le centroïde équivaut au centre géométrique ou localisation moyenne d'une entité spatiale
+[^centroides]: Le centroïde équivaut au centre géométrique ou localisation moyenne d'une entité spatiale
 
 
 Cela permet, à partir de nos données, d'estimer des points inconnus dont la valeur serait identique, de les localiser par triangulation[^triangul] et de les relier pour construire des isolignes (@fig-isoligne_schema) dans le but de discrétiser notre information spatiale.
@@ -1259,12 +1232,12 @@ Cela permet, à partir de nos données, d'estimer des points inconnus dont la va
 
 
 
-### Discrétisation
+## Discrétisation
 
-À partir du semi de point associé à une variable (ici `ratio`), nous pouvons construire des isolignes et regrouper l'espace par classe de valeur et simplifier la lecture de la carte. 
+À partir du semis de points associé à une variable (ici `ratio`), nous pouvons construire des isolignes et regrouper l'espace par classe de valeur et simplifier la lecture de la carte. 
 
 Pour cela, il est nécessaire de discrétiser les données à partir de la forme de la distribution observée (histogramme). 
-Ces bornes de classe determineront les seuils des isolignes créées.
+Ces bornes de classe détermineront les seuils des isolignes créées.
 
 
 ::: panel-tabset
@@ -1291,7 +1264,7 @@ breaks_delim_beirut  <- c(1.19,
 mf_distr(grid_beirut$ratio, 
          breaks = breaks_delim_beirut, 
          pal = "Reds",
-         main = "Discrétisation de la distibution - fixer les seuils des isolignes",
+         main = "Discrétisation de la distribution - fixer les seuils des isolignes",
          nbins = 40)
 
 
@@ -1320,7 +1293,7 @@ breaks_delim_caraibes  <- c(1.28,
 mf_distr(grid_caraibes$ratio,
          breaks = breaks_delim_caraibes,
          pal = "Reds",
-         main = "Discrétisation de la distibution - fixer les seuils des isolignes",
+         main = "Discrétisation de la distribution - fixer les seuils des isolignes",
          nbins = 50)
 
 
@@ -1330,7 +1303,7 @@ mf_distr(grid_caraibes$ratio,
 
 
 
-### Création d'isolignes
+## Création d'isolignes {#sec-carte_synthetique}
 
 Le package `mapiso` permet de créer des isolignes en fonction d'une discrétisation prédéfinie. Nous les construisons ici avec la fonction `mapiso()` à partir du vecteur récupéré et de la grille régulière de points valués (variable `ratio`).
 
@@ -1380,9 +1353,9 @@ mf_map(iso_surface)
 :::
 
 
-### Résultats cartographiques
+## Cartographie
 
-Nous pouvons maintenant construire en carte choroplèthe en utilisant un dégradé de couleur qui traduit la densité de recouvrement de l'espace par le corpus de cartes mentales étudié.
+Nous pouvons maintenant construire une carte choroplèthe en utilisant un dégradé de couleur qui traduit la densité de recouvrement de l'espace par le corpus de cartes mentales étudié.
 
 
 :::: panel-tabset
@@ -1414,7 +1387,7 @@ mf_map(x = iso_limites,
        pal = "Rocket",
        alpha = 0.6,
        leg_pos = "left",
-       leg_title = "Recouvrement des\nquartiers dessinées (%)",
+       leg_title = "Recouvrement des\nquartiers dessinés (%)",
        leg_val_rnd = 1,
        add = TRUE)
 
@@ -1426,18 +1399,18 @@ mf_map(x = beirut,
        add = TRUE)
 
 # Éléments de mise en page
-mf_layout(title = "Les quartiers percus de manière positive par les répondant·es",
+mf_layout(title = "Les quartiers perçus de manière positive par les répondant·es",
           credits = "Auteur·es : Elina Marveaux, Jean Makhlouta, & Hugues Pecout, 2026\nSource : Jean Makhlouta, 2025")
 ```
 
 :::{.callout-tip}
 ## Commentaire de carte
 
-À partir de la cartographie synthétique des délimitations des quartiers, des seuils nets apparaissent autour de certains quartiers ou ensembles de quartiers. Ils représentent des lieux ou des limites polarisantes dans les pratiques et les représentations des répondant·es. Entre quartiers de résidence et quartiers pratiqués quotidiennement, les mobilités et les stratégies d'appropriation et de négociation de l'espace urbain opérées par ce biais participent à produire leurs représentations des quartiers [@makhlouta_resister_2024]. Ces espaces peuvent être associés à des représentations positives, et du fait des pesanteurs et de répressions sociales et pénales auxquelles font face les minorités sexuelles et de genre, deviennent des lieux de mise en place de stratégies d'évitement et de contournement de la surveillance des autorités publiques (présence de forces de l'ordre dans les quartiers du centre-ville, parfois sous la forme de check-point à Koraytem à l'est, ou dans le quartier de l'ambassade de France à l'ouest) ou dans des quartiers sous l'emprise de groupes politico-religieux (banlieue sud et quartier d'Achrafieh à l'est) [@makhlouta_mobilite_2024].
+À partir de la cartographie synthétique des délimitations des quartiers, des seuils nets apparaissent autour de certains quartiers ou ensembles de quartiers. Ils représentent des lieux ou des limites polarisantes dans les pratiques et les représentations des répondant·es. Entre quartiers de résidence et quartiers pratiqués quotidiennement, les mobilités et les stratégies d'appropriation et de négociation de l'espace urbain opérées par ce biais participent à produire leurs représentations des quartiers [@makhlouta_resister_2024]. Ces espaces peuvent être associés à des représentations positives, et du fait des pesanteurs et des répressions sociales et pénales auxquelles font face les minorités sexuelles et de genre, deviennent des lieux de mise en place de stratégies d'évitement et de contournement de la surveillance des autorités publiques (présence de forces de l'ordre dans les quartiers du centre-ville, parfois sous la forme de check-point à Koraytem à l'est, ou dans le quartier de l'ambassade de France à l'ouest) ou dans des quartiers sous l'emprise de groupes politico-religieux (banlieue sud et quartier d'Achrafieh à l'est) [@makhlouta_mobilite_2024].
 
 :::
 
-### B. Délimitation de la macro-région 'Caraïbes'
+### B. Délimitation de la macro-région « Caraïbes »
 
 ```{r}
 #| eval: true
@@ -1465,7 +1438,7 @@ mf_map(x = iso_surface,
        pal = "Rocket",
        alpha = 0.6,
        leg_pos = "left",
-       leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées 'Caraïbes'",
+       leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées « Caraïbes »",
        add = TRUE)
 
 # superposition des frontières
@@ -1476,7 +1449,7 @@ mf_map(x = world,
        add = TRUE)
 
 # Habillage final
-mf_layout(title = "Emprises cumulées des cartes mentales de la régions 'Caraïbes'",
+mf_layout(title = "Emprises cumulées des cartes mentales de la région « Caraïbes »",
           credits = "Auteur·es : Elina Marveaux, Camille Dabestani, & Hugues Pecout, 2026\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database")
 
 
@@ -1487,16 +1460,16 @@ mf_layout(title = "Emprises cumulées des cartes mentales de la régions 'Caraï
 :::{.callout-tip}
 ## Commentaire de carte
 
-Sur la carte ci-dessus, on retrouve la synthèse cumulée des cartes mentales où les étudiant·es ont nommé leur tracé « Caraïbe(s) ». On voit se dessiner les représentations spatiales associées à un terme : des espaces faisant partie quasi systématiquement des tracés (en violet foncé, ici l'est de l'arc antillais), des « marches » où on voit apparaître des limites collectives dans les représentations des enquêté·es (ici Haïti ou les espaces continentaux) ainsi que les spatialités les moins fréquentes, mais bien présentes des cartes mentales de l'échantillon (ici emprises sur l'Amérique centrale ou le nord de l'Amérique du Sud).
+Sur la carte ci-dessus, on retrouve la synthèse cumulée des cartes mentales où les étudiant·es ont nommé leur tracé « Caraïbe(s) ». On voit se dessiner les représentations spatiales associées à un terme : des espaces faisant partie quasi systématiquement des tracés (en violet foncé, ici l'est de l'arc antillais), des « marches » où on voit apparaître des limites collectives dans les représentations des enquêté·es (ici Haïti ou les espaces continentaux) ainsi que les spatialités les moins fréquentes, mais bien présentes dans les cartes mentales de l'échantillon (ici emprises sur l'Amérique centrale ou le nord de l'Amérique du Sud).
 
 Cette même démarche permet d'appréhender et de comparer des groupes au sein d'un même corpus en fonction d'autres critères sémantiques (« Antilles », « Amérique … »), de critères socio-démographiques (niveau d'inscription, discipline étudiée, âge ou encore genre) ou de critères spatiaux (nombre d'espaces tracés ou continentalité et insularité, par exemple).
 :::
 
 ::::
 
-# Pour aller plus loin
+# Pour aller plus loin {#sec-aller-plus-loin}
 
-Pour les traitements suivants, nous utilisons un nouveau sous corpus de cartes mentales issus de la base de données d'enquête IMAGEUN (cf. Partie..). Il s'agit de toutes les macro-régions déssinées et nommées « UE » par les étudiant.es.
+Pour les traitements suivants, nous utilisons un nouveau sous-corpus de cartes mentales issu de la base de données d'enquête IMAGEUN (cf. Partie..). Il s'agit de toutes les macro-régions dessinées et nommées « UE » par les étudiant·es.
 
 ```{r}
 
@@ -1522,7 +1495,7 @@ mf_map(mentals_maps_UE,
      lwd = 1,
      add = TRUE)
 
-title("Les tracés des régions nommées 'UE' par les étudiant.es")
+title("Les tracés des régions nommées « UE » par les étudiant·es")
 
 
 ```
@@ -1532,11 +1505,11 @@ title("Les tracés des régions nommées 'UE' par les étudiant.es")
 
 ## *Heatmap* des limites
 
-Même technique mais pour aggréger des limites (ou tracés, chemin...)
+Même technique mais pour agréger des limites (ou tracés, chemin...)
 
 ### Grille régulière
 
-On construit une grille régulière de carreaux cette fois ci ! cf figure...
+On construit une grille régulière de carreaux cette fois-ci ! cf figure...
 
 
 ```{r}
@@ -1552,7 +1525,7 @@ grid_UE <- st_sf(ID = 1:length(grid_UE), geom = grid_UE)
 
 ```
 
-### Cumul des tracés
+### Intersection
 
 ```{r}
 
@@ -1570,7 +1543,7 @@ grid_UE$count <- lengths(result_inter_line)
 Normalisation :
 
 ```{r}
-# Nombre d'intersections / nombre total d'enquétés * 100
+# Nombre d'intersections / nombre total d'enquêtés * 100
 grid_UE$ratio <- grid_UE$count / length(unique(mentals_maps_UE$X0001_met_respID_aut)) * 100
 
 # Remplacement des valeurs "0" par "NA".
@@ -1650,7 +1623,7 @@ breaks_delim_UE <- c(1.35, 3.3, 7.4, 11.5, 16.9, 21, 30.5, 48.7)
 mf_distr(grid_UE_pts$ratio, 
          breaks = breaks_delim_UE, 
          pal = "Reds",
-         main = "Discrétisation de la distibution - fixer les seuils des isolignes",
+         main = "Discrétisation de la distribution - fixer les seuils des isolignes",
          nbins = 40)
 
 ```
@@ -1704,7 +1677,7 @@ mf_map(x = world,
        add = TRUE)
 
 # Éléments de mise en page
-mf_layout(title = "Les limites de l'UE réalisé par les répondant·es",
+mf_layout(title = "Les limites de l'UE réalisées par les répondant·es",
           credits = "Auteurs : Hugues Pecout, 2025")
 
 
@@ -1713,19 +1686,19 @@ mf_layout(title = "Les limites de l'UE réalisé par les répondant·es",
 :::{.callout-tip}
 ## Commentaire de carte
 
-UK, Ukraine, nord ouest de leurope, Balkans... vs limites bien reconnues : mediterrannée
+UK, Ukraine, nord ouest de l'Europe, Balkans... vs limites bien reconnues : Méditerranée
 
 :::
 
-## *Heatmap* vs *Heatmap*
+## Comparaison de corpus
 
 Le cumul des tracés dans une même grille régulière géoréférencée permet la représentation graphique synthétique d'un ensemble de cartes mentales. Il s'agit donc d'une méthode d'aide à l'interprétation des données collectées, à une échelle agrégée.
 
 La transposition de plusieurs sous-corpus de cartes dans une même grille de référence peut aussi être utilisée pour comparer deux cartes synthétiques. Dans le cadre de l'ANR-DFG Imageun, les étudiant·es de cinq pays ont été enquêté·es, et du fait de leurs positionnements, les espaces européens (UE, Europe, etc.) sont apparus dans l'ensemble des corpus nationaux de cartes mentales. Cependant, les représentations d'un même objet vont grandement varier entre et au sein des corpus. Si le reste du questionnaire (et les entretiens dans le cadre caribéen [@dabestani_repenser_2025]) permet d'approfondir les différents enjeux politiques et symboliques derrière cet objet, les variations dans les représentations spatiales peuvent être abordées par l'analyse comparative des cartes mentales portant sur un même objet dans différents corpus.
 
-Ainsi, dans l'exemple suivant nous construisons une carte dite « différentielle » qui cartographie les écarts de recouvrement de l'espace entre deux groupes d'enquêtés : les étudiant·es des universités de France hexagonale et les étudiant·es des université allemandes. Il s'agit ici de comparer les différences d'emprises de l'Union Européenne dessinées par les deux groupes d'étudiant·es.
+Ainsi, dans l'exemple suivant nous construisons une carte dite « différentielle » qui cartographie les écarts de recouvrement de l'espace entre deux groupes d'enquêtés : les étudiant·es des universités de France hexagonale et les étudiant·es des universités allemandes. Il s'agit ici de comparer les différences d'emprises de l'Union européenne dessinées par les deux groupes d'étudiant·es.
 
-Nous commençons par importer les données supplémentaires nécessaires, à savoir les réponses au questionnaire associées à la question de carte mentales (cf. @sec-corpus_B_regionales). Cela permet de sélectionner les répondant·es en fonction de leur pays d'étude.
+Nous commençons par importer les données supplémentaires nécessaires, à savoir les réponses au questionnaire associées à la question de carte mentale (voir @sec-corpus_B_regionales). Cela permet de sélectionner les répondant·es en fonction de leur pays d'étude.
 
 
 Enfin, à partir de la sélection, nous créons deux sous-corpus de cartes mentales de l'UE, l'un des cartes réalisées dans les universités de France hexagonale, l'autre des cartes réalisées dans les universités allemandes.
@@ -1815,13 +1788,13 @@ grid_UE <- st_make_grid(x = emprise,
 grid_UE <- st_sf(ID = 1:length(grid_UE), geom = grid_UE)
 ```
 
-### Cumul des tracés
+### Intersection
 
 Nous intersectons respectivement chaque sous-corpus avec la même grille et normalisons ensuite les données en rapportant le nombre d'intersections détectées au nombre total d'enquêté·es.
 
 :::: panel-tabset
 
-### Etudiant·es universités France hexagonale
+### Étudiant·es universités France hexagonale
 
 ```{r}
 #| fig-align: center
@@ -1840,7 +1813,7 @@ grid_UE$pct_fr <- grid_UE$count_fr / length(unique(data_french$X0001_met_respID_
 ```
 
 
-### Etudiant·es universités allemand·es
+### Étudiant·es universités allemandes
 
 ```{r}
 #| fig-align: center
@@ -1861,7 +1834,7 @@ grid_UE$pct_de <- grid_UE$count_de / length(unique(data_german$X0001_met_respID_
 
 ::::
 
-Nous obtenons deux cartes synthétiques de l'emprise imaginée de l'UE par les étudiant·es des universités françaises et allemand·es :
+Nous obtenons deux cartes synthétiques de l'emprise imaginée de l'UE par les étudiant·es des universités françaises et allemandes :
 
 :::: {.columns}
 
@@ -1891,7 +1864,7 @@ mf_map(x = grid_UE,
        pal = "Rocket",
        alpha = 0.6,
        leg_pos = "left",
-       leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées 'UE'",
+       leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées « UE »",
        leg_val_rnd = 1,
        add = TRUE)
 
@@ -1903,7 +1876,7 @@ mf_map(x = world,
        add = TRUE)
 
 # Habillage final
-mf_layout(title = "Emprises cumulées des cartes de la régions 'UE' - Etudiant·es en France hexagonale",
+mf_layout(title = "Emprises cumulées des cartes de la région « UE » - Étudiant·es en France hexagonale",
           credits = "Auteur·es : Elina Marveaux, Camille Dabestani, & Hugues Pecout\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database")
 
 ```
@@ -1940,7 +1913,7 @@ mf_map(x = grid_UE,
        pal = "Rocket",
        alpha = 0.6,
        leg_pos = "left",
-       leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées 'UE'",
+       leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées « UE »",
        leg_val_rnd = 1,
        add = TRUE)
 
@@ -1952,7 +1925,7 @@ mf_map(x = world,
        add = TRUE)
 
 # Habillage final
-mf_layout(title = "Emprises cumulées des cartes de la régions 'UE' - Etudiant·es en Allemagne",
+mf_layout(title = "Emprises cumulées des cartes de la région « UE » - Étudiant·es en Allemagne",
           credits = "Auteur·es : Elina Marveaux, Camille Dabestani, & Hugues Pecout\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database")
 
 ```
@@ -1968,22 +1941,24 @@ Dans l'exemple présenté ici, l'analyse des deux corpus de cartes mentales (fra
 
 :::
 
-### Carte différentielle
+### Différentiel
 
 Pour aller plus loin, la comparaison de ces deux cartes synthétiques peut être formalisée par la construction d'une carte différentielle qui met en exergue les écarts de représentation d'un même objet spatial entre deux groupes d'individus.
 
 Pour reprendre l'exemple des représentations de l'UE chez les étudiant·es de l'hexagone et en Allemagne, il est possible de faire apparaître les écarts de pourcentage de recouvrement entre les deux corpus sur une même carte.
 
-Pour cela, nous soustrayons les taux d'intersection d'un corpus aux taux d'intersection du second corpus. Le résultat de cette soustraction est stockée dans la colonne `diff_fr_de`.
+Pour cela, nous soustrayons les taux d'intersection d'un corpus aux taux d'intersection du second corpus. Le résultat de cette soustraction est stocké dans la colonne `diff_fr_de`.
 
 ```{r}
 # Différence pourcentage de recouvrement des deux corpus de cartes
-# étudiant·es français·es - étudiant·es allemand·es
+# étudiant·e·s français·e·s - étudiant·e·s allemand·e·s
 grid_UE$diff_fr_de <- grid_UE$pct_fr - grid_UE$pct_de
 
 grid_UE$diff_fr_de[grid_UE$diff_fr_de == 0] <- NA
 
 ```
+
+### Interpolation
 
 Pour la construction d'isolignes, nous devons déterminer des bornes de classes (valeur des isolignes).
 
@@ -1996,7 +1971,7 @@ discr <- c(min(grid_UE$diff_fr_de, na.rm=TRUE), -30,-20,-10,-5,-2,0,2,5,10,20,30
 Nous construisons également une palette de couleurs divergentes (vecteur de couleur) avec la fonction `mf_get_pal()` adaptée aux données réparties autour de 0.
 
 ```{r}
-# Construction d'un vecteur de couleur divergentes
+# Construction d'un vecteur de couleurs divergentes
 cols <- mf_get_pal(n = c(6, 6), pal = c("greens", "Reds 2"))
 ```
 
@@ -2008,6 +1983,8 @@ iso_surface <- mapiso(x = grid_UE,
                breaks = discr)
 
 ```
+
+### Cartographie
 
 Enfin nous cartographions le résultat.
 
@@ -2048,7 +2025,7 @@ mf_legend(type = "typo",
           val = c("Les étudiant·es de l'hexagone",
                   "Les étudiant·es en Allemagne"),
           pal = c("#7F000D","#267C35"),
-          pos = "topleft", title = "D'avantage recouvert par :")
+          pos = "topleft", title = "Davantage recouvert par :")
 
 
 # Ajout d'un bloc de légende
@@ -2072,7 +2049,7 @@ mf_credits("Auteur·es : Camille Dabestani, Elina Marveaux & Hugues Pecout\nSour
 
 Par différence de points de pourcentage, on voit apparaître en vert les espaces davantage représentés chez les étudiant·es en Allemagne (est de l'Europe, bassin méditerranéen et Turquie) et en rouge ceux figurant plus chez les étudiant·es en France (frange la plus à l'est et frontière russe, façade atlantique).
 
-Nous percevons également que plusieurs territoires, non-membres de l'UE, comme le Royaume-uni, l'Ukraine, la Serbie, l'Albanie, etc. semblent plus souvent inclus dans l'UE par les étudiant·es du corpus français que par les étudiant·es du corpus allemand.
+Nous percevons également que plusieurs territoires, non-membres de l'UE, comme le Royaume-Uni, l'Ukraine, la Serbie, l'Albanie, etc. semblent plus souvent inclus dans l'UE par les étudiant·es du corpus français que par les étudiant·es du corpus allemand.
 
 :::
 

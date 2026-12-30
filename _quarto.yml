@@ -5,22 +5,22 @@ project:
 
 title: De la carte mentale à la *heatmap*
 subtitle: "Aggréger des repésentations spatiales pour faire émerger des imaginaires collectifs"
-date: 01/01/1970
+date: today
 date-modified: today
 author:
   - name: "Camille Dabestani"
     affiliations:
-      - name: "CNRS (PEPR VF2+), UMR ESO | UMR Géographie-cités"
+      - name: "CNRS | UMR ESO"
         url: "https://eso.cnrs.fr/fr"
     orcid: 0009-0001-5907-1773
   - name: "Jean Makhlouta"
     affiliations:
-      - name: "Geography, Planning and Environment Department, Radboud University | UMR Géographie-cités"
-        url: "https://geographie-cites.cnrs.fr/"
+      - name: "Radboud University | GSPED"
+        url: "https://www.ru.nl/en/departments/nijmegen-school-of-management/geography-spatial-planning-and-environment-department"
   - name: "Elina Marveaux"
     affiliations:
       - name: "CNRS | UMR LADYSS - UMR IRIS"
-        url: "https://splott.univ-gustave-eiffel.fr"
+        url: "https://www.ladyss.com/"
     orcid: 0009-0000-8667-3019
   - name: "Hugues Pecout"
     affiliations:
@@ -30,7 +30,7 @@ author:
     
 keywords: [carte mentale, carte de chaleur, isoligne, régionalisation, méthodes mixtes]
 abstract: |
-     Cet article présente une méthode de représentation cartographique pour traiter et synthétiser des corpus de cartes mentales dans le cadre de recherches en sciences sociales. À partir de cartes collectées sur papier ou sur support numérique, les tracés sont convertis en données géographiques puis agrégés sur une grille régulière afin de produire des cartes de chaleur et des isolignes révélant les tendances collectives dans les représentations spatiales. Cette approche, applicable dans différents contextes et terrains d’enquête, facilite la comparaison entre différents corpus et permet d’articuler analyses qualitatives et traitements quantitatifs.
+     Cet article présente une méthode de représentation cartographique pour traiter et synthétiser des corpus de cartes mentales dans le cadre de recherches en sciences sociales. À partir de dessins collectées sur papier ou sur support numérique, les tracés sont convertis en données géographiques puis agrégés sur une grille régulière afin de produire des cartes de chaleur et des isolignes révélant les tendances collectives dans les représentations spatiales. Cette approche, applicable dans différents contextes et terrains d’enquête, facilite la comparaison entre différents corpus et permet d’articuler analyses qualitatives et traitements quantitatifs.
      
 bibliography: references.bib 
 
