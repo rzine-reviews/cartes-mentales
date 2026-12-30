@@ -61,7 +61,7 @@ library(maptiles)   # Téléchargement de tuiles (OpenStreetMap, ...)
 library(geodata)    # Téléchargement de couches géographiques vectorielles
 ```
 
-## Cartes mentales
+## Les données
 
 ```{r hidden_import}
 #| echo: false
@@ -121,29 +121,27 @@ Afin de faciliter la compréhension des traitements réalisés et des représent
 
 Le premier corpus de cartes mentales mobilisé est issu d'une enquête menée à l'échelle de Beyrouth [@makhlouta_repenser_2025]. Il se compose de 84 cartes recueillies sur place entre 2022 et 2023. Celles-ci sont réalisées sur un fond de carte indiquant les noms des quartiers de Beyrouth retenus pour l'enquête ainsi que leurs limites administratives. Ce fond de carte inclut l'ensemble des quartiers de la municipalité de Beyrouth, autrement dit *intra-muros*, ainsi que des quartiers situés dans les banlieues est et sud de la ville.
 
-Les participant·es ont été invité·es à réaliser une carte mentale au début d'un entretien semi-directif qui constituait le socle de la recherche. L'entretien s'ouvre sur la consigne suivante : « Entourez les quartiers où l'expression de votre genre ou de votre sexualité est possible. Entourez, avec une autre couleur, ceux où c'est interdit ». Des crayons de couleur sont mis à disposition pour l'exercice et le choix des couleurs est entièrement laissé aux participant·es. Les tracés ainsi dessinés donnent à voir une délimitation de la ville fondée sur leurs ressentis et leurs expériences spatiales {@fig-maps-collected}.
+Les participant·es ont été invité·es à réaliser une carte mentale au début d'un entretien semi-directif qui constituait le socle de la recherche. L'entretien s'ouvre sur la consigne suivante : « Entourez les quartiers où l'expression de votre genre ou de votre sexualité est possible. Entourez, avec une autre couleur, ceux où c'est interdit ». Des crayons de couleur sont mis à disposition pour l'exercice et le choix des couleurs est entièrement laissé aux participant·es. Les tracés ainsi dessinés donnent à voir une délimitation de la ville fondée sur leurs ressentis et leurs expériences spatiales (@fig-maps-collected).
 
-Voici quelques exemples de cartes mentales collectées qui ont été scannées :
+```{r}
+#| echo: false
+#| cap-location: bottom
+#| layout-ncol: 2
+#| label: fig-maps-collected
+#| fig-cap: "Quatre exemples de cartes mentales dessinées sur papier [@makhlouta_repenser_2025]"
+#| fig-subcap:
+#|   - "Carte n°1"
+#|   - "Carte n°24"
+#|   - "Carte n°34"
+#|   - "Carte n°56"
 
-
-::: {#fig-maps-collected layout-ncol=2}
-
-![Carte n°1](figures/carte-01.jpg)
-
-
-![Carte n°14](figures/carte-14.jpg)
-
-
-![Carte n°24](figures/carte-24.jpg)
-
-
-![Carte n°56](figures/carte-56.jpg)
-
-
-Les zones où l'expression du genre ou de la sexualité de l'enquêté·e est possible (ou non) sont indiquées par dessin sur un support papier, habillé d'un fond de carte des quartiers de Beyrouth. [@makhlouta_repenser_2025]
-
-
-:::
+knitr::include_graphics(c(
+  "figures/carte-01.jpg",
+  "figures/carte-24.jpg",
+  "figures/carte-34.jpg",
+  "figures/carte-56.jpg"
+))
+```
 
 
 #### Du dessin à l'information géographique
@@ -430,7 +428,7 @@ Pour cet article, nous ne mobilisons qu'une partie des cartes mentales de la bas
 
 :::
 
-Séléction et affichage des deux sous-corpus : 
+**Sélection et affichage des deux sous-corpus :** 
 
 :::: {.content-visible when-format="html"}
 ::: panel-tabset
@@ -982,7 +980,7 @@ grid_caraibes$count <- lengths(result_intersection_B)
 
 <!-- ::: -->
 
-### Cumul pondéré
+### Intersection pondérée ?
 
 Dans le cas d'une pondération de chaque carte mentale, nous utilisons la fonction `st_join()` du package `sf`. Cette fonction permet de réaliser une jointure spatiale[^join] entre deux couches géographiques et de récupérer un poids assigné aux géométries, pour chaque jointure spatiale.
 
@@ -1062,7 +1060,7 @@ mf_map(world,
 mf_title("Zone Caraïbes - Part des cartes mentales intersectées")
 ```
 
-## Normalisation (%)
+## Normalisation
 
 Afin de faciliter l'interprétation des cartes et leur comparaison, nous pouvons normaliser[^normalisation] la variable `count` en pourcentage.
 
@@ -1309,7 +1307,7 @@ Le package `mapiso` permet de créer des isolignes en fonction d'une discrétisa
 
 ::: panel-tabset
 
-### A. Création d'isolignes (limites de quartiers)
+### Corpus A. Emprise des quartiers dessinés
 
 ```{r}
 #| eval: true
@@ -1330,7 +1328,7 @@ La fonction `mapiso()` construit des surfaces qui regroupent les zones par class
 mf_map(iso_limites)
 ```
 
-### B. Création d'isolignes (emprises de régions)
+### Corpus B. Emprise des macro-régions dessinées
 
 ```{r}
 #| eval: true
@@ -1357,10 +1355,7 @@ mf_map(iso_surface)
 
 Nous pouvons maintenant construire une carte choroplèthe en utilisant un dégradé de couleur qui traduit la densité de recouvrement de l'espace par le corpus de cartes mentales étudié.
 
-
-:::: panel-tabset
-
-### A. Délimitation de quartiers à Beyrouth
+### Corpus A. Ressenti collectif des quartiers de Beyrouth
 
 ```{r}
 #| eval: true
@@ -1410,7 +1405,8 @@ mf_layout(title = "Les quartiers perçus de manière positive par les répondant
 
 :::
 
-### B. Délimitation de la macro-région « Caraïbes »
+### Corpus B. Délimitation collective de la région « Caraïbes »
+
 
 ```{r}
 #| eval: true
@@ -1465,7 +1461,6 @@ Sur la carte ci-dessus, on retrouve la synthèse cumulée des cartes mentales o�
 Cette même démarche permet d'appréhender et de comparer des groupes au sein d'un même corpus en fonction d'autres critères sémantiques (« Antilles », « Amérique … »), de critères socio-démographiques (niveau d'inscription, discipline étudiée, âge ou encore genre) ou de critères spatiaux (nombre d'espaces tracés ou continentalité et insularité, par exemple).
 :::
 
-::::
 
 # Pour aller plus loin {#sec-aller-plus-loin}
 
@@ -1794,7 +1789,7 @@ Nous intersectons respectivement chaque sous-corpus avec la même grille et norm
 
 :::: panel-tabset
 
-### Étudiant·es universités France hexagonale
+#### Étudiant·es universités France hexagonale
 
 ```{r}
 #| fig-align: center
@@ -1813,7 +1808,7 @@ grid_UE$pct_fr <- grid_UE$count_fr / length(unique(data_french$X0001_met_respID_
 ```
 
 
-### Étudiant·es universités allemandes
+#### Étudiant·es universités allemandes
 
 ```{r}
 #| fig-align: center
