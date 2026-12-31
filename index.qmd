@@ -35,7 +35,7 @@ Ainsi, nous montrons comment la représentation cumulée de cartes mentales sous
 
 Après avoir contextualisé et présenté les deux corpus de cartes, ainsi que la méthode de représentation cartographique retenue, nous détaillons les différentes étapes de construction d'une carte de chaleur visant à restituer, de manière agrégée, un ensemble de cartes mentales. Nous décrivons ainsi la chaîne de traitement, depuis la superposition et l'agrégation des cartes sur une grille régulière jusqu'à la production d'une représentation cartographique lissée. Enfin, nous montrons comment cette méthode peut aussi être appliquée à des tracés linéaires, ou être utilisée pour comparer différents corpus de cartes mentales.
 
-# Packages, données & méthode
+# Packages, données et méthode
 
 ## Les packages
 
@@ -1127,40 +1127,27 @@ st_write(grid_beirut,
 
 # Interpolation spatiale
 
-Nous disposons de toute l'information nécessaire à la construction d'une carte de chaleur représentant la densité des zones ou des tracés dessinés. Cette information étant stockée sous la forme d'un maillage régulier (carreaux ou points), sa représentation graphique est continue et d'aspect « carroyé », comme le montrent les figures précédentes.
+Chaque unité de la grille porte désormais la valeur qui permet de construire une carte de chaleur. Représentée telle quelle, en points comme en carreaux, cette information garde toutefois l'empreinte du maillage : comme le montrent les cartes précédentes (ou la @fig-img_methode), elle présente un aspect « carroyé »  qui peut gêner la lecture des tendances d'ensemble.
 
-Bien que ces cartes soient interprétables en l'état, il est possible d'améliorer leur lisibilité et leur efficacité graphique en construisant des isolignes[^isolignes] à partir de la grille régulière de points.
+La lisibilité et l'efficacité graphique de ces cartes peuvent être améliorées en construisant des isolignes[^isolignes] à partir de la grille régulière de points. Pour cela, nous réalisons une interpolation spatiale[^interpol] des valeurs portées par les points de la grille.
 
-[^isolignes]: En cartographie, des isolignes sont des lignes d'égale valeur, généralement obtenues par triangulation à partir de points de mesure, représentant la répartition d'une information statistique continue dans l'espace. Exemples : les courbes de niveau (altitude) ou lignes isobares (pression atmosphérique).
+[^isolignes]: Les isolignes sont des lignes reliant des points de même valeur, qui représentent la répartition d'un phénomène continu dans l'espace. Les courbes de niveau (altitude) et les isobares (pression atmosphérique) en sont des exemples.
 
-Dans l'objectif d'accentuer l'efficacité visuelle des cartes synthétiques, nous réalisons une interpolation spatiale[^interpol] des valeurs des centroïdes[^centroides] de notre grille régulière.
+[^interpol]: L'interpolation spatiale consiste à estimer, par une méthode mathématique, les valeurs situées entre des points dont les valeurs sont connues.
 
-[^interpol]: L'interpolation spatiale est une technique qui permet d'estimer et insérer des valeurs inconnues entre des données connues. L'interpolation permet de réaliser des estimations en utilisant des méthodes mathématiques pour agrémenter des données entre des points de données existants.
-
-[^centroides]: Le centroïde équivaut au centre géométrique ou localisation moyenne d'une entité spatiale
+Pour chaque seuil choisi, on estime entre les points voisins de la grille les positions où cette valeur est atteinte, puis on les relie pour former une isoligne (@fig-isoligne_schema). Les surfaces comprises entre deux isolignes successives correspondent à des classes de valeurs : l'information spatiale est ainsi discrétisée.
 
 
-Cela permet, à partir de nos données, d'estimer des points inconnus dont la valeur serait identique, de les localiser par triangulation[^triangul] et de les relier pour construire des isolignes (@fig-isoligne_schema) dans le but de discrétiser notre information spatiale.
-
-
-[^triangul]: La triangulation est une technique permettant de déterminer la position d'un point en mesurant les angles entre ce point et d'autres points de référence dont la position est connue, et ceci plutôt que de mesurer directement la distance entre les points.
-
-
-![Construction d'isolignes pour les valeurs 10, 20, 30, 40 et 50, à partir des centroïdes du carroyage.</br>Auteur : Pecout H., 2025](figures/Isoline_shema.png){#fig-isoligne_schema fig-align="center"}
+![Construction des isolignes de valeurs 10, 20, 30, 40 et 50 à partir d'une grille régulière de points.</br>Auteur : Pecout H., 2025](figures/Isoline_shema.png){#fig-isoligne_schema fig-align="center"}
 
 
 ## Discrétisation
 
-À partir du semis de points associé à une variable (ici `ratio`), nous pouvons construire des isolignes et regrouper l'espace par classe de valeur et simplifier la lecture de la carte. 
-
-Pour cela, il est nécessaire de discrétiser les données à partir de la forme de la distribution observée (histogramme). 
-Ces bornes de classe détermineront les seuils des isolignes créées.
-
+Nous commençons par déterminer les bornes de classes en fonction de la forme des distributions statistiques. Après avoir examiné les histogrammes, les valeurs centrales et la dispersion des deux distributions, nous proposons les discrétisations suivantes :
 
 ::: panel-tabset
 
 ### Corpus A - Beyrouth
-
 
 ```{r}
 #| eval: true
@@ -1181,7 +1168,7 @@ breaks_delim_beirut <- c(1.19,
 mf_distr(grid_beirut$ratio,
          breaks = breaks_delim_beirut,
          pal = "Reds",
-         main = "Discrétisation = fixer les seuils des isolignes",
+         main = "Discrétisation : fixer les seuils des isolignes",
          nbins = 40)
 ```
 
@@ -1208,16 +1195,17 @@ breaks_delim_caraibes <- c(1.28,
 mf_distr(grid_caraibes$ratio,
          breaks = breaks_delim_caraibes,
          pal = "Reds",
-         main = "Discrétisation = fixer les seuils des isolignes",
+         main = "Discrétisation : fixer les seuils des isolignes",
          nbins = 50)
 ```
 :::
 
+Nous pouvons maintenant construire les isolignes à partir des bornes de classes ainsi déterminées.
 
 
 ## Création d'isolignes {#sec-carte_synthetique}
 
-Le package `mapiso` permet de créer des isolignes en fonction d'une discrétisation prédéfinie. Nous les construisons ici avec la fonction `mapiso()` à partir du vecteur récupéré et de la grille régulière de points valués (variable `ratio`).
+Nous construisons les isolignes à l'aide de la fonction `mapiso()` du package du même nom. Nous l'appliquons à la grille régulière de points valués (variable `ratio`), en indiquant les bornes de classes déterminées précédemment.
 
 ::: panel-tabset
 
@@ -1228,11 +1216,11 @@ Le package `mapiso` permet de créer des isolignes en fonction d'une discrétisa
 #| fig-align: center
 
 iso_beyrouth <- mapiso(x = grid_beirut,
-                      var = "ratio",
-                      breaks = breaks_delim_beirut)
+                       var = "ratio",
+                       breaks = breaks_delim_beirut)
 ```
 
-La fonction `mapiso()` construit des surfaces qui regroupent les zones par classe de valeur :
+La fonction `mapiso()` a permis la construction de surfaces par classe de valeur.
 
 ```{r}
 #| eval: true
@@ -1266,7 +1254,7 @@ mf_map(iso_caraibes)
 
 ## Cartographie
 
-Nous pouvons maintenant construire une carte choroplèthe en utilisant un dégradé de couleur qui traduit la densité de recouvrement de l'espace par le corpus de cartes mentales étudié.
+Il ne reste plus qu'à construire une carte choroplèthe à partir de ces surfaces, pour représenter le taux de recouvrement de l'espace par le corpus de cartes mentales étudié.
 
 ### Corpus A. Ressenti collectif des quartiers de Beyrouth
 
@@ -1280,13 +1268,7 @@ Nous pouvons maintenant construire une carte choroplèthe en utilisant un dégra
 mf_raster(osm_tiles, alpha = 0.4)
 
 # Ajout fond de carte 'beirut'
-mf_map(
-  x = beirut,
-  border = "lightblue",
-  col = NA,
-  lwd = 0.5,
-  add = TRUE
-)
+mf_map(x = beirut, border = "lightblue", col = NA, lwd = 0.5, add = TRUE)
 
 # Carte de chaleur
 mf_map(
@@ -1295,32 +1277,28 @@ mf_map(
   type = "choro",
   breaks = breaks_delim_beirut,
   border = NA,
-  pal = "Rocket",
+  pal = "Reds",
   alpha = 0.6,
   leg_pos = "left",
-  leg_title = "Recouvrement des\npolygones dessinés (%)",
+  leg_title = "Pourcentage\nde recouvrement",
   leg_val_rnd = 1,
   add = TRUE
 )
 
 # Superposition fond de carte 'beirut'
-mf_map(
-  x = beirut,
-  border = "white",
-  col = NA,
-  lwd = 0.2,
-  add = TRUE
-)
+mf_map(x = beirut, border = "white", col = NA, lwd = 0.2, add = TRUE)
 
 # Éléments de mise en page
-mf_layout(title = "Les quartiers perçus de manière positive par les répondant·es",
-          credits = "Auteur·es : Elina Marveaux, Jean Makhlouta, & Hugues Pecout, 2026\nSource : Jean Makhlouta, 2025")
+mf_layout(title = "Les quartiers de Beyrouth perçus de manière positive",
+          credits = "Auteur·es : Marveaux E., Pecout H. et Makhlouta J., 2026\nSource : Makhlouta J., 2025")
 ```
 
 :::{.callout-tip}
 ## Commentaire de carte
 
-À partir de la cartographie synthétique des délimitations des quartiers, des seuils nets apparaissent autour de certains quartiers ou ensembles de quartiers. Ils représentent des lieux ou des limites polarisantes dans les pratiques et les représentations des répondant·es. Entre quartiers de résidence et quartiers pratiqués quotidiennement, les mobilités et les stratégies d'appropriation et de négociation de l'espace urbain opérées par ce biais participent à produire leurs représentations des quartiers [@makhlouta_resister_2024]. Ces espaces peuvent être associés à des représentations positives, et du fait des pesanteurs et des répressions sociales et pénales auxquelles font face les minorités sexuelles et de genre, deviennent des lieux de mise en place de stratégies d'évitement et de contournement de la surveillance des autorités publiques (présence de forces de l'ordre dans les quartiers du centre-ville, parfois sous la forme de check-point à Koraytem à l'est, ou dans le quartier de l'ambassade de France à l'ouest) ou dans des quartiers sous l'emprise de groupes politico-religieux (banlieue sud et quartier d'Achrafieh à l'est) [@makhlouta_mobilite_2024].
+REVOIR LE COMMENTAIRE. car il parle des Limites des traçès.
+
+À partir de la cartographie synthétique des délimitations des quartiers, des seuils nets apparaissent autour de certains quartiers ou ensembles de quartiers. Ils représentent des lieux ou des limites polarisants dans les pratiques et les représentations des répondant·es. Entre quartiers de résidence et quartiers pratiqués quotidiennement, les mobilités et les stratégies d'appropriation et de négociation de l'espace urbain opérées par ce biais participent à produire leurs représentations des quartiers [@makhlouta_resister_2024]. Ces espaces peuvent être associés à des représentations positives et, du fait des pesanteurs et des répressions sociales et pénales auxquelles font face les minorités sexuelles et de genre, deviennent des lieux de mise en place de stratégies d'évitement et de contournement de la surveillance des autorités publiques (présence de forces de l'ordre dans les quartiers du centre-ville, parfois sous la forme de checkpoints à Koraytem à l'est, ou dans le quartier de l'ambassade de France à l'ouest) ou dans des quartiers sous l'emprise de groupes politico-religieux (banlieue sud et quartier d'Achrafieh à l'est) [@makhlouta_mobilite_2024].
 
 :::
 
@@ -1353,10 +1331,10 @@ mf_map(
   type = "choro",
   breaks = breaks_delim_caraibes,
   border = NA,
-  pal = "Rocket",
+  pal = "Reds",
   alpha = 0.6,
   leg_pos = "left",
-  leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées « Caraïbes »",
+  leg_title = "Pourcentage\nde recouvrement",
   add = TRUE
 )
 
@@ -1370,8 +1348,8 @@ mf_map(
 )
 
 # Habillage final
-mf_layout(title = "Emprises cumulées des cartes mentales de la région « Caraïbes »",
-          credits = "Auteur·es : Elina Marveaux, Camille Dabestani, & Hugues Pecout, 2026\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database")
+mf_layout(title = "La région « Caraïbes » selon les étudiant·es",
+          credits = "Auteur·es : Marveaux E., Pecout H. et Dabestani C., 2026\nSources : ANR-DFG IMAGEUN (2020-2024) - Students Database")
 ```
 
 
@@ -1379,7 +1357,7 @@ mf_layout(title = "Emprises cumulées des cartes mentales de la région « Cara�
 :::{.callout-tip}
 ## Commentaire de carte
 
-Sur la carte ci-dessus, on retrouve la synthèse cumulée des cartes mentales où les étudiant·es ont nommé leur tracé « Caraïbe(s) ». On voit se dessiner les représentations spatiales associées à un terme : des espaces faisant partie quasi systématiquement des tracés (en violet foncé, ici l'est de l'arc antillais), des « marches » où on voit apparaître des limites collectives dans les représentations des enquêté·es (ici Haïti ou les espaces continentaux) ainsi que les spatialités les moins fréquentes, mais bien présentes dans les cartes mentales de l'échantillon (ici emprises sur l'Amérique centrale ou le nord de l'Amérique du Sud).
+Sur la carte ci-dessus, on retrouve la synthèse cumulée des cartes mentales où les étudiant·es ont nommé leur tracé « Caraïbe(s) ». On voit se dessiner les représentations spatiales associées à un terme : des espaces faisant partie quasi systématiquement des tracés (en violet foncé, ici l'est de l'arc antillais), des « marches » où l'on voit apparaître des limites collectives dans les représentations des enquêté·es (ici Haïti ou les espaces continentaux) ainsi que les spatialités les moins fréquentes, mais bien présentes dans les cartes mentales de l'échantillon (ici des emprises sur l'Amérique centrale ou le nord de l'Amérique du Sud).
 
 Cette même démarche permet d'appréhender et de comparer des groupes au sein d'un même corpus en fonction d'autres critères sémantiques (« Antilles », « Amérique … »), de critères socio-démographiques (niveau d'inscription, discipline étudiée, âge ou encore genre) ou de critères spatiaux (nombre d'espaces tracés ou continentalité et insularité, par exemple).
 :::
@@ -1803,7 +1781,7 @@ mf_map(
 mf_text(x = "topright", txt = "Étudiant·es en France hexagonale", cex = 1.1)
 mf_layout(
   title = "Emprises cumulées des cartes de la région « UE »",
-  credits = "Auteur·es : Elina Marveaux, Camille Dabestani, & Hugues Pecout\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database"
+  credits = "Auteur·es : Elina Marveaux, Camille Dabestani et Hugues Pecout\nSources : ANR-DFG IMAGEUN (2020-2024) - Students Database"
 )
 ```
 :::
@@ -1861,7 +1839,7 @@ mf_map(
 mf_text(x = "topright", txt = "Étudiant·es en Allemagne", cex = 1.1)
 mf_layout(
   title = "Emprises cumulées des cartes de la région « UE »",
-  credits = "Auteur·es : Elina Marveaux, Camille Dabestani, & Hugues Pecout\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database"
+  credits = "Auteur·es : Elina Marveaux, Camille Dabestani et Hugues Pecout\nSources : ANR-DFG IMAGEUN (2020-2024) - Students Database"
 )
 ```
 
@@ -1992,7 +1970,7 @@ mf_legend(
 mf_title("Différence des emprises dessinées de l'UE, entre étudiant·es FR et DE")
 
 # Sources
-mf_credits("Auteur·es : Camille Dabestani, Elina Marveaux & Hugues Pecout\nSources : ANR - DFG IMAGEUN (2020-2024) - Students Database")
+mf_credits("Auteur·es : Camille Dabestani, Elina Marveaux et Hugues Pecout\nSources : ANR-DFG IMAGEUN (2020-2024) - Students Database")
 ```
 
 :::{.callout-tip}
