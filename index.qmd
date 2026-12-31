@@ -1127,7 +1127,7 @@ st_write(grid_beirut,
 
 # Interpolation spatiale
 
-Chaque unité de la grille porte désormais la valeur qui permet de construire une carte de chaleur. Représentée telle quelle, en points comme en carreaux, cette information garde toutefois l'empreinte du maillage : comme le montrent les cartes précédentes (ou la @fig-img_methode), elle présente un aspect « carroyé »  qui peut gêner la lecture des tendances d'ensemble.
+Chaque unité de la grille porte désormais la valeur qui permet de construire une carte de chaleur (ou *heatmap*). Représentée telle quelle, en points comme en carreaux, cette information garde toutefois l'empreinte du maillage : comme le montrent les cartes précédentes (ou la @fig-img_methode), elle présente un aspect « carroyé »  qui peut gêner la lecture des tendances d'ensemble.
 
 La lisibilité et l'efficacité graphique de ces cartes peuvent être améliorées en construisant des isolignes[^isolignes] à partir de la grille régulière de points. Pour cela, nous réalisons une interpolation spatiale[^interpol] des valeurs portées par les points de la grille.
 
@@ -1365,44 +1365,23 @@ Cette même démarche permet d'appréhender et de comparer des groupes au sein d
 
 # Pour aller plus loin {#sec-aller-plus-loin}
 
-Pour les traitements suivants, nous utilisons un nouveau sous-corpus de cartes mentales issu de la base de données d'enquête IMAGEUN (cf. Partie..). Il s'agit de toutes les macro-régions dessinées et nommées « UE » par les étudiant·es.
-
-```{r}
-maps_UE <- subset(mentals_maps_macro_reg,
-                  E1903_map_rgname_concept_fr %in% c("UE"))
-```
+La représentation agrégée de cartes mentales par l'intermédiaire d'une carte de chaleur peut également être utilisé uniquement sur des lignes (limites de zones dessinées), ou pour comparer le recouvrement spatial de deux corpus. Pour le démontrer, nous utiliserons un sous-corpus de cartes mentales issu de la base de données d'enquête IMAGEUN. Il s'agit de toutes les macro-régions dessinées et nommées « UE » par les étudiant·es. Ces cartes ont été stockées dans l'objet `maps_UE` (voir la [partie 1.2.2.2](#données-mobilisées-1)).
 
 
 ```{r}
 #| echo: false
-
-mf_map(maps_UE, col = NA, border = NA)
-mf_map(world,
-  col = "#cccccc",
-  border = "white",
-  add = TRUE
-)
-
-mf_map(maps_UE,
-  col = NA,
-  border = "#85c1d3",
-  lwd = 1,
-  add = TRUE
-)
-
-mf_title("Les tracés des régions nommées « UE » par les étudiant·es", cex = 0.9)
+map_data_imageun_UE()
 ```
-
 
 
 
 ## *Heatmap* des limites
 
-Même technique mais pour agréger des limites (ou tracés, chemin...)
+Nous souhaitons ici agréger les limites des régions nommées « Union européenne » (ou « UE ») par les étudiant·es, afin de faire émerger la tendance collective sur la délimitation de cette région.
 
 ### Grille régulière
 
-On construit une grille régulière de carreaux cette fois-ci ! cf figure...
+Comme explicité dans la [partie 2.1](#sec-creation_dune_grille), nous utilisons cette fois-ci une grille régulière de carreaux (ou carroyage) pour intersecter les limites dessinées. Nous utilisons la même résolution que précédemment, à savoir des carreaux de 75 km de côté. 
 
 
 ```{r}
@@ -1418,19 +1397,27 @@ grid_UE <- st_sf(ID = 1:length(grid_UE), geom = grid_UE)
 
 ### Intersection
 
+Avant de calculer les intersections spatiales entre le carroyage et les limites des tracés, nous devons convertir la géométrie des cartes mentales, en transformant les polygones en polylignes (*MULTILINESTRING*).
+
 ```{r}
+# Conversion des polygones en polylignes
 maps_UE_line <- st_cast(maps_UE, to = "MULTILINESTRING")
 
-result_inter_line <- st_intersects(
-  x = grid_UE,
-  y = maps_UE_line,
-  sparse = TRUE
-)
+```
 
+Nous calculons ensuite les intersections comme déjà présenté précédemment.
+
+```{r}
+# Calcul des intersections grille - polylignes
+result_inter_line <- st_intersects(x = grid_UE,
+                                   y = maps_UE_line,
+                                   sparse = TRUE)
+
+# Ajout du nombre d'intersections détecté dans la variable "count"
 grid_UE$count <- lengths(result_inter_line)
 ```
 
-Normalisation :
+Nous pouvons ensuite normaliser le nombre d'intersections par le nombre d'enquêtés.
 
 ```{r}
 # Nombre d'intersections / nombre total d'enquêtés * 100
@@ -1442,14 +1429,16 @@ grid_UE$ratio[grid_UE$ratio == 0] <- NA
 
 ### Interpolation
 
-Square to point
+Une étape supplémentaire est nécessaire avant de procéder à l'interpolation spatiale dans l’objectif de lisser la représentation graphique. Nous devons transformer le carroyage en grille regulière de points. Pour cela, il suffit d'extraire les centroïdes[^centroides] des carreaux à l'aide de la fonction `st_centroid()`.
 
-
-Dans le cas où la grille utilisée est un carroyage, la première étape consiste à la transformer en grille régulière de points. Cela revient à extraire les centroïdes[^centro] des carreaux de la grille régulière, ici en appliquant la fonction `st_centroid()` du package `sf` sur le carroyage vectoriel :
+[^centroides]: Le centroïde est le centre géométrique d'une entité spatiale.
 
 ```{r}
+# Extraction des centroïdes
 grid_UE_pts <- st_centroid(grid_UE)
 
+# Réparation Géométrique 
+# Comment réussir à supprimer cette partie ?
 grid_UE_pts <- st_set_geometry(
   grid_UE_pts,
   st_sfc(
@@ -1460,23 +1449,17 @@ grid_UE_pts <- st_set_geometry(
   )
 )
 
-# Nombre de centroïdes distincts en X et Y
-coords <- st_coordinates(grid_UE_pts)
-length(unique(coords[, 1]))
-length(unique(coords[, 2]))
 ```
 
-Carto grille de points :
-
+Représentation du nombre d'intersections normalisé (`ratio`) sur la grille de points :
 
 ```{r}
 #| code-fold: true
 #| code-summary: Cacher/Montrer le code
 #| eval: true
 
-bornes_classe <- c(1, 5, 10, 15, 20, 25, 30, 35, 40, 45,
-                   max(grid_UE_pts$ratio, na.rm = TRUE)
-)
+bornes_classe <- c(1, 5, 10, 15, 20, 25, 30, 35, 40,
+                   max(grid_UE_pts$ratio, na.rm = TRUE))
 
 mf_map(
   x = grid_UE_pts,
@@ -1496,23 +1479,23 @@ mf_legend(
   title = "En %", size = 1
 )
 
-mf_title("Part des cartes mentales intersectées avec les points de la grille")
+mf_title("Taux d'intersection des limites dessinées de l'UE")
 ```
 
-
-Dicrétisation :
+Il ne nous reste plus qu'à construire des isolignes pour simplifier la représentation cartographique. Auinsi, nous déterminont des bornes de classes en fonction de la forme de la distribution.
 
 ```{r}
-breaks_delim_UE <- c(1.35, 3.3, 7.4, 11.5, 16.9, 21, 30.5, 48.7)
+breaks_delim_UE <- c(1.35, 3.3, 7.4, 11.5, 16.9, 21, 30.5, 
+                     max(grid_UE_pts$ratio, na.rm = TRUE))
 
 mf_distr(grid_UE_pts$ratio,
          breaks = breaks_delim_UE,
          pal = "Reds",
-         main = "Discrétisation de la distribution - fixer les seuils des isolignes",
+         main = "Discrétiser pour fixer les seuils des isolignes",
          nbins = 40)
 ```
 
-construction isoligne : 
+Puis nous construisons les isolignes à partir des bornes de classes déterminées : 
 
 ```{r}
 iso_limites_UE <- mapiso(x = grid_UE_pts,
@@ -1529,17 +1512,10 @@ iso_limites_UE <- mapiso(x = grid_UE_pts,
 #| code-fold: true
 #| code-summary: Cacher/Montrer le code
 
-
 mf_map(iso_limites_UE, col = NA, border = NA)
 
 # Ajout fond de carte 'world'
-mf_map(
-  x = world,
-  border = "lightblue",
-  col = "gray80",
-  lwd = 0.5,
-  add = TRUE
-)
+mf_map(x = world, border = "lightblue", col = "gray80", lwd = 0.5, add = TRUE)
 
 # Carte de chaleur
 mf_map(
@@ -1548,34 +1524,27 @@ mf_map(
   type = "choro",
   breaks = breaks_delim_UE,
   border = NA,
-  pal = "Rocket",
+  pal = "Reds",
   alpha = 0.6,
-  leg_pos = "right",
-  leg_title = "Part (%) des\nlimites dessinées",
+  leg_pos = "left",
+  leg_title = "Taux (%) de\nrecouvrement\ndes tracés",
   leg_val_rnd = 1,
   add = TRUE
 )
 
 # Superposition fond de carte 'beirut'
-mf_map(
-  x = world,
-  border = "white",
-  col = NA,
-  lwd = 0.2,
-  add = TRUE
-)
+mf_map(x = world, border = "white", col = NA, lwd = 0.2, add = TRUE)
 
 # Éléments de mise en page
-mf_layout(
-  title = "Les limites de l'UE réalisées par les répondant·es",
-  credits = "Auteurs : Hugues Pecout, 2025"
-)
+mf_layout(title = "Les limites de l'Union européenne selon les étudiant·es",
+          credits = "Auteur·es : Marveaux E., Pecout H. et Dabestani C., 2026\nSources : ANR-DFG IMAGEUN (2020-2024) - Students Database")
 ```
 
 :::{.callout-tip}
 ## Commentaire de carte
+Ajouter un commentaire de carte :
 
-UK, Ukraine, nord ouest de l'Europe, Balkans... vs limites bien reconnues : Méditerranée
+Limites floues : UK, Ukraine, nord ouest de l'Europe, Balkans... VS limites bien reconnues : Méditerranée
 
 :::
 
@@ -1587,25 +1556,25 @@ La transposition de plusieurs sous-corpus de cartes dans une même grille de ré
 
 Ainsi, dans l'exemple suivant nous construisons une carte dite « différentielle » qui cartographie les écarts de recouvrement de l'espace entre deux groupes d'enquêtés : les étudiant·es des universités de France hexagonale et les étudiant·es des universités allemandes. Il s'agit ici de comparer les différences d'emprises de l'Union européenne dessinées par les deux groupes d'étudiant·es.
 
-Nous commençons par importer les données supplémentaires nécessaires, à savoir les réponses au questionnaire associées à la question de carte mentale (voir @sec-corpus_B_regionales). Cela permet de sélectionner les répondant·es en fonction de leur pays d'étude.
+Ainsi, nous commençons par construire les deux sous-corpus de cartes mentales en fonction du lieux d'étude des étudiant·es.
 
-
-Enfin, à partir de la sélection, nous créons deux sous-corpus de cartes mentales de l'UE, l'un des cartes réalisées dans les universités de France hexagonale, l'autre des cartes réalisées dans les universités allemandes.
 
 ```{r}
-# Corpus de cartes mentales des étudiants français
-data_french <- subset(maps_UE, A0405_cad_univer_lab_country %in% c("France Metropolitan"))
+# Corpus de cartes mentales des étudiant·es de France hexagonale
+data_french <- subset(maps_UE, 
+                      A0405_cad_univer_lab_country %in% c("France Metropolitan"))
 
-# Corpus de cartes mentales des étudiants allemands
-data_german <- subset(maps_UE, A0405_cad_univer_lab_country %in% c("Germany"))
+# Corpus de cartes mentales des étudiant·es d'Allemagne
+data_german <- subset(maps_UE, 
+                      A0405_cad_univer_lab_country %in% c("Germany"))
 ```
 
-Cartographie des régions nommées « UE » par:
+- `data_french` : carte mentales des répondant·es qui étudient en France hexagonale
+- `data_german` : carte mentales des répondant·es qui étudient en Allemagne
 
+Affichage des limites dessinées de l'Union européenne dans les deux sous-corpus :
 
-:::{.columns}
-
-:::{.column width="49%"}
+::: {layout-ncol=2}
 
 ```{r}
 #| eval: true
@@ -1620,22 +1589,15 @@ mf_map(world,
 
 mf_map(data_french,
   col = NA,
-  border = "#85c1d3",
-  lwd = 1,
+  border = "red4",
+  lwd = 0.8,
   add = TRUE
-)
+  )
 
-
-mf_title("Les étudiants de France métropolitaine")
+mf_text(x = "bottomleft", txt = paste(nrow(data_french), "tracés"), cex = 1.4)
+mf_title("Les limites des étudiant·es de France hexagonale")
 ```
 
-:::
-
-:::{.column width="2%"}
-
-:::
-
-:::{.column width="49%"}
 
 ```{r}
 #| eval: true
@@ -1650,33 +1612,31 @@ mf_map(world,
 
 mf_map(data_german,
   col = NA,
-  border = "#85c1d3",
-  lwd = 1,
+  border = "red4",
+  lwd = 0.8,
   add = TRUE
 )
 
-mf_title("Les étudiants d'Allemagne")
+mf_text(x = "bottomleft", txt = paste(nrow(data_german), "tracés"), cex = 1.4)
+mf_title("Les limites des étudiant·es d'Allemagne")
 ```
 
 :::
 
-:::
 
 ### Grille unique
 
-Nous construisons ensuite une seule grille de points (espacés de 100km) sur l'espace européen, avec laquelle nous intersectons respectivement les deux corpus de cartes mentales sélectionnés.
+Pour la comparaison, nous utiliseront une grille unique de points (espacés de 75 km) sur l'emprise maximum des dessins collectés.
 
 ```{r}
-# Récupération de l'emprise géographique de cartes mentales des deux corpus
+# Récupération de l'emprise géographique des cartes mentales "UE"
 emprise <- st_bbox(maps_UE)
 
-# Création grille vectorielle de points (objet sfc)
-grid_UE <- st_make_grid(
-  x = emprise,
-  cellsize = 75000, # Résolution en mètres
-  square = TRUE, # Forme
-  what = "centers"
-) # Grille de points
+# Création grille vectorielle de points 
+grid_UE <- st_make_grid(x = emprise,
+                        cellsize = 75000,    # Résolution en mètres
+                        square = TRUE,       # Forme
+                        what = "centers")    # Grille de points
 
 # Ajout d'un attribut (identifiant des points)
 grid_UE <- st_sf(ID = 1:length(grid_UE), geom = grid_UE)
@@ -1688,17 +1648,15 @@ Nous intersectons respectivement chaque sous-corpus avec la même grille et norm
 
 :::: panel-tabset
 
-#### Étudiant·es universités France hexagonale
+#### Étudiant·es en France hexagonale
 
 ```{r}
 #| fig-align: center
 
 # Intersections grille - polygones
-result_fr <- st_intersects(
-  x = grid_UE,
-  y = data_french,
-  sparse = TRUE
-)
+result_fr <- st_intersects(x = grid_UE,
+                           y = data_french,
+                           sparse = TRUE)
 
 # Récupération du nombre d'intersections
 grid_UE$count_fr <- lengths(result_fr)
@@ -1708,18 +1666,15 @@ grid_UE$pct_fr <- grid_UE$count_fr / length(unique(data_french$X0001_met_respID_
 ```
 
 
-#### Étudiant·es universités allemandes
+#### Étudiant·es en Allemagne
 
 ```{r}
 #| fig-align: center
 
-
 # Calcul des intersections grille - polygones
-result_de <- st_intersects(
-  x = grid_UE,
-  y = data_german,
-  sparse = TRUE
-)
+result_de <- st_intersects(x = grid_UE,
+                           y = data_german,
+                           sparse = TRUE)
 
 # Récupération du nombre d'intersections
 grid_UE$count_de <- lengths(result_de)
@@ -1730,29 +1685,21 @@ grid_UE$pct_de <- grid_UE$count_de / length(unique(data_german$X0001_met_respID_
 
 ::::
 
-Nous obtenons deux cartes synthétiques de l'emprise imaginée de l'UE par les étudiant·es des universités françaises et allemandes :
+Nous obtenons deux cartes sur les délimitations imaginées de l'Union européenne par les étudiant·es des universités françaises et allemandes :
 
-:::: {.columns}
-
-::: {.column width="49%"}
+::: {layout-ncol=2}
 
 ```{r}
-#| fig-align: center
+#| echo: true
+#| eval: true
 #| code-fold: true
 #| code-summary: Cacher/Montrer le code
-#| eval: true
-# initialisation de la fenêtre sur l'emprise choisie
-mf_init(grid_UE)
-
+# --------------------------------------------------
+# Limite de l'UE -  étudiant·es de France hexagonale
+# --------------------------------------------------
+mf_map(data_french, col = NA, border = NA)
 # Ajout fond de carte
-mf_map(
-  x = world,
-  border = "lightblue",
-  col = "gray90",
-  lwd = 0.5,
-  add = TRUE
-)
-
+mf_map(x = world, border = "lightblue", col = "gray90", lwd = 0.5, add = TRUE)
 # cartographie des intersections
 mf_map(
   x = grid_UE,
@@ -1760,92 +1707,62 @@ mf_map(
   type = "choro",
   breaks = c(0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100),
   border = NA,
-  pal = "Rocket",
+  pal = "Reds",
   alpha = 0.6,
-  leg_pos = "left",
-  leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées « UE »",
-  leg_val_rnd = 1,
+  leg_pos = NA,
   add = TRUE
 )
-
 # superposition des frontières
-mf_map(
-  x = world,
-  border = "lightblue",
-  col = NA,
-  lwd = 0.2,
-  add = TRUE
+mf_map(x = world, border = "lightblue", col = NA, lwd = 0.2, add = TRUE)
+# legende
+mf_legend(
+  type = "choro",
+  pos = "bottomleft",
+  val = c(1, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100),
+  pal = "Reds",
+  title = "En %",
+  size = 1.4
 )
-
 # Habillage final
 mf_text(x = "topright", txt = "Étudiant·es en France hexagonale", cex = 1.1)
-mf_layout(
-  title = "Emprises cumulées des cartes de la région « UE »",
-  credits = "Auteur·es : Elina Marveaux, Camille Dabestani et Hugues Pecout\nSources : ANR-DFG IMAGEUN (2020-2024) - Students Database"
-)
+mf_layout(title = "Emprises cumulées des cartes de la région « UE »",
+          credits = "Auteur·es : Elina Marveaux, Camille Dabestani et Hugues Pecout\nSources : ANR-DFG IMAGEUN (2020-2024) - Students Database")
 ```
-:::
 
-::: {.column width="2%"}
-
-
-:::
-
-::: {.column width="49%"}
 
 ```{r}
-#| fig-align: center
+#| echo: true
+#| eval: true
 #| code-fold: true
 #| code-summary: Cacher/Montrer le code
-#| eval: true
-# initialisation de la fenêtre sur l'emprise choisie
-mf_init(grid_UE)
 
+# -----------------------------------------
+# Limite de l'UE -  étudiant·es d'Allemagne
+# -----------------------------------------
+mf_map(data_german, col = NA, border = NA)
 # Ajout fond de carte
-mf_map(
-  x = world,
-  border = "lightblue",
-  col = "gray90",
-  lwd = 0.5,
-  add = TRUE
-)
-
-# cartographie des intersections
+mf_map(x = world, border = "lightblue", col = "gray90", lwd = 0.5, add = TRUE)
+# Taux d'intersection
 mf_map(
   x = grid_UE,
   var = "pct_de",
   type = "choro",
   breaks = c(0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100),
   border = NA,
-  pal = "Rocket",
+  pal = "Reds",
   alpha = 0.6,
-  leg_pos = "left",
-  leg_title = "Recouvrement des\nrégions dessinées (%)\nnommées « UE »",
-  leg_val_rnd = 1,
+  leg_pos = NA,
   add = TRUE
 )
-
 # superposition des frontières
-mf_map(
-  x = world,
-  border = "lightblue",
-  col = NA,
-  lwd = 0.2,
-  add = TRUE
-)
-
-
+mf_map(x = world, border = "lightblue", col = NA, lwd = 0.2, add = TRUE)
 # Habillage final
 mf_text(x = "topright", txt = "Étudiant·es en Allemagne", cex = 1.1)
-mf_layout(
-  title = "Emprises cumulées des cartes de la région « UE »",
-  credits = "Auteur·es : Elina Marveaux, Camille Dabestani et Hugues Pecout\nSources : ANR-DFG IMAGEUN (2020-2024) - Students Database"
-)
+mf_layout(title = "Emprises cumulées des cartes de la région « UE »",
+          credits = "Auteur·es : Elina Marveaux, Camille Dabestani et Hugues Pecout\nSources : ANR-DFG IMAGEUN (2020-2024) - Students Database")
 ```
 
 :::
-
-::::
 
 :::{.callout-tip}
 ## Commentaire de cartes
@@ -1856,14 +1773,12 @@ Dans l'exemple présenté ici, l'analyse des deux corpus de cartes mentales (fra
 
 ### Différentiel
 
-Pour aller plus loin, la comparaison de ces deux cartes synthétiques peut être formalisée par la construction d'une carte différentielle qui met en exergue les écarts de représentation d'un même objet spatial entre deux groupes d'individus.
-
-Pour reprendre l'exemple des représentations de l'UE chez les étudiant·es de l'hexagone et en Allemagne, il est possible de faire apparaître les écarts de pourcentage de recouvrement entre les deux corpus sur une même carte.
+Pour aller plus loin, la comparaison de ces deux cartes peut être formalisée par la construction d'une carte différentielle qui met en exergue les écarts de représentation d'un même objet spatial entre deux groupes d'individus. Ainsi, il est possible de faire apparaître les écarts de pourcentage de recouvrement entre les deux corpus sur une même carte.
 
 Pour cela, nous soustrayons les taux d'intersection d'un corpus aux taux d'intersection du second corpus. Le résultat de cette soustraction est stocké dans la colonne `diff_fr_de`.
 
 ```{r}
-# Différence pourcentage de recouvrement des deux corpus de cartes
+# Différence de pourcentage de recouvrement entre les deux corpus
 # étudiant·e·s français·e·s - étudiant·e·s allemand·e·s
 grid_UE$diff_fr_de <- grid_UE$pct_fr - grid_UE$pct_de
 
@@ -1872,24 +1787,16 @@ grid_UE$diff_fr_de[grid_UE$diff_fr_de == 0] <- NA
 
 ### Interpolation
 
-Pour la construction d'isolignes, nous devons déterminer des bornes de classes (valeur des isolignes).
+Pour construire les isolignes, nous fixons manuellement des bornes de classes significatives et  symétriques autour de 0.
 
 ```{r}
 # Construction d'un vecteur de bornes de classes
-discr <- c(
-  min(grid_UE$diff_fr_de, na.rm = TRUE), -30, -20, -10, -5, -2, 0, 2, 5, 10, 20, 30,
-  max(grid_UE$diff_fr_de, na.rm = TRUE)
-)
+discr <- c(min(grid_UE$diff_fr_de, na.rm = TRUE), 
+           -30, -20, -10, -5, -2, 0, 2, 5, 10, 20, 30,
+           max(grid_UE$diff_fr_de, na.rm = TRUE))
 ```
 
-Nous construisons également une palette de couleurs divergentes (vecteur de couleur) avec la fonction `mf_get_pal()` adaptée aux données réparties autour de 0.
-
-```{r}
-# Construction d'un vecteur de couleurs divergentes
-cols <- mf_get_pal(n = c(6, 6), pal = c("greens", "Reds 2"))
-```
-
-À partir du vecteur de bornes de classes et de la grille de points, nous calculons les isolignes.
+Puis nous calculons les isolignes avec la fonction `mapiso()`.
 
 ```{r}
 iso_diff <- mapiso(x = grid_UE,
@@ -1897,9 +1804,18 @@ iso_diff <- mapiso(x = grid_UE,
                    breaks = discr)
 ```
 
+
+
 ### Cartographie
 
-Enfin nous cartographions le résultat.
+Pour cartographier le résultat, nous construisons une palette de couleurs divergentes adaptée à la discrétisation par classes réparties autour de 0, avec la fonction `mf_get_pal()`.
+
+```{r}
+# Construction d'un vecteur de couleurs divergentes
+(cols <- mf_get_pal(n = c(6, 6), pal = c("greens", "Reds 2")))
+```
+
+Puis nous mettons en page la carte « différentielle ».
 
 ```{r testfig}
 #| fig-align: center
@@ -1909,13 +1825,7 @@ Enfin nous cartographions le résultat.
 mf_map(iso_diff, col = NA, border = NA)
 
 # Ajout fond de carte
-mf_map(
-  x = world,
-  border = NA,
-  col = "grey55",
-  lwd = 0.5,
-  add = TRUE
-)
+mf_map(x = world, border = NA, col = "grey55", lwd = 0.5, add = TRUE)
 
 # cartographie des intersections
 mf_map(
@@ -1925,33 +1835,21 @@ mf_map(
   breaks = discr,
   border = NA,
   pal = cols,
-  # alpha = 0.6,
   leg_pos = NA,
   add = TRUE
 )
 
 # superposition des frontières
-mf_map(
-  x = world,
-  border = "grey95",
-  col = NA,
-  lwd = 0.8,
-  add = TRUE
-)
+mf_map(x = world, border = "grey95", col = NA, lwd = 0.8, add = TRUE)
 
 # Ajout d'un bloc de légende
-mf_legend(
-  type = "typo",
-  val = c(
-    "Les étudiant·es de l'hexagone",
-    "Les étudiant·es en Allemagne"
-  ),
-  pal = c("#7F000D", "#267C35"),
-  pos = "topleft", title = "Davantage recouvert par :",
-  frame = TRUE,
-  bg = "white"
-)
-
+mf_legend(type = "typo",
+          val = c("Les étudiant·es de l'hexagone",
+                  "Les étudiant·es en Allemagne"),
+          pal = c("#7F000D", "#267C35"),
+          pos = "topleft", title = "Davantage recouvert par :",
+          frame = TRUE,
+          bg = "white")
 
 # Ajout d'un bloc de légende
 mf_legend(
@@ -1959,22 +1857,20 @@ mf_legend(
   val = discr,
   pal = cols,
   val_rnd = 1,
-  pos = "left",
-  # alpha = 0.6,
+  pos = "right",
   title = "Différence en\npoints",
   frame = TRUE,
   bg = "white"
 )
 
-# Titre
-mf_title("Différence des emprises dessinées de l'UE, entre étudiant·es FR et DE")
-
-# Sources
-mf_credits("Auteur·es : Camille Dabestani, Elina Marveaux et Hugues Pecout\nSources : ANR-DFG IMAGEUN (2020-2024) - Students Database")
+mf_title("Différentes représentations de l'UE en fonction de son pays d'étude", cex = 0.8)
+mf_credits("Auteur·es : Elina Marveaux, Camille Dabestani et Hugues Pecout\nSources : ANR-DFG IMAGEUN (2020-2024) - Students Database")
 ```
 
 :::{.callout-tip}
 ## Commentaire de carte
+
+(AJOUTER UN COMMENTAIRE SUR LA DIFFERENCE DE TAILLE DES CORPUS)
 
 Par différence de points de pourcentage, on voit apparaître en vert les espaces davantage représentés chez les étudiant·es en Allemagne (est de l'Europe, bassin méditerranéen et Turquie) et en rouge ceux figurant plus chez les étudiant·es en France (frange la plus à l'est et frontière russe, façade atlantique).
 
@@ -1982,11 +1878,9 @@ Nous percevons également que plusieurs territoires, non-membres de l'UE, comme 
 
 :::
 
-
-
-
-
 # Conclusion {.unnumbered}
+
+CCL A DEVELOPPER.
 
 En réunissant traitement spatial, quantification statistique et visualisation cartographique, la méthode présentée dans cet article ouvre des perspectives réplicables en SHS pour étudier des corpus de cartes mentales. Dans une démarche complémentaire à des recherches qualitatives et mixtes, cette approche formalise une chaîne de traitement standardisée et documentée qui peut être appliquée sur des jeux de données variés, issus d'enquêtes micro-locales ou macro-régionales et sur des corpus de tailles variées. Grâce à l'usage de grilles régulières, d'agrégations spatiales et de représentations telles que les cartes de chaleur ou isolignes, il devient possible de décrire, mesurer et comparer objectivement des tendances collectives à partir de données subjectives. La possibilité de générer des représentations cartographiques et des indicateurs quantitatifs reproductibles enrichit et s'articule à l'interprétation qualitative des cartes mentales, en offrant un cadre permettant de relier les expériences individuelles aux tendances collectives et de réaliser des comparaisons fiables entre terrains et groupes.
 
