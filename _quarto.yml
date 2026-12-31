@@ -53,7 +53,8 @@ repo: "template"
 
 format:
   rzine-html: default
-  rzine-pdf: default
+  rzine-pdf:
+    fig-pos: "H"
 
 
 
